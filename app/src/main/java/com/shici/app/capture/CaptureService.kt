@@ -130,7 +130,7 @@ class CaptureService : Service() {
     // Identity of the card that currently owns the floating panel. Every panel removal advances it,
     // so a click queued by an already-replaced failure card can neither close a newer card nor
     // publish a new capture request in that newer card's world.
-    private var panelOwner = 0L
+    @Volatile private var panelOwner = 0L
     // One admission lease per open supplement editor. Detach, panel close and service stop/destroy
     // close it; a closed lease cannot be revived by reattaching the old view. The repository still
     // owns the real pre-transaction admission, so a save admitted earlier commits atomically.
@@ -1886,7 +1886,7 @@ class CaptureService : Service() {
      * A compact, non-full-screen result/pending card. FLAG_NOT_TOUCH_MODAL keeps everything outside
      * the card's own bounds going to the page below; there is no dim layer or full-screen backdrop.
      */
-    private fun addPanel(view: View, focusable: Boolean = true) {
+    private fun addPanel(view: View, focusable: Boolean = true, avoid: PixelBox? = panelTarget) {
         removePanelView()
         val width = minOf(dp(440), (frameBody().width - dp(24)).coerceAtLeast(1))
         // A long definition scrolls inside a card that never grows into a full-screen surface. The
@@ -1898,7 +1898,7 @@ class CaptureService : Service() {
         // Prefer a position that does not cover the necessary painted-ink region of this
         // selection. The card is still a compact floating window; only its exact real bounds are
         // excluded from page evidence, never the 64 dp OCR context crop around the stroke.
-        val placement = panelPlacement(width, height, panelTarget)
+        val placement = panelPlacement(width, height, avoid)
         panelLeft = placement.box.left
         panelTop = placement.box.top
         pageOverlayBoxes = listOf(placement.box)
@@ -3409,6 +3409,9 @@ class CaptureService : Service() {
         // The authority may be either the pixel lift guard or the direct-read text guard. Binding
         // only pageGuard would silently drop the text guard's save admission for direct-read words.
         val page = currentPageGuard()
+        val deferredPage = if (manual) null else page as? LivePageGuard
+        val saveOwner = panelOwner
+        val saveTarget = panelTarget
         val event = QueryEvent(UUID.randomUUID().toString(), entry.key, raw, entry.key, System.currentTimeMillis())
         val saveCommitted = AtomicBoolean(false)
         val card = compactCard(entry.headword)
@@ -3473,10 +3476,7 @@ class CaptureService : Service() {
             card.scrollBodyToEnd()
         }); content.space(4)
         content.addView(supplementStatus); content.addView(editorHost)
-        mountCompactCard(card)
-        if (capturePractice) pulsePracticeTarget(if (manual) card.exit else card.header)
         val guard = DefinitionGuard(entry.key, credential, page, manual, status, undo, correct, retry)
-        definitionGuard = guard
         correct.setOnClickListener {
             // Reject an expired card at the entry: an old card must not start a new correction flow.
             if (definitionCardStale(guard)) { invalidateDefinition(guard); return@setOnClickListener }
@@ -3491,17 +3491,67 @@ class CaptureService : Service() {
                 }
             }
         }
-        content.viewTreeObserver.addOnDrawListener(drawListener)
+        fun mountDefinition(avoid: PixelBox? = panelTarget) {
+            mountCompactCard(card, avoid = avoid)
+            if (panel !== card || !sessionIsActive()) return
+            definitionGuard = guard
+            // A deletion between the save receipt and this publication saw no definition guard.
+            if (deferredPage != null && !guard.invalid && definitionCardStale(guard)) invalidateDefinition(guard)
+            if (capturePractice) pulsePracticeTarget(if (manual) card.exit else card.header)
+            content.viewTreeObserver.addOnDrawListener(drawListener)
+        }
+        fun finishSave(result: Result<Boolean>) {
+            if (deferredPage != null) {
+                // Keep the existing pending/candidate window during both repository admissions.
+                // Only the same owner may retire this still-current pixel guard, before the
+                // final card can cover pixels that the guard would otherwise have to verify.
+                synchronized(pageLock) {
+                    if (!sessionIsActive() || !gate.accepts(token) || panelOwner != saveOwner ||
+                        pageGuard !== deferredPage || !deferredPage.isValid) return
+                    endPageGuard()
+                }
+            } else if (!sessionIsActive() || !gate.accepts(token) ||
+                definitionGuard !== guard || guard.invalid) return
+
+            val error = result.exceptionOrNull()
+            val saved = result.getOrNull() == true
+            // A committed deletion (even before the invalidation message runs) wins over a
+            // late error/success: never re-show retry nor overwrite the invalid text.
+            val stale = definitionCardStale(guard)
+            perf.stage("save", if (saved && !stale) "ok" else "failed")
+            when {
+                stale -> { invalidateDefinition(guard); if (deferredPage == null) endPageGuard() }
+                error != null -> {
+                    // Once a pixel-backed result is visible, retry needs a new verified stroke.
+                    status.text = if (deferredPage != null) "保存失败，请重新划词：${error.message}"
+                        else "保存失败：${error.message}"
+                    status.setTextColor(Paper.error)
+                    undo.isEnabled = false; correct.isEnabled = false
+                    retry.visibility = if (deferredPage != null) View.GONE else View.VISIBLE
+                }
+                saved -> {
+                    guard.saved = true
+                    status.text = "已收录 · 可撤销本次查询"; status.setTextColor(Paper.green)
+                    undo.isEnabled = true; correct.isEnabled = true; retry.visibility = View.GONE
+                    // Later page changes never pretend to roll back the completed record.
+                    if (deferredPage == null) endPageGuard()
+                }
+                else -> { invalidateDefinition(guard); if (deferredPage == null) endPageGuard() }
+            }
+            if (deferredPage != null) mountDefinition(saveTarget)
+        }
         fun save() {
             if (saveCommitted.get()) return
             // A stale card (word deleted after this query started) must not start/retry a save.
-            if (definitionCardStale(guard)) { invalidateDefinition(guard); return }
+            if (definitionCardStale(guard)) {
+                if (deferredPage != null) finishSave(Result.success(false)) else invalidateDefinition(guard)
+                return
+            }
             // Retry/initial save from an automatic OCR lookup may only run while the page accepted
             // at lift is still provably current. A user-confirmed correction has its own explicit
             // word and is not an automatic admission from the old page.
             if (!guard.saved && !guard.manual && guard.page?.isValid != true) {
-                invalidateDefinition(guard)
-                endPageGuard()
+                if (deferredPage == null) { invalidateDefinition(guard); endPageGuard() }
                 return
             }
             retry.visibility = View.GONE; status.text = "保存中…"
@@ -3510,43 +3560,20 @@ class CaptureService : Service() {
                 // repository's pre-transaction predicate, so an invalidation on another thread
                 // cannot be lost between the main-thread comparison and the commit.
                 if (saveCommitted.get()) return@execute
-                fun admittedNow(): Boolean = sessionIsActive() && gate.accepts(token) && !guard.invalid &&
+                fun admittedNow(): Boolean = (deferredPage == null || Settings.canDrawOverlays(this)) &&
+                    sessionIsActive() && gate.accepts(token) && !guard.invalid &&
                     readRevision == app.repository.changes.version &&
                     !app.repository.deletions.isStale(entry.key, credential) &&
+                    (deferredPage == null || (panelOwner == saveOwner && pageGuard === deferredPage)) &&
                     (guard.manual || guard.page?.isValid == true)
                 val result = runCatching { app.repository.record(event, entry, replaces, credential) { admittedNow() } }
                 // A queued duplicate must not invalidate the first successful commit after its
                 // own revision publication. Once committed this exact event is never re-submitted.
                 if (result.getOrNull() == true) saveCommitted.set(true)
-                main.post {
-                    if (sessionIsActive() && gate.accepts(token) && definitionGuard === guard && !guard.invalid) {
-                        val error = result.exceptionOrNull()
-                        val saved = result.getOrNull() == true
-                        // A committed deletion (even before the invalidation message runs) wins over a
-                        // late error/success: never re-show retry nor overwrite the invalid text.
-                        val stale = definitionCardStale(guard)
-                        perf.stage("save", if (saved && !stale) "ok" else "failed")
-                        when {
-                            stale -> { invalidateDefinition(guard); endPageGuard() }
-                            error != null -> {
-                                status.text = "保存失败：${error.message}"; status.setTextColor(Paper.error)
-                                undo.isEnabled = false; correct.isEnabled = false; retry.visibility = View.VISIBLE
-                            }
-                            saved -> {
-                                guard.saved = true
-                                status.text = "已收录 · 可撤销本次查询"; status.setTextColor(Paper.green)
-                                undo.isEnabled = true; correct.isEnabled = true; retry.visibility = View.GONE
-                                // The record is committed; no further automatic admission depends on
-                                // this page. Later page changes never pretend to roll it back.
-                                endPageGuard()
-                            }
-                            else -> { invalidateDefinition(guard); endPageGuard() }
-                        }
-                    }
-                }
+                main.post { finishSave(result) }
             }
         }
-        retry.setOnClickListener { save() }
+        if (deferredPage == null) retry.setOnClickListener { save() }
         undo.setOnClickListener {
             // Reject an expired card at the entry too, not only after the worker returns.
             if (definitionCardStale(guard)) { invalidateDefinition(guard); return@setOnClickListener }
@@ -3575,6 +3602,7 @@ class CaptureService : Service() {
                 }
             }
         }
+        if (deferredPage == null) mountDefinition()
         save()
     }
     /**
@@ -3622,8 +3650,9 @@ class CaptureService : Service() {
      * only closes this exact card and returns to the floating bar; it never stops the capture
      * service and never touches data already committed by an admitted save.
      */
-    private fun mountCompactCard(card: OverlayCardLayout, focusable: Boolean = true) {
-        addPanel(card, focusable)
+    private fun mountCompactCard(card: OverlayCardLayout, focusable: Boolean = true,
+                                 avoid: PixelBox? = panelTarget) {
+        addPanel(card, focusable, avoid)
         val owner = panelOwner
         card.exit.setOnClickListener {
             if (owner != panelOwner || panel !== card) return@setOnClickListener
