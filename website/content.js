@@ -2,13 +2,20 @@ window.SHICI_SITE = {
   name: '拾词',
   tagline: '阅读不停，生词随手拾起',
   description: '拾词是一款面向安卓手机和平板的阅读查词工具：开启悬浮查词后，在屏幕上划一笔，抬起即可查询；把生词、笔记和复习进度留在本机。本站不提供账号、云同步或上传功能。',
-  internalVersion: '2.9.2',
-  internalVersionCode: 58,
+  internalVersion: '2.9.3',
+  internalVersionCode: 59,
   publicRelease: {
-    version: '2.9.2',
-    versionCode: 58,
-    phoneReleaseUrl: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-phone-test',
-    tabletReleaseUrl: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-tablet-test',
+    phone: {
+      version: '2.9.2',
+      versionCode: 58,
+      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-phone-test'
+    },
+    tablet: {
+      version: '2.9.3',
+      versionCode: 59,
+      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.3-tablet-test',
+      apkPath: '/downloads/shici-tablet-2.9.3-59.apk'
+    },
     channel: 'test'
   },
   repositoryUrl: null,
@@ -28,15 +35,15 @@ window.SHICI_SITE = {
     },
     download: {
       title: '下载｜拾词',
-      description: '拾词安卓手机与安卓平板的 GitHub 测试版发布入口，以及 iPhone、iPad 当前的支持状态。'
+      description: '拾词安卓平板测试版官网下载、安卓手机 GitHub 发布入口，以及 iPhone、iPad 当前的支持状态。'
     }
   },
   platforms: {
     android: {
       phoneLabel: '打开 GitHub 手机版发布页',
       tabletLabel: '打开 GitHub 平板版发布页',
-      releaseNote: '手机和平板是不同的测试包。按钮只打开对应的 GitHub Release 页面，不会自动下载；请在发布页按设备选择附件。',
-      releaseNoteUnavailable: '手机版和平板版的发布入口暂未开放。本站不直接提供 APK。'
+      releaseNote: '平板 APK 可在本站直接下载，也可从 GitHub 获取同一个包；手机版仍从 GitHub 下载。请勿混装，安装前先备份学习数据。',
+      releaseNoteUnavailable: '本页暂未显示手机版或平板版下载入口。'
     },
     apple: {
       phoneStatus: 'iPhone 暂未提供',
@@ -53,7 +60,7 @@ window.SHICI_SITE = {
       footerStatus: '公开测试版准备中 · 暂未开放下载',
       channel: '公开测试版准备中',
       title: '暂未开放下载',
-      copy: '本站的公开测试版入口尚未开放。开放后会在此列出对应的 GitHub 发布页，不会在本站提供安装包。',
+      copy: '本站的公开测试版入口尚未开放。开放后会在此列出各设备的下载方式。',
       verify: '本站暂无可用的发布入口。核验安装包时，请从已知的 GitHub 仓库打开对应 Release，查看附件与 SHA256SUMS.txt。'
     },
     incomplete: {
@@ -68,15 +75,15 @@ window.SHICI_SITE = {
       verify: '本站不提供用于独立核验的摘要。请从已知的 GitHub 仓库打开对应 Release，查看附件与 SHA256SUMS.txt。'
     },
     open: {
-      description: '安卓公开测试版在 GitHub 发布；安装前请先备份学习数据。',
-      requirement: '分别从 GitHub 的手机版或平板版 Release 获取和核对附件；安装前请先备份学习数据。',
-      footerNote: '拾词公开测试版在 GitHub 发布，本站不提供 APK、账号、云同步或上传。请从已知仓库核验对应发布，安装前先备份学习数据。',
-      hero: '安卓公开测试版在 GitHub 发布；安装前请先备份学习数据。',
-      footerStatus: '公开测试版 {version} · GitHub 发布',
+      description: '平板测试版支持官网直下，手机测试版在 GitHub 发布；安装前请先备份学习数据。',
+      requirement: '请按设备选择下载；从对应的 GitHub Release 核对附件，安装前先备份学习数据。',
+      footerNote: '平板测试版可在官网下载，手机测试版从 GitHub 获取。本站不提供账号、云同步或上传；安装前先备份学习数据。',
+      hero: '平板测试版支持官网直下，手机测试版在 GitHub 发布；安装前请先备份学习数据。',
+      footerStatus: '公开测试版：手机 {phoneVersion} / 平板 {tabletVersion}',
       channel: '公开测试版',
-      title: '{name} {version}',
-      copy: '{version} 为不可调试的安卓测试版，沿用旧测试包签名。手机和平板分别发布。旧版用户请先备份，再下载对应安装包覆盖安装，不要卸载旧版。',
-      verify: '请从已知的 GitHub 仓库 jiangnanqing188/shici-android 打开对应设备的 HTTPS Release 页面，核对 APK 附件、文件大小和 SHA256SUMS.txt。本站仍通过 HTTP 访问，页面与链接可能被篡改，不能作为独立核验依据。'
+      title: '{name}安卓测试版',
+      copy: '当前发布的均为不可调试的安卓测试版，沿用旧测试包签名。手机和平板分别发布。旧版用户请先备份，再下载对应安装包覆盖安装，不要卸载旧版。',
+      verify: '请从已知的 GitHub 仓库 jiangnanqing188/shici-android 打开对应设备的 HTTPS Release 页面，核对 APK 文件大小和 SHA256SUMS.txt。官网直链使用 HTTP，不能作为独立核验依据；无法核对时，建议从 GitHub HTTPS 发布页下载。'
     }
   },
   features: [
@@ -133,8 +140,8 @@ window.SHICI_SITE = {
       answer: '不能。原始离线词库未逐条核对，只查原词头、不猜词形；正式词典、发音和例句尚未实现。拾词适合阅读时快速查词和积累生词，权威释义请以正式词典为准。'
     },
     {
-      question: '怎么升级到 2.9.2？',
-      answer: '2.8.0 及更早版本没有应用内更新。请先备份。若已装 2.9.0 或更新版本，可在“设置 → 关于”检查更新。更早的版本请从 GitHub 对应的手机或平板发布页下载 2.9.2，直接覆盖安装，不要卸载旧版。下载须手动点按，安装仍由系统确认。'
+      question: '怎么升级到对应设备的最新版？',
+      answer: '2.8.0 及更早版本没有应用内更新。请先备份。若已装 2.9.0 或更新版本，可在“设置 → 关于”检查更新。更早的版本请在官网“下载”页按设备选包：平板支持官网直下，也可选 GitHub；手机从 GitHub 获取。请直接覆盖安装，不要卸载旧版。下载须手动点按，安装仍由系统确认。'
     },
     {
       question: '安装或升级前需要备份吗？',
