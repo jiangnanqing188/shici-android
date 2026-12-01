@@ -79,38 +79,33 @@
     });
   }
 
+  // 精确匹配规范的设备 Release 页面，不接受替代主机、附加参数或附件直链。
+  function validDeviceRelease(device, suffix) {
+    return device && typeof device.version === "string" && /^[0-9]+\.[0-9]+\.[0-9]+$/.test(device.version) &&
+      Number.isSafeInteger(device.versionCode) && device.versionCode > 0 &&
+      device.url === RELEASE_REPOSITORY_URL + "/releases/tag/v" + device.version + "-" + suffix + "-test";
+  }
+
   function resolveReleaseStatus(release) {
     if (release === null) {
       return { state: "preparing" };
     }
-    if (!release || typeof release !== "object") {
+    if (!release || release.channel !== "test" ||
+        !validDeviceRelease(release.phone, "phone") || !validDeviceRelease(release.tablet, "tablet") ||
+        release.tablet.apkPath !== "/downloads/shici-tablet-" + release.tablet.version + "-" + release.tablet.versionCode + ".apk") {
       return { state: "incomplete" };
     }
-    var version = release.version;
-    var versionCode = release.versionCode;
-    if (typeof version !== "string" || !/^[0-9]+\.[0-9]+\.[0-9]+$/.test(version) ||
-        !Number.isSafeInteger(versionCode) || versionCode <= 0 || release.channel !== "test") {
-      return { state: "incomplete" };
-    }
-    // 精确匹配规范的设备 Release 页面，不接受跳转参数、替代主机、凭据或附件直链。
-    var releasePrefix = RELEASE_REPOSITORY_URL + "/releases/tag/v" + version;
-    if (release.phoneReleaseUrl !== releasePrefix + "-phone-test" ||
-        release.tabletReleaseUrl !== releasePrefix + "-tablet-test") {
-      return { state: "incomplete" };
-    }
-    return {
-      state: "open",
-      version: version,
-      versionCode: versionCode,
-      phoneReleaseUrl: release.phoneReleaseUrl,
-      tabletReleaseUrl: release.tabletReleaseUrl
-    };
+    return { state: "open", phone: release.phone, tablet: release.tablet };
   }
 
   function releaseCopy(info, siteName) {
     var table = site.releaseStatus && typeof site.releaseStatus === "object" ? site.releaseStatus : {};
     var raw = table[info.state] && typeof table[info.state] === "object" ? table[info.state] : {};
-    var variables = { name: siteName, version: info.version || "" };
+    var variables = {
+      name: siteName,
+      phoneVersion: info.state === "open" ? info.phone.version : "",
+      tabletVersion: info.state === "open" ? info.tablet.version : ""
+    };
 
     return {
       description: substitute(raw.description, variables),
@@ -296,14 +291,20 @@
     }
   }
 
-  // 只导航到已校验的 Release 页面，不在官网触发附件下载。
-  function renderPlatformSlot(slot, label, releaseUrl) {
+  function renderPlatformSlot(slot, label, releaseUrl, apkPath) {
     if (!slot) {
       return;
     }
     slot.replaceChildren();
     if (releaseUrl) {
-      var releaseLink = element("a", "button button-primary", label);
+      if (apkPath) {
+        var download = element("a", "button button-primary", "官网下载平板 APK");
+        download.href = apkPath;
+        download.setAttribute("download", "");
+        download.setAttribute("aria-describedby", "android-release-note");
+        slot.appendChild(download);
+      }
+      var releaseLink = element("a", "button " + (apkPath ? "button-secondary" : "button-primary"), label);
       releaseLink.href = releaseUrl;
       releaseLink.rel = "noopener";
       releaseLink.setAttribute("aria-describedby", "android-release-note");
@@ -316,8 +317,9 @@
 
   function renderRelease(nodes, info, copy) {
     applyReleaseCopy(nodes, copy);
-    renderPlatformSlot(nodes.phoneSlot, nodes.phoneLabel, info.phoneReleaseUrl);
-    renderPlatformSlot(nodes.tabletSlot, nodes.tabletLabel, info.tabletReleaseUrl);
+    renderPlatformSlot(nodes.phoneSlot, nodes.phoneLabel, info.state === "open" ? info.phone.url : "");
+    renderPlatformSlot(nodes.tabletSlot, nodes.tabletLabel, info.state === "open" ? info.tablet.url : "",
+      info.state === "open" ? info.tablet.apkPath : "");
     if (nodes.releaseNote) {
       nodes.releaseNote.textContent = nodes.releaseNoteText;
     }
@@ -328,8 +330,8 @@
 
     if (nodes.meta) {
       var meta = document.createDocumentFragment();
-      appendMetaRow(meta, "版本", info.version);
-      appendMetaRow(meta, "版本代码", info.versionCode);
+      appendMetaRow(meta, "安卓手机", info.phone.version + " / " + info.phone.versionCode);
+      appendMetaRow(meta, "安卓平板", info.tablet.version + " / " + info.tablet.versionCode);
       nodes.meta.replaceChildren(meta);
       nodes.meta.hidden = false;
     }

@@ -1,6 +1,12 @@
 # 拾词官网
 
-## 当前线上版本：2.9.2 / 58 双端公开测试版（2026-11-26）
+## 当前发布配置：平板 2.9.3 / 59，手机 2.9.2 / 58（2026-12-01）
+
+- 官网直下 `/downloads/shici-tablet-2.9.3-59.apk` 与 `v2.9.3-tablet-test` 的附件相同；手机仍打开 `v2.9.2-phone-test`。iPhone 和 iPad 不提供下载。官网为 HTTP，独立核验或使用 HTTPS 下载请从对应 GitHub Release 进入。
+- 四页共享资源缓存标记为 `20261201b`。只调整发布入口、版本和升级说明；nginx 仅加一个 APK 精确路径，不开放目录或旧包。部署时须把同一签名 APK 放入站点 `downloads/`，APK 不纳入 Git。
+- 平板 2.9.3 修复静止页面下划命中后未收录的问题；在一台 OPPO 平板验证了覆盖升级保留学习数据，以及该问题的原场景。滚动中划词、物理笔和其他设备未包含在这次验证中。
+
+## 历史发布：2.9.2 / 58 双端公开测试版（2026-11-26）
 
 - 安卓手机和平板分别打开 `v2.9.2-phone-test`、`v2.9.2-tablet-test` 的 GitHub HTTPS 发布页；iPhone 和 iPad 仍无下载入口。平板首屏优先展示悬浮划词，手机保留独立布局。
 - 四页共享资源缓存标记为 `20261126a`。生产七个静态文件与候选逐字节核对通过；旧 HTTP APK 路径 GET、HEAD 均返回 404。仅替换四个 HTML 和 `content.js`，未更改 nginx 或 443 服务。
@@ -246,11 +252,11 @@ systemctl daemon-reload
 
 - `publicRelease: null`：准备中，显示“公开测试版准备中 / 暂未开放下载”。
 - `publicRelease` 非空但任一条件不满足：配置不完整，显示“发布信息待确认 / 暂未开放下载”，不渲染下载链接。
-- `publicRelease` 全部条件满足：下载区显示两个独立的 GitHub Release 页面入口，hero 提示和页脚统一说明发布渠道。
+- `publicRelease` 全部条件满足：下载区显示官网平板 APK 和两个 GitHub Release 页面入口，hero 提示和页脚统一说明发布渠道。
 
 `content.js` 中的 `releaseStatus` 只提供中文文案，不参与校验。`app.js` 根据同一个状态更新各页的 `meta[name="description"]`、运行要求末项、下载区、hero 提示和页脚（若该页存在对应区块）。`open` 只表示本地配置满足规则，不证明线上站点已更新或目标附件已重新核验。
 
-`description` 只写稳定产品简介，不写发布状态；状态句放在 `releaseStatus` 中。运行要求的前三项是稳定内容，第四项由当前状态的 `requirement` 生成。状态文案中的 `{name}`、`{version}` 会由页面替换为站点名和已校验的版本号。
+`description` 只写稳定产品简介，不写发布状态；状态句放在 `releaseStatus` 中。运行要求的前三项是稳定内容，第四项由当前状态的 `requirement` 生成。状态文案中的 `{name}`、`{phoneVersion}`、`{tabletVersion}` 会由页面替换为站点名和两个设备各自已校验的版本号。
 
 ## 上线时需要填写的字段
 
@@ -258,21 +264,28 @@ systemctl daemon-reload
 
 ```js
 publicRelease: {
-  version: '2.9.2',
-  versionCode: 58,
-  phoneReleaseUrl: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-phone-test',
-  tabletReleaseUrl: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-tablet-test',
+  phone: {
+    version: '2.9.2',
+    versionCode: 58,
+    url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-phone-test'
+  },
+  tablet: {
+    version: '2.9.3',
+    versionCode: 59,
+    url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.3-tablet-test',
+    apkPath: '/downloads/shici-tablet-2.9.3-59.apk'
+  },
   channel: 'test'
 }
 ```
 
 页面只在配置完整且有效时渲染下载链接，必须同时满足：
 
-- `version` 为三段数字版本号。
-- `versionCode` 为正整数。
+- `phone` / `tablet` 各自的 `version` 为三段数字版本号，`versionCode` 为正整数。
 - 两个 URL 分别精确匹配该仓库的 `releases/tag/v<版本>-phone-test` 和 `releases/tag/v<版本>-tablet-test` HTTPS 页面。拒绝其他仓库、HTTP、附件直链、相对路径、凭据、查询串、片段及设备错配。
+- `tablet.apkPath` 精确匹配本站 `/downloads/shici-tablet-<版本>-<版本代码>.apk`，并与 nginx 白名单及实际签名文件一致。
 - `channel` 为 `test`（当前只有公开测试包）。
 
-任一条件不满足时，两个设备入口均不渲染链接，不回退到旧同源 APK。发布说明、附件大小和摘要从对应 GitHub Release 查看，不复制到 HTTP 官网作独立核验。
+任一条件不满足时，页面不渲染测试版下载入口，不回退到旧同源 APK。发布说明、附件大小和摘要从对应 GitHub Release 查看，不复制到 HTTP 官网作独立核验。
 
-`repositoryUrl` 仍为 `null`，不额外开启页脚仓库入口；该字段如启用，只允许同一个已知仓库的 HTTPS 首页。站点不会主动请求 GitHub。`internalVersion` / `internalVersionCode` 仍为原开发参考 2.6.2 / 53，与发布入口的版本校验独立。平台和发布状态文案分别维护在 `platforms` 与 `releaseStatus`。
+`repositoryUrl` 仍为 `null`，不额外开启页脚仓库入口；该字段如启用，只允许同一个已知仓库的 HTTPS 首页。站点不会主动请求 GitHub。`internalVersion` / `internalVersionCode` 是平板主线开发参考（当前 2.9.3 / 59），与两端的发布入口校验独立。平台和发布状态文案分别维护在 `platforms` 与 `releaseStatus`。
