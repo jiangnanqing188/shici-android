@@ -55,6 +55,7 @@ class RawKajwebDictionary private constructor(private val entries: Map<String, D
         fun label(source: String, version: String): String = when {
             source == DemoDictionary.SOURCE && version == DemoDictionary.VERSION -> "自编演示词库（旧记录）"
             source == EcdictInfo.SOURCE -> "ECDICT 大词库 · 未逐条核对"
+            source == HyphenatedSupplement.SOURCE -> HyphenatedSupplement.SOURCE
             source == SOURCE -> "原始词库 · 未逐条核对"
             else -> "历史词源 · 核对状态未确认"
         }
@@ -62,6 +63,7 @@ class RawKajwebDictionary private constructor(private val entries: Map<String, D
         fun reviewNotice(source: String, version: String): String = when {
             source == DemoDictionary.SOURCE && version == DemoDictionary.VERSION -> "自编演示数据，仅用于原型流程验证；不是正式考试词典。"
             source == EcdictInfo.SOURCE -> EcdictInfo.NOTICE
+            source == HyphenatedSupplement.SOURCE -> HyphenatedSupplement.NOTICE
             source == SOURCE -> NOTICE
             else -> "历史词源记录，核对状态未确认；不代表官方大纲全覆盖。"
         }

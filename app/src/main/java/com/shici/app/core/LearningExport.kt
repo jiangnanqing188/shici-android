@@ -218,6 +218,8 @@ object LearningExportText {
                 "ECDICT 大词库未逐条核对；历史记录按各自来源标注"
             words.any { it.source == RawKajwebDictionary.SOURCE } ->
                 "原始词库未逐条核对；历史记录按各自来源标注"
+            words.any { it.source == HyphenatedSupplement.SOURCE } ->
+                "拾词内置补充词库仅供阅读参考；记录按各自来源标注"
             allDemo -> "自编演示数据，仅用于原型流程验证"
             allUser -> "用户补充（仅保存在本机）；未联网、未自动生成或核验"
             allKnown -> "用户补充仅保存在本机；自编演示数据仅用于原型流程验证"

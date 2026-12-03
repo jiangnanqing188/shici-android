@@ -7,6 +7,7 @@ import com.shici.app.core.DictionaryResolver
 import com.shici.app.core.LookupResult
 import com.shici.app.core.EcdictDictionary
 import com.shici.app.core.DictionaryStore
+import com.shici.app.core.HyphenatedSupplement
 import com.shici.app.core.RawKajwebDictionary
 import com.shici.app.core.StudyBook
 import com.shici.app.core.StudyBooks
@@ -20,8 +21,10 @@ class ShiciApplication : Application() {
     // the still-current failed attempt can open the asset again. A validated store never reopens.
     internal class LookupDictionaryAttempt(val result: Result<DictionaryStore>)
     private var dictionaryAttempt: LookupDictionaryAttempt? = null
-    private fun openLookupDictionary() = LookupDictionaryAttempt(runCatching { EcdictDictionary.open(this) })
-        .also { dictionaryAttempt = it }
+    private fun openLookupDictionary() = LookupDictionaryAttempt(runCatching {
+        val supplement = HyphenatedSupplement.load(assets.open(HyphenatedSupplement.ASSET))
+        HyphenatedSupplement(EcdictDictionary.open(this), supplement)
+    }).also { dictionaryAttempt = it }
 
     internal fun lookupDictionaryAttempt(retryOf: LookupDictionaryAttempt? = null): LookupDictionaryAttempt {
         val current = dictionaryAttempt ?: return openLookupDictionary()
