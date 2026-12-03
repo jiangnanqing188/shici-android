@@ -27,6 +27,8 @@ import com.shici.app.ShiciApplication
 import com.shici.app.core.*
 import com.shici.app.data.RevokeOutcome
 import com.shici.app.ui.*
+import java.util.Collections
+import java.util.IdentityHashMap
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
@@ -1696,7 +1698,8 @@ class CaptureService : Service() {
                 releaseDirectAttempt(attempt)
                 bitmap?.recycle()
                 perf.stage("direct_read", "used")
-                routeSelectedWords(resolution.selected, session.deletionCredential, source = "direct")
+                routeSelectedWords(resolution.selected, session.deletionCredential, source = "direct",
+                    directWords = result.snapshot.words as? DirectSelectionWords)
                 return
             }
             if (resolution.mode == SelectionResolutionMode.AMBIGUOUS &&
@@ -2247,17 +2250,29 @@ class CaptureService : Service() {
         task.addOnSuccessListener { result ->
             if (sessionIsActive() && gate.accepts(token)) {
                 var lineIndex = 0
+                val ocrOrder = IdentityHashMap<HighlighterWord, Int>()
+                val ocrStarts = Collections.newSetFromMap(IdentityHashMap<HighlighterWord, Boolean>())
                 val elements = buildList {
-                    result.textBlocks.forEach { block -> block.lines.forEach { line ->
+                    result.textBlocks.forEach { block -> block.lines.forEachIndexed { linePosition, line ->
                         val index = lineIndex++
+                        fun addElement(word: HighlighterWord, position: Int) {
+                            add(word)
+                            ocrOrder[word] = position
+                            // Use ML Kit's original offsets, even if a preceding element had no box.
+                            // An earlier line in the same block may be the unselected sentence prefix.
+                            val starts = if (position == 0) linePosition == 0 || SelectionTextRoute.isClearPriorStop(
+                                block.lines[linePosition - 1].text.trimEnd().lastOrNull())
+                            else SelectionTextRoute.isClearPriorStop(line.elements[position - 1].text.trimEnd().lastOrNull())
+                            if (starts) ocrStarts += word
+                        }
                         val lineRect = line.boundingBox
                         if (lineRect != null) {
                             val lineBox = HighlighterGeometry.restoreBox(FloatBox(lineRect.left.toFloat(), lineRect.top.toFloat(),
                                 lineRect.right.toFloat(), lineRect.bottom.toFloat()), area)
-                            line.elements.forEach { element ->
+                            line.elements.forEachIndexed { position, element ->
                                 element.boundingBox?.let { box ->
-                                    add(HighlighterWord(element.text, HighlighterGeometry.restoreBox(FloatBox(box.left.toFloat(),
-                                        box.top.toFloat(), box.right.toFloat(), box.bottom.toFloat()), area), index, lineBox))
+                                    addElement(HighlighterWord(element.text, HighlighterGeometry.restoreBox(FloatBox(box.left.toFloat(),
+                                        box.top.toFloat(), box.right.toFloat(), box.bottom.toFloat()), area), index, lineBox), position)
                                 }
                             }
                         } else {
@@ -2265,17 +2280,17 @@ class CaptureService : Service() {
                             // non-positive-area element box is unusable here: it can never be hit
                             // and would distort the derived context. Build that context solely from
                             // this line's own usable element boxes; with none, add no candidate.
-                            val lineWords = line.elements.mapNotNull { element ->
+                            val lineWords = line.elements.mapIndexedNotNull { position, element ->
                                 element.boundingBox?.takeIf { it.width() > 0 && it.height() > 0 }?.let { box ->
                                     val bounds = HighlighterGeometry.restoreBox(FloatBox(box.left.toFloat(), box.top.toFloat(),
                                         box.right.toFloat(), box.bottom.toFloat()), area)
-                                    HighlighterWord(element.text, bounds, index, bounds)
+                                    position to HighlighterWord(element.text, bounds, index, bounds)
                                 }
                             }
                             if (lineWords.isNotEmpty()) {
-                                val lineBox = FloatBox(lineWords.minOf { it.bounds.left }, lineWords.minOf { it.bounds.top },
-                                    lineWords.maxOf { it.bounds.right }, lineWords.maxOf { it.bounds.bottom })
-                                lineWords.forEach { add(it.copy(lineBounds = lineBox)) }
+                                val lineBox = FloatBox(lineWords.minOf { it.second.bounds.left }, lineWords.minOf { it.second.bounds.top },
+                                    lineWords.maxOf { it.second.bounds.right }, lineWords.maxOf { it.second.bounds.bottom })
+                                lineWords.forEach { (position, word) -> addElement(word.copy(lineBounds = lineBox), position) }
                             }
                         }
                     } }
@@ -2294,46 +2309,8 @@ class CaptureService : Service() {
                     showRecognitionFailure(RecognitionFeedback.notice(RecognitionFailure.OCR_EMPTY))
                     return@addOnSuccessListener
                 }
-                val selected = resolution.selected
-                val raw = HighlighterGeometry.selectedText(selected)
-                val words = selected.map { it.text }
-                // normalize() accepts any Unicode letters, so "dictionary-shaped" is not the same
-                // as "English". Only an English candidate may enter the single-word query path;
-                // otherwise a non-Latin OCR token would be shown as a dictionary miss even though
-                // no English word was recognized in the first place.
-                val singleForm = selected.singleOrNull()?.let { word ->
-                    RawKajwebDictionary.normalize(word.text)?.takeIf { RecognitionFeedback.hasLatinLetter(it) }
-                }
-                val hasEnglishCandidate = words.any { word ->
-                    RawKajwebDictionary.normalize(word)?.let { RecognitionFeedback.hasLatinLetter(it) } == true
-                }
-                when {
-                    selected.isEmpty() -> {
-                        perf.stage("ocr_empty", "failed")
-                        showRecognitionFailure(RecognitionFeedback.notice(RecognitionFailure.OCR_EMPTY))
-                    }
-                    singleForm != null ->
-                        lookup(selected.first().text, raw, credentialOverride = credential)
-                    isDirectEnglishSentence(raw, words) -> {
-                        // A clearly English multi-token sentence goes straight to the existing
-                        // overlay translation page with one opt-in auto intent for this frozen raw.
-                        // It starts no dictionary query/save for the sentence or any word.
-                        perf.stage("ocr_sentence", "direct_result")
-                        openTranslation(raw, autoTranslate = true, selectionWords = words)
-                    }
-                    !hasEnglishCandidate -> {
-                        // OCR produced text that contains no queryable English word. This stays a
-                        // recognition/correction result and never becomes a dictionary miss.
-                        perf.stage("ocr_no_english", "needs_confirmation")
-                        showNoEnglish(raw)
-                    }
-                    else -> {
-                        // One malformed token, punctuation-only or otherwise unclear text keeps the
-                        // visible correction/selection card; it is never guessed to be a sentence.
-                        perf.stage("ocr_multiple", "needs_confirmation")
-                        showSelectedText(raw, words)
-                    }
-                }
+                routeSelectedWords(resolution.selected, credential, source = "ocr", ocrOrder = ocrOrder,
+                    ocrSentenceStart = resolution.selected.firstOrNull()?.let { it in ocrStarts } == true)
             }
         }.addOnFailureListener { _ ->
             if (sessionIsActive() && gate.accepts(token)) {
@@ -2343,86 +2320,106 @@ class CaptureService : Service() {
         }.addOnCompleteListener { crop.recycle() }
     }
 
-    /**
-     * True only for a clearly English multi-token sentence that may open the translation result
-     * directly. Empty text, punctuation-only text, a single malformed token and text dominated by
-     * non-Latin letters stay on the visible correction/selection path instead of being guessed to
-     * be a sentence. This classifies the already accepted OCR result; it does not change OCR,
-     * capture, page admission or any dictionary/record path.
-     */
-    private fun isDirectEnglishSentence(raw: String, words: List<String>): Boolean {
-        val tokens = Regex("[A-Za-z]+(?:['’\\-][A-Za-z]+)*")
-            .findAll(raw).map { it.value }.toList()
-        if (tokens.size < 2) return false
-        val englishWords = words.count { Regex("[A-Za-z]").containsMatchIn(it) }
-        if (englishWords < 2) return false
-        val letters = raw.count { it.isLetter() }
-        if (letters == 0) return false
-        val latin = raw.count { it in 'A'..'Z' || it in 'a'..'z' }
-        return latin * 2 >= letters
+    private data class SelectionLookup(
+        val page: LookupPageGuard,
+        val owner: Long,
+        val epoch: Long,
+        val revision: Long,
+        val credential: Long
+    )
+
+    private fun selectionLookupIsCurrent(selection: SelectionLookup, keys: Iterable<String>): Boolean =
+        sessionIsActive() && panelOwner == selection.owner && lookupEpoch == selection.epoch &&
+            currentPageGuard() === selection.page && selection.page.isValid &&
+            app.repository.changes.version == selection.revision &&
+            !app.repository.deletions.isStale("", selection.credential) &&
+            keys.none { app.repository.deletions.isStale(it, selection.credential) }
+
+    // A terminal path retires the accepted page before opening a page-independent UI. Claim that
+    // transition under the same lock as frame-thread invalidation; don't hold it while mounting UI.
+    private fun finishSelectionPage(selection: SelectionLookup, keys: List<String>): Boolean = synchronized(pageLock) {
+        if (!selectionLookupIsCurrent(selection, keys)) false else {
+            endPageGuard()
+            true
+        }
     }
 
-    private fun showSelectedText(raw: String, words: List<String>, manual: Boolean = false) {
-        gate.next()
+    private fun showSelectedText(raw: String, words: List<String>, manual: Boolean = false,
+                                 selection: SelectionLookup? = null, selectionKeys: List<String> = emptyList()) {
+        if (selection != null && !selectionLookupIsCurrent(selection, selectionKeys)) return
+        val token = gate.next()
         perf.snapshot("multi_word")
         val card = compactCard("选中原文")
+        var mountedSelection: SelectionLookup? = null
+        fun acceptsAction(): Boolean = gate.accepts(token) && panel === card && sessionIsActive() &&
+            (selection == null || mountedSelection?.let { selectionLookupIsCurrent(it, selectionKeys) } == true)
         card.headerLine("识别到多个候选词 · 尚未查询或收录")
         val content = card.body
         content.addView(text(raw, 17f)); content.space(8)
         content.addView(text("不会批量自动加入生词本：可翻译整句，或选择一个词查词。", 14f, Paper.warning)); content.space(8)
-        // The two sentence exits share one row; the per-word lookups below remain the primary
-        // choice and keep their own full-width buttons. Labels are unchanged; only the padding,
-        // text size and row sharing are compacted.
         content.actionPair(
-            compactButton("翻译整句（离线英译中）") { openTranslation(raw) },
-            compactButton("编辑原文后翻译") { openTranslation(raw, focusInput = true) })
+            compactButton("翻译整句（离线英译中）") {
+                if (acceptsAction() && mountedSelection?.let { finishSelectionPage(it, selectionKeys) } != false)
+                    openTranslation(raw)
+            },
+            compactButton("编辑原文后翻译") {
+                if (acceptsAction() && mountedSelection?.let { finishSelectionPage(it, selectionKeys) } != false)
+                    openTranslation(raw, focusInput = true)
+            })
         content.space(8)
-        words.filter { word ->
-            RawKajwebDictionary.normalize(word)
-                ?.let { RecognitionFeedback.hasLatinLetter(it) } == true
-        }.distinct().forEach { word ->
-            content.addView(compactButton("查词：$word") { lookup(word, raw, manual = manual) }); content.space(8)
+        words.distinct().forEach { word ->
+            val form = SelectionTextRoute.explicitWordForm(word)
+            if (form != null) {
+                content.addView(compactButton("查词：$word") {
+                    if (acceptsAction()) lookup(form, raw, manual = manual, selection = mountedSelection)
+                }); content.space(8)
+            }
         }
-        content.addView(compactButton("纠正选中文字") { showTextCorrection(raw) })
+        content.addView(compactButton("纠正选中文字") { if (acceptsAction()) showTextCorrection(raw) })
         mountCompactCard(card)
+        // The mounted choice card replaces only the pending panel owner, never the page, epoch,
+        // repository revision or deletion credential that authorised the asynchronous read.
+        if (panel === card) mountedSelection = selection?.copy(owner = panelOwner)
     }
 
-    /**
-     * Routes one already resolved selection (direct-read or OCR) through the existing
-     * single-word / sentence / correction / no-English decisions.
-     *
-     * The list is the original selected [HighlighterWord]s in reading order. This method never joins
-     * the whole stroke line, never fills a second blank word and never sets `manual=true`: its
-     * lookups keep the explicit capture [credential] and therefore still require the current page
-     * guard for an automatic save. It starts one query at most when the selection is a single word;
-     * every other branch is a visible result/choice card that queries nothing by itself.
-     */
-    private fun routeSelectedWords(selected: List<HighlighterWord>, credential: Long, source: String) {
-        if (selected.isEmpty() || stopped || !sessionIsActive()) return
+    /** Shared route for an already confirmed OCR/direct selection; it never adds unselected text. */
+    private fun routeSelectedWords(selected: List<HighlighterWord>, credential: Long, source: String,
+                                   ocrOrder: Map<HighlighterWord, Int>? = null,
+                                   directWords: DirectSelectionWords? = null,
+                                   ocrSentenceStart: Boolean = false) {
+        if (selected.isEmpty() || !sessionIsActive()) return
+        val page = currentPageGuard() ?: return
+        val selection = SelectionLookup(page, panelOwner, lookupEpoch, app.repository.changes.version, credential)
+        if (!selectionLookupIsCurrent(selection, emptyList())) return
         val raw = HighlighterGeometry.selectedText(selected)
-        val words = selected.map { it.text }
-        // normalize() accepts any Unicode letters, so only a real English candidate may enter the
-        // single-word query path; non-Latin OCR text stays a recognition result.
-        val singleForm = selected.singleOrNull()?.let { word ->
-            RawKajwebDictionary.normalize(word.text)?.takeIf { RecognitionFeedback.hasLatinLetter(it) }
+        val candidates = SelectionTextRoute.classify(selected, ocrOrder,
+            directWords?.isContinuous(selected) == true, directWords?.endsSentence(selected) == true,
+            ocrSentenceStart || directWords?.startsSentence(selected) == true)
+
+        fun showRemainder(keys: List<String>) {
+            if (!selectionLookupIsCurrent(selection, keys)) return
+            when {
+                candidates.sentence -> {
+                    if (!finishSelectionPage(selection, keys)) return
+                    perf.stage("selection_sentence", source)
+                    openTranslation(raw, autoTranslate = true, selectionWords = candidates.choices)
+                }
+                candidates.choices.isEmpty() -> {
+                    if (!finishSelectionPage(selection, keys)) return
+                    perf.stage("selection_no_english", source)
+                    showNoEnglish(raw)
+                }
+                else -> {
+                    perf.stage("selection_multiple", source)
+                    showSelectedText(raw, candidates.choices, selection = selection, selectionKeys = keys)
+                }
+            }
         }
-        val hasEnglishCandidate = words.any { word ->
-            RawKajwebDictionary.normalize(word)?.let { RecognitionFeedback.hasLatinLetter(it) } == true
-        }
+
         when {
-            singleForm != null -> lookup(selected.first().text, raw, credentialOverride = credential)
-            isDirectEnglishSentence(raw, words) -> {
-                perf.stage("selection_sentence", source)
-                openTranslation(raw, autoTranslate = true, selectionWords = words)
-            }
-            !hasEnglishCandidate -> {
-                perf.stage("selection_no_english", source)
-                showNoEnglish(raw)
-            }
-            else -> {
-                perf.stage("selection_multiple", source)
-                showSelectedText(raw, words)
-            }
+            candidates.single != null -> lookup(candidates.single, raw, selection = selection)
+            candidates.phrase != null -> lookup(candidates.phrase, raw, selection = selection, onExactMiss = ::showRemainder)
+            else -> showRemainder(emptyList())
         }
     }
 
@@ -2436,10 +2433,9 @@ class CaptureService : Service() {
      * sentence.
      */
     private fun showAmbiguousSelection(candidates: List<HighlighterWord>, credential: Long) {
-        val choices = candidates.filter { word ->
-            RawKajwebDictionary.normalize(word.text)
-                ?.let { RecognitionFeedback.hasLatinLetter(it) } == true
-        }.distinctBy { it.text }.take(3)
+        val choices = candidates.mapNotNull { word ->
+            SelectionTextRoute.explicitWordForm(word.text)?.let { form -> word.text to form }
+        }.distinctBy { it.first }.take(3)
         val page = currentPageGuard()
         if (choices.isEmpty() || page == null || !page.isValid) {
             gate.next()
@@ -2457,8 +2453,8 @@ class CaptureService : Service() {
             14f, Paper.warning)); content.space(8)
         mountCompactCard(card)
         val owner = panelOwner
-        choices.forEach { word ->
-            content.addView(compactButton("查词：${word.text}") {
+        choices.forEach { (raw, form) ->
+            content.addView(compactButton("查词：$raw") {
                 if (owner != panelOwner || panel !== card || stopped || !sessionIsActive()) {
                     return@compactButton
                 }
@@ -2467,7 +2463,7 @@ class CaptureService : Service() {
                     toast("页面状态已变化，本次候选已失效；请重新划词")
                     return@compactButton
                 }
-                lookup(word.text, word.text, credentialOverride = credential)
+                lookup(form, raw, credentialOverride = credential)
             }); content.space(8)
         }
     }
@@ -2884,18 +2880,23 @@ class CaptureService : Service() {
     }
 
     private fun lookup(form: String, raw: String, replaces: String? = null,
-                       credentialOverride: Long? = null, manual: Boolean = false) {
+                       credentialOverride: Long? = null, manual: Boolean = false,
+                       selection: SelectionLookup? = null, onExactMiss: ((List<String>) -> Unit)? = null) {
+        val keys = if (selection == null) emptyList() else SelectionTextRoute.lookupKeys(form)
+        if (selection != null && !selectionLookupIsCurrent(selection, keys)) return
         val token = gate.next()
-        val credential = credentialOverride ?: deletionCredential
+        val credential = selection?.credential ?: credentialOverride ?: deletionCredential
+        fun acceptsResult(keys: List<String>): Boolean = sessionIsActive() && gate.accepts(token) &&
+            (selection == null || selectionLookupIsCurrent(selection, keys))
         app.worker.execute {
-            if (!sessionIsActive() || !gate.accepts(token)) return@execute
+            if (!acceptsResult(keys)) return@execute
             // One unified resolution for the pinned asset plus the local supplement dictionary.
             val lookup = runCatching {
                 // Capture the committed revision immediately before and after the actual read. A
                 // commit in between means the merged entry and the user row may be from different
                 // snapshots; such a read is rejected rather than mixed or relabelled later.
                 val before = app.repository.changes.version
-                val result = app.lookupWord(form)
+                val result = if (onExactMiss == null) app.lookupWord(form) else app.lookupExactWord(form)
                 val users = (result as? LookupResult.Match)?.entries.orEmpty()
                     .associate { it.key to app.repository.userEntry(it.key) }
                 val user = (result as? LookupResult.Match)?.entries?.singleOrNull()?.let { users[it.key] }
@@ -2903,12 +2904,22 @@ class CaptureService : Service() {
                 LookupRead(result, user, after, before == after, users)
             }
             main.post {
-                if (!sessionIsActive() || !gate.accepts(token)) return@post
+                if (!acceptsResult(keys)) return@post
                 lookup.onSuccess { read ->
                     val result = read.result
+                    if (selection != null && (!read.isCurrent(selection.revision) ||
+                            (result is LookupResult.Missing && !acceptsResult(keys + result.form)))) return@onSuccess
                     when (result) {
-                        LookupResult.Invalid -> { perf.stage("dictionary", "invalid"); showMessage("请输入一个有效词头，不自动拼接多个词。本次未查询、未收录。", raw, replaces) }
+                        LookupResult.Invalid -> {
+                            if (selection != null && !finishSelectionPage(selection, keys)) return@onSuccess
+                            perf.stage("dictionary", "invalid")
+                            showMessage("请输入一个有效词头，不自动拼接多个词。本次未查询、未收录。", raw, replaces)
+                        }
                         is LookupResult.Missing -> {
+                            if (onExactMiss != null) {
+                                onExactMiss(keys + result.form)
+                                return@onSuccess
+                            }
                             perf.stage("dictionary", "missing")
                             // The result is only valid in the world the query started in. A restore or
                             // this key's deletion must reject it instead of showing a writable card.
@@ -2919,11 +2930,15 @@ class CaptureService : Service() {
                                 // the old result would hide the current user meaning, so no card is made.
                                 perf.stage("dictionary", "stale")
                                 showMessage("查询已失效（词条或本机补充已更新），本次未查询、未收录，请重新查询。", raw, replaces)
-                            } else showMissing(result.form, raw, replaces, credential)
+                            } else if (selection == null || finishSelectionPage(selection, keys + result.form))
+                                showMissing(result.form, raw, replaces, credential)
                         }
                         is LookupResult.Match -> {
+                            var choiceOwner: Long? = null
                             fun deliver(entry: DictionaryEntry) {
                                 if (!sessionIsActive() || !gate.accepts(token)) return
+                                if (selection != null && !selectionLookupIsCurrent(
+                                        choiceOwner?.let { selection.copy(owner = it) } ?: selection, keys + entry.key)) return
                                 if (app.repository.deletions.isStale(entry.key, credential))
                                     showMessage("查询已失效（词条已删除或数据已恢复），本次未查询、未收录，请重新查询。", raw, replaces)
                                 else if (!read.isCurrent(app.repository.changes.version))
@@ -2943,10 +2958,12 @@ class CaptureService : Service() {
                                     if (!chosen && panel === card) { chosen = true; deliver(entry) }
                                 })
                                 mountCompactCard(card)
+                                if (panel === card) choiceOwner = panelOwner
                             }
                         }
                     }
                 }.onFailure {
+                    if (selection != null && !finishSelectionPage(selection, keys)) return@onFailure
                     perf.stage("dictionary", "failed")
                     showMessage("本地词库不可用：${it.message}。没有生成释义，本次未查询、未收录。请点「重试取词」。", raw, replaces)
                 }
