@@ -457,6 +457,2481 @@
         }
       ],
       "note": ""
+    },
+    {
+      "headword": "lactose-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含乳糖的",
+      "example_en": "lactose-free milk with breakfast",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — lactose-free (revision 95464924)",
+          "url": "https://en.wiktionary.org/w/index.php?title=lactose-free&oldid=95464924"
+        }
+      ],
+      "note": "无乳糖不等于无乳制品。"
+    },
+    {
+      "headword": "low-calorie",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "热量较低的；低热量的",
+      "example_en": "a low-calorie snack between meals",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — low-calorie (revision 89997535)",
+          "url": "https://en.wiktionary.org/w/index.php?title=low-calorie&oldid=89997535"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "ready-to-drink",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "即饮的；已调配好、无需另加水或冲泡即可饮用的",
+      "example_en": "a ready-to-drink coffee in a can",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — ready-to-drink (revision 93590715)",
+          "url": "https://en.wiktionary.org/w/index.php?title=ready-to-drink&oldid=93590715"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "home-cooked",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "自家做的，家常烹制的",
+      "example_en": "a home-cooked meal at my grandmother's house",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — IKEA 365+ rectangular stainless steel food container",
+          "url": "https://www.ikea.com/us/en/p/ikea-365-food-container-rectangular-stainless-steel-80577941/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "one-pot",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "用一口锅就能做成的",
+      "example_en": "an easy one-pot pasta recipe",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — One-pot recipes",
+          "url": "https://www.bbcgoodfood.com/recipes/collection/one-pot-recipes"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "food-grade",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "食品级的；适合食品用途或接触食品的",
+      "example_en": "food-grade plastic containers for storing leftovers",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — food-grade (revision 92242351)",
+          "url": "https://en.wiktionary.org/w/index.php?title=food-grade&oldid=92242351"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "dishwasher-safe",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "可用洗碗机清洗的",
+      "example_en": "these glasses are dishwasher-safe",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — PRUTA food container care",
+          "url": "https://www.ikea.com/us/en/p/pruta-food-container-with-lid-set-of-17-green-10597099/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "contact-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "免接触的，无需当面接触的",
+      "example_en": "contact-free delivery left at the door",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — contact-free (revision 86776596)",
+          "url": "https://en.wiktionary.org/w/index.php?title=contact-free&oldid=86776596"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "same-day",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "当日的，当天完成的",
+      "example_en": "same-day delivery if you order before noon",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — same-day (revision 82594239)",
+          "url": "https://en.wiktionary.org/w/index.php?title=same-day&oldid=82594239"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "next-day",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "次日的，第二天送达或发生的",
+      "example_en": "next-day shipping costs extra",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — next-day (revision 77959222)",
+          "url": "https://en.wiktionary.org/w/index.php?title=next-day&oldid=77959222"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "family-run",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "由一家人共同经营的",
+      "example_en": "a family-run bakery on the corner",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — family-run (revision 77607183)",
+          "url": "https://en.wiktionary.org/w/index.php?title=family-run&oldid=77607183"
+        }
+      ],
+      "note": "侧重经营；family-owned 侧重所有权。"
+    },
+    {
+      "headword": "farm-to-table",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "从农场到餐桌的；强调食材由农场较直接地供应给消费者的",
+      "example_en": "a farm-to-table restaurant using local vegetables",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — farm-to-table (revision 94555117)",
+          "url": "https://en.wiktionary.org/w/index.php?title=farm-to-table&oldid=94555117"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "grass-fed",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "以牧草为食的；来自这类牲畜的",
+      "example_en": "grass-fed beef",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — grass-fed (revision 93598895)",
+          "url": "https://en.wiktionary.org/w/index.php?title=grass-fed&oldid=93598895"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cage-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "非笼养的；来自非笼养禽类的",
+      "example_en": "cage-free eggs",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — cage-free (revision 88176217)",
+          "url": "https://en.wiktionary.org/w/index.php?title=cage-free&oldid=88176217"
+        }
+      ],
+      "note": "不一定可以在户外活动。"
+    },
+    {
+      "headword": "wild-caught",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "野生捕捞的；在天然水域捕获而非养殖的",
+      "example_en": "wild-caught salmon",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — wild-caught (revision 84197299)",
+          "url": "https://en.wiktionary.org/w/index.php?title=wild-caught&oldid=84197299"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "air-fried",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "用空气炸锅炸制的",
+      "example_en": "air-fried chicken wings",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — 30 recipes that defined 2020",
+          "url": "https://www.bbcgoodfood.com/howto/guide/30-recipes-that-defined-2020"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "slow-cooked",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "用较低温度长时间烹制的；慢炖的",
+      "example_en": "slow-cooked pork shoulder",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — 30 recipes that defined 2020",
+          "url": "https://www.bbcgoodfood.com/howto/guide/30-recipes-that-defined-2020"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cold-pressed",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "冷压榨取的（多指油或果蔬汁）",
+      "example_en": "cold-pressed olive oil",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Dictionary — cold-pressed",
+          "url": "https://dictionary.cambridge.org/dictionary/english/cold-pressed"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "microwave-safe",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "可安全用于微波炉加热的",
+      "example_en": "a microwave-safe container",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — PRUTA food container care",
+          "url": "https://www.ikea.com/us/en/p/pruta-food-container-with-lid-set-of-17-green-10597099/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "oven-safe",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "可安全放入烤箱的",
+      "example_en": "an oven-safe dish",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — IKEA 365+ stainless steel food container",
+          "url": "https://www.ikea.com/us/en/p/ikea-365-food-container-square-stainless-steel-20580324/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "bpa-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含双酚 A 的",
+      "example_en": "BPA-free plastic bottles",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — Prepare food at home and save money",
+          "url": "https://www.ikea.com/us/en/ideas/become-a-clever-cook-and-save-money-pubd0118de0/"
+        }
+      ],
+      "note": "不等于不含其他双酚类物质。"
+    },
+    {
+      "headword": "low-sodium",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "钠含量较低的；低钠的",
+      "example_en": "a carton of low-sodium broth",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "American Heart Association — Staple Ingredients for Quick Healthy Meals",
+          "url": "https://www.heart.org/en/healthy-living/healthy-eating/cooking-skills/meal-planning/staple-ingredients-for-quick-healthy-meals"
+        }
+      ],
+      "note": "钠不只来自食盐；低钠不等于无盐。"
+    },
+    {
+      "headword": "stain-resistant",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "抗污渍的、不易留渍的",
+      "example_en": "stain-resistant fabric",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Corning — Interior Architecture Glass",
+          "url": "https://catalog.corning.com/worldwide/en/innovation/corning-emerging-innovations/interior-architecture.html"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "budget-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "经济实惠的、价格亲民的",
+      "example_en": "a budget-friendly hotel",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "USDA FoodData Central — Resources",
+          "url": "https://fdc.nal.usda.gov/resources/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cash-only",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "仅收现金的",
+      "example_en": "a cash-only parking lot",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Hull City Council — People's Panel: Splitting Bills and Paying For Things",
+          "url": "https://data.hull.gov.uk/wp-content/uploads/Peoples-Panel-VOX-POP-March-2025-Phase-1-Analysis.pdf#page=18"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "card-only",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "仅接受银行卡支付的；不收现金的",
+      "example_en": "a card-only payment terminal",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Hull City Council — People's Panel: Splitting Bills and Paying For Things",
+          "url": "https://data.hull.gov.uk/wp-content/uploads/Peoples-Panel-VOX-POP-March-2025-Phase-1-Analysis.pdf#page=18"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "like-new",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "状态近乎全新的",
+      "example_en": "sell it in like-new condition",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "eBay Developers — Item condition ID and name values",
+          "url": "https://developer.ebay.com/api-docs/sell/static/metadata/condition-id-values.html"
+        }
+      ],
+      "note": "常见于二手商品描述；不等于全新未使用。"
+    },
+    {
+      "headword": "no-cook",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "免煮的、不需开火的",
+      "example_en": "a no-cook summer salad",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — No-cook recipes",
+          "url": "https://www.bbcgoodfood.com/recipes/collection/no-cook-recipes"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "egg-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含鸡蛋的",
+      "example_en": "an egg-free chocolate cake",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — Egg-free recipes",
+          "url": "https://www.bbcgoodfood.com/recipes/collection/egg-free"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "scratch-resistant",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "耐刮的；不易留下划痕的",
+      "example_en": "a scratch-resistant watch face",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Corning — Interior Architecture Glass",
+          "url": "https://catalog.corning.com/worldwide/en/innovation/corning-emerging-innovations/interior-architecture.html"
+        }
+      ],
+      "note": "不表示完全不会划伤。"
+    },
+    {
+      "headword": "low-sugar",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "低糖的，含糖量少的",
+      "example_en": "a low-sugar breakfast cereal",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — Low-sugar baking recipes",
+          "url": "https://www.bbcgoodfood.com/recipes/collection/low-sugar-baking-recipes"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "meat-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含肉的",
+      "example_en": "a meat-free Monday menu",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Good Food — High-protein vegetarian recipes",
+          "url": "https://www.bbcgoodfood.com/recipes/collection/high-protein-vegetarian-recipes"
+        }
+      ],
+      "note": "不一定不含奶、蛋等动物来源食材。"
+    },
+    {
+      "headword": "soy-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含大豆（制品）的",
+      "example_en": "soy-free protein bars",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Kids With Food Allergies — Allergy-Friendly Stuffing Recipes for Thanksgiving",
+          "url": "https://community.kidswithfoodallergies.org/blog/top-8-allergy-free-stuffing-recipes-Thanksgiving"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "wheat-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含小麦的",
+      "example_en": "a batch of wheat-free muffins",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Kids With Food Allergies — Allergy-Friendly Stuffing Recipes for Thanksgiving",
+          "url": "https://community.kidswithfoodallergies.org/blog/top-8-allergy-free-stuffing-recipes-Thanksgiving"
+        }
+      ],
+      "note": "不等于不含麸质；大麦等仍可能含麸质。"
+    },
+    {
+      "headword": "beginner-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "对新手友好的，适合初学者的",
+      "example_en": "a beginner-friendly coding course",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Microsoft Learn for Organizations",
+          "url": "https://learn.microsoft.com/en-us/training/course-videos-on-shows"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "fragrance-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不添加香精的；无香精的",
+      "example_en": "a fragrance-free hand soap",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US EPA — Green Cleaning, Sanitizing and Disinfection: A Toolkit for Early Care and Education",
+          "url": "https://19january2017snapshot.epa.gov/sites/production/files/2013-11/documents/green_cleaning.pdf#page=57"
+        }
+      ],
+      "note": "不保证完全没有气味。"
+    },
+    {
+      "headword": "food-safe",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "适合与食物接触使用的",
+      "example_en": "food-safe plastic containers",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — Colanders",
+          "url": "https://www.ikea.com/in/en/cat/colanders-20667/"
+        }
+      ],
+      "note": "注意材料规定的使用温度和用途。"
+    },
+    {
+      "headword": "freezer-safe",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "可安全放入冷冻室的",
+      "example_en": "freezer-safe glass dishes",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IKEA — PRUTA food container care",
+          "url": "https://www.ikea.com/us/en/p/pruta-food-container-with-lid-set-of-17-green-10597099/"
+        }
+      ],
+      "note": "多用于容器、餐具等；不等于可直接从冷冻室放进烤箱。"
+    },
+    {
+      "headword": "online-only",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "仅在网络上提供的，只在线上销售或发布的",
+      "example_en": "The store offers online-only discounts.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Herefordshire Council — Health, Care and Wellbeing Scrutiny Committee public reports",
+          "url": "https://councillors.herefordshire.gov.uk/documents/g9607/Public%20reports%20pack%20Monday%2028-Jul-2025%2014.00%20Health%20Care%20and%20Wellbeing%20Scrutiny%20Committee.pdf?T=10#page=65"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "hassle-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "省心的，无麻烦的",
+      "example_en": "They promise a hassle-free return process.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Foreign & Commonwealth Office — Be on the Ball for Euro 2016",
+          "url": "https://www.gov.uk/government/news/be-on-the-ball-for-euro-2016"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "stress-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "无压力的，轻松的",
+      "example_en": "We want a stress-free vacation.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Foreign & Commonwealth Office — Be on the Ball for Euro 2016",
+          "url": "https://www.gov.uk/government/news/be-on-the-ball-for-euro-2016"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "dye-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含染料或着色剂的",
+      "example_en": "a dye-free laundry detergent",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US EPA — Green Cleaning, Sanitizing and Disinfection: A Toolkit for Early Care and Education",
+          "url": "https://19january2017snapshot.epa.gov/sites/production/files/2013-11/documents/green_cleaning.pdf#page=57"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "locally-sourced",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "本地采购的，就近取材的",
+      "example_en": "The restaurant uses locally-sourced vegetables.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "USDA Agricultural Marketing Service — Local Meat Capacity Grant fiscal year 2024 funded projects",
+          "url": "https://www.ams.usda.gov/sites/default/files/media/Combined_LocalMCap_Projects.pdf#page=13"
+        }
+      ],
+      "note": "也常写作 locally sourced。"
+    },
+    {
+      "headword": "farm-raised",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "养殖的；在养殖环境中人工饲养的",
+      "example_en": "Farm-raised salmon is widely available.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "USDA Economic Research Service — Government Programs & Risk",
+          "url": "https://ers.usda.gov/topics/farm-practices-management/risk-management/government-programs-risk"
+        }
+      ],
+      "note": "用于水产品时常与 wild-caught 相对。"
+    },
+    {
+      "headword": "oven-baked",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "在烤箱里烤制的",
+      "example_en": "oven-baked potato wedges",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Journal of the science of food and agriculture — Stale bread waste recycling as ingredient for fresh oven-baked white bread: effects on dough viscoelasticity, bread molecular organization, texture, and starch digestibility",
+          "url": "https://europepmc.org/article/MED/36628498"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "easy-to-clean",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "易于清洁的",
+      "example_en": "an easy-to-clean kitchen countertop",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "3M — Scotch-Brite Stay Clean Scrubber",
+          "url": "https://www.3m.com/3M/en_US/p/d/b5005609016/"
+        }
+      ],
+      "note": "作前置定语时通常带连字符，作表语则说 easy to clean。"
+    },
+    {
+      "headword": "fee-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "免收某项费用的",
+      "example_en": "make a fee-free withdrawal",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US CFPB — College banking and credit card agreements: Annual report to Congress",
+          "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-banking-and-credit-card-agreements-report_2024-12.pdf#page=33"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "five-minute",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "只需五分钟的；花五分钟就能完成的",
+      "example_en": "a five-minute break",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "BMC medical education — Microlearning in medical histology: a longitudinal evaluation of faculty-created five-minute videos using five theoretical frameworks and Kirkpatrick assessment",
+          "url": "https://europepmc.org/article/MED/42449347"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "drive-thru",
+      "category": "日常生活",
+      "pos": "n.",
+      "meaning_zh": "免下车服务窗口或车道",
+      "example_en": "pick up coffee at the drive-thru",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Dictionary — drive-through (US variant drive-thru)",
+          "url": "https://dictionary.cambridge.org/dictionary/english/drive-through"
+        }
+      ],
+      "note": "美式非正式拼法，也写作 drive-through。"
+    },
+    {
+      "headword": "return-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "无需寄回商品的",
+      "example_en": "request a return-free refund",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Associated Press — Many retailers offer returnless refunds",
+          "url": "https://apnews.com/article/54d94df2f40866020300685db6dd32f9"
+        }
+      ],
+      "note": "常见于退款语境，不等于不能退货或无理由退货。"
+    },
+    {
+      "headword": "in-network",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "在指定的合作网络内的（如医疗机构或取款机）",
+      "example_en": "an in-network doctor",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US CFPB — College banking and credit card agreements: Annual report to Congress",
+          "url": "https://files.consumerfinance.gov/f/documents/cfpb_college-banking-and-credit-card-agreements-report_2024-12.pdf#page=33"
+        }
+      ],
+      "note": "常用于保险和银行语境；与 out-of-network 相对。"
+    },
+    {
+      "headword": "locally-owned",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "由本地个人或企业持有的",
+      "example_en": "locally-owned businesses",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Hampshire County Council — Your visit to Enlightened",
+          "url": "https://www.hants.gov.uk/thingstodo/countryparks/staunton-farm/enlightened"
+        }
+      ],
+      "note": "也常写作 locally owned；侧重所有权。"
+    },
+    {
+      "headword": "allergy-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "考虑特定过敏需求的；尽量避开某些过敏原的",
+      "example_en": "an allergy-friendly menu",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Kids With Food Allergies — Allergy-Friendly Stuffing Recipes for Thanksgiving",
+          "url": "https://community.kidswithfoodallergies.org/blog/top-8-allergy-free-stuffing-recipes-Thanksgiving"
+        }
+      ],
+      "note": "不是不含任何过敏原的保证。"
+    },
+    {
+      "headword": "toddler-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "适合幼儿使用的",
+      "example_en": "a toddler-friendly play area",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Health science reports — On the psychological effects of child-like space design on preschoolers under anesthesia: A qualitative study",
+          "url": "https://europepmc.org/article/MED/39210996"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "pesticide-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不使用农药种植的；标称无农药的",
+      "example_en": "pesticide-free crop production",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Ecology and evolution — Pesticide-Free Rice Paddies Promote Diverse and Distinct Aquatic Invertebrate Communities in Cool-Temperate Agroecosystems",
+          "url": "https://europepmc.org/article/MED/42761562"
+        }
+      ],
+      "note": "具体含义看标示和语境，不能仅凭该词断定无残留或有机认证。"
+    },
+    {
+      "headword": "server-side",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "服务器端的；在服务器上执行的",
+      "example_en": "server-side rendering",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — server-side (revision 81016090)",
+          "url": "https://en.wiktionary.org/w/index.php?title=server-side&oldid=81016090"
+        }
+      ],
+      "note": "与 client-side（客户端的）相对。"
+    },
+    {
+      "headword": "full-stack",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "全栈的；涉及多个软件层级（如前端和后端）的",
+      "example_en": "a full-stack developer",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — full-stack (revision 94556238)",
+          "url": "https://en.wiktionary.org/w/index.php?title=full-stack&oldid=94556238"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cross-browser",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "跨浏览器的（在多种浏览器上都能正常工作的）",
+      "example_en": "cross-browser compatibility",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — cross-browser (revision 90645733)",
+          "url": "https://en.wiktionary.org/w/index.php?title=cross-browser&oldid=90645733"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cross-site",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "跨站点的（发生在不同网站之间的）",
+      "example_en": "a cross-site request",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — cross-site (revision 78744095)",
+          "url": "https://en.wiktionary.org/w/index.php?title=cross-site&oldid=78744095"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cross-origin",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "跨源的；涉及不同网络来源的",
+      "example_en": "cross-origin resource sharing",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Mozilla MDN — Same-origin policy",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Same-origin_policy"
+        }
+      ],
+      "note": "Web 来源由协议、主机和端口共同确定。"
+    },
+    {
+      "headword": "role-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "基于角色的（按角色分配权限或内容的）",
+      "example_en": "role-based access control",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — role-based (revision 77964688)",
+          "url": "https://en.wiktionary.org/w/index.php?title=role-based&oldid=77964688"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "domain-specific",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "特定领域的（只适用于某一专门领域的）",
+      "example_en": "a domain-specific language",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — domain-specific (revision 87502362)",
+          "url": "https://en.wiktionary.org/w/index.php?title=domain-specific&oldid=87502362"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "mobile-first",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "移动端优先的；优先满足移动设备使用需求的",
+      "example_en": "a mobile-first design approach",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — mobile-first (revision 94562909)",
+          "url": "https://en.wiktionary.org/w/index.php?title=mobile-first&oldid=94562909"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cloud-native",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "云原生的；面向云环境设计的",
+      "example_en": "cloud-native applications",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — cloud-native (revision 95824279)",
+          "url": "https://en.wiktionary.org/w/index.php?title=cloud-native&oldid=95824279"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "closed-source",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "闭源的（源代码不公开的）",
+      "example_en": "closed-source software",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — closed-source (revision 91739563)",
+          "url": "https://en.wiktionary.org/w/index.php?title=closed-source&oldid=91739563"
+        }
+      ],
+      "note": "与 open-source 相对。"
+    },
+    {
+      "headword": "click-through",
+      "category": "数字科技与办公",
+      "pos": "n.",
+      "meaning_zh": "点击链接进入目标页面这一行为；一次这样的点击",
+      "example_en": "track each click-through",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Business English Dictionary — click-through",
+          "url": "https://dictionary.cambridge.org/dictionary/english/click-through"
+        }
+      ],
+      "note": "click-through rate（CTR）指点击率，不是 click-through 本身的缩写。"
+    },
+    {
+      "headword": "write-only",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "只写的（只能写入不能读出的）",
+      "example_en": "a write-only register",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — write-only (revision 77974263)",
+          "url": "https://en.wiktionary.org/w/index.php?title=write-only&oldid=77974263"
+        }
+      ],
+      "note": "与 read-only（只读的）相对。"
+    },
+    {
+      "headword": "push-to-talk",
+      "category": "数字科技与办公",
+      "pos": "n.",
+      "meaning_zh": "按键通话；按住按钮发话、松开后停止发话的通信方式",
+      "example_en": "switch to push-to-talk mode",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Motorola Solutions — How does Push-to-Talk work?",
+          "url": "https://www.motorolasolutions.com/en_us/solutions/how-does-push-to-talk-work.html"
+        }
+      ],
+      "note": "常缩写为 PTT。"
+    },
+    {
+      "headword": "low-code",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "低代码的，用少量代码即可搭建应用的",
+      "example_en": "a low-code development platform",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — low-code (revision 93602764)",
+          "url": "https://en.wiktionary.org/w/index.php?title=low-code&oldid=93602764"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "time-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "基于时间的，按时间安排或计费的",
+      "example_en": "time-based billing for the service",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — time-based (revision 83278514)",
+          "url": "https://en.wiktionary.org/w/index.php?title=time-based&oldid=83278514"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "co-working",
+      "category": "数字科技与办公",
+      "pos": "n.",
+      "meaning_zh": "共享办公；在共用办公场地分别工作的方式",
+      "example_en": "a co-working space downtown",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Dictionary — co-working",
+          "url": "https://dictionary.cambridge.org/dictionary/english/co-working"
+        }
+      ],
+      "note": "也写作 coworking。"
+    },
+    {
+      "headword": "fact-checked",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "经过事实核查的",
+      "example_en": "a fact-checked news report",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Associated Press — Preparation, execution set AP apart on Johnny Depp testimony",
+          "url": "https://www.ap.org/news-highlights/best-of-the-week/2022/johnny-depp-testimony/"
+        }
+      ],
+      "note": "指已经过核查，不表示所有说法均被证实。"
+    },
+    {
+      "headword": "time-sensitive",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "有时效要求的；需要及时处理的",
+      "example_en": "time-sensitive documents",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — time-sensitive (revision 77970752)",
+          "url": "https://en.wiktionary.org/w/index.php?title=time-sensitive&oldid=77970752"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "safety-critical",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "安全关键的；故障会带来重大安全风险的",
+      "example_en": "safety-critical systems in aviation",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — safety-critical (revision 87839976)",
+          "url": "https://en.wiktionary.org/w/index.php?title=safety-critical&oldid=87839976"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "two-factor",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "使用两种不同类别的身份验证因素的",
+      "example_en": "two-factor authentication",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "GitHub Docs — About two-factor authentication",
+          "url": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+        }
+      ],
+      "note": "常见于 two-factor authentication（双因素认证）。"
+    },
+    {
+      "headword": "on-device",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "设备端处理的，在本机硬件上完成的",
+      "example_en": "on-device speech recognition",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Android Developers — Create and run your first Wear OS app",
+          "url": "https://developer.android.com/training/wearables/get-started/creating"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "offline-first",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "离线优先的；设计时先保证核心功能能离线使用的",
+      "example_en": "an offline-first mobile app",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Android Developers — Create and run your first Wear OS app",
+          "url": "https://developer.android.com/training/wearables/get-started/creating"
+        }
+      ],
+      "note": "不表示全部功能都无需联网。"
+    },
+    {
+      "headword": "text-only",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "纯文本的（不含图片等）",
+      "example_en": "a text-only version of the website",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Michigan Department of Labor and Economic Opportunity — UIA Web Site and Forms Accessibility",
+          "url": "https://www.michigan.gov/en/leo/bureaus-agencies/uia/assets/uia-web-site-and-forms-accessibility"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "audio-only",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "纯音频的（无画面）",
+      "example_en": "an audio-only podcast episode",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "W3C — Guidance on Applying WCAG 2.0 to Non-Web ICT",
+          "url": "https://www.w3.org/TR/wcag2ict-20/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "privacy-preserving",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "以保护隐私为目标的；尽量减少隐私信息暴露的",
+      "example_en": "privacy-preserving data analysis tools",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "NIST — PETs Testbeds",
+          "url": "https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/collaboration-space/pets-testbeds"
+        }
+      ],
+      "note": "不表示可消除所有隐私风险。"
+    },
+    {
+      "headword": "fast-charging",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "支持快速充电的",
+      "example_en": "a fast-charging power bank",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Anker — 65W Power Banks",
+          "url": "https://www.anker.com/uk/collections/65w-power-bank"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "pre-installed",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "预装的",
+      "example_en": "pre-installed apps on a new phone",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Support — Why do I need an account to sign in to Microsoft 365 or Office?",
+          "url": "https://support.microsoft.com/en-us/accounts-billing/subscriptions/why-do-i-need-an-account-to-sign-in-to-microsoft-365-or-office"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "near-real-time",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "近实时的；发生后仅短暂延迟便可获得或处理的",
+      "example_en": "near-real-time traffic updates",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "NASA — EOSDIS Handbook",
+          "url": "https://www.earthdata.nasa.gov/s3fs-public/imported/EOSDIS_Handbook_1.5.pdf#page=34"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cross-device",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "跨设备的；能在多个设备之间协同或连续使用的",
+      "example_en": "cross-device syncing of notes",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google — Google Play’s Best of 2026 winners in Asia Pacific",
+          "url": "https://blog.google/topics/google-asia/google-play-best-2026/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "browser-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "基于浏览器的；主要在浏览器内运行的",
+      "example_en": "a browser-based photo editor",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Mozilla MDN — JavaScript technologies overview",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/JavaScript_technologies_overview"
+        }
+      ],
+      "note": "不表示必然没有软件安装要求。"
+    },
+    {
+      "headword": "keyboard-only",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "仅用键盘操作的",
+      "example_en": "keyboard-only navigation",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Intelligence Community Design System — Testing for accessibility",
+          "url": "https://design.sis.gov.uk/accessibility/testing/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "voice-controlled",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "语音控制的",
+      "example_en": "a voice-controlled speaker",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Voice Decline — App Store product description",
+          "url": "https://apps.apple.com/us/app/voice-decline/id6444841621"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "video-only",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "只含画面、不含音频的",
+      "example_en": "a video-only stream",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "W3C — Guidance on Applying WCAG 2.0 to Non-Web ICT",
+          "url": "https://www.w3.org/TR/wcag2ict-20/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "code-free",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "无需编写代码的",
+      "example_en": "a code-free website builder",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Transform data in Azure Data Factory and Azure Synapse",
+          "url": "https://learn.microsoft.com/en-us/azure/data-factory/transform-data-using-data-flow"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "password-free",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "不需要输入账户密码的；免密码的",
+      "example_en": "password-free login",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Qantas Pay — Google Play product description",
+          "url": "https://play.google.com/store/apps/details?id=com.qantas.qantaspay"
+        }
+      ],
+      "note": "仍可用通行密钥等方式验证身份。"
+    },
+    {
+      "headword": "click-to-call",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "点击即可拨号的（常指网页上的拨号链接）",
+      "example_en": "a click-to-call button",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google Campaign Manager 360 Help — Click-to-call",
+          "url": "https://support.google.com/campaignmanager/answer/6022164"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "rich-text",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "富文本的；支持字形、字号等格式的",
+      "example_en": "a rich-text editor",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Typography — Mathematical input and layout",
+          "url": "https://learn.microsoft.com/en-us/typography/cleartype/pdfs/cambriamath.pdf#page=21"
+        }
+      ],
+      "note": "名词通常写作 rich text。"
+    },
+    {
+      "headword": "source-available",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "源代码可查阅的",
+      "example_en": "a source-available license",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — source-available (revision 93582679)",
+          "url": "https://en.wiktionary.org/w/index.php?title=source-available&oldid=93582679"
+        }
+      ],
+      "note": "不等于开源；使用、修改和再分发可能受许可限制。"
+    },
+    {
+      "headword": "multi-tenant",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "多租户的；同一系统支持多个相互区分的客户或组织的",
+      "example_en": "a multi-tenant architecture",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Fundamentals of securing with Microsoft Entra ID",
+          "url": "https://learn.microsoft.com/en-us/entra/architecture/secure-fundamentals"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "app-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "通过应用程序提供或操作的",
+      "example_en": "an app-based ordering service",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google for Developers — Passkeys",
+          "url": "https://developers.google.com/identity/passkeys"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "privacy-first",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "把隐私放在首位的",
+      "example_en": "a privacy-first design approach",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Signal Support — Staying Safe from Phishing, Scams, and Impersonation",
+          "url": "https://support.signal.org/hc/en-us/articles/9932566320410-Staying-Safe-from-Phishing-Scams-and-Impersonation"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "rate-limited",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "受速率限制的；每单位时间的请求量或流量受限的",
+      "example_en": "rate-limited requests",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google Cloud — External Application Load Balancer overview",
+          "url": "https://docs.cloud.google.com/load-balancing/docs/https"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "instructor-led",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "由讲师授课的",
+      "example_en": "an instructor-led training course",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Microsoft Learn for Organizations",
+          "url": "https://learn.microsoft.com/en-us/training/course-videos-on-shows"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "human-in-the-loop",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "有人工参与的；流程设有人类审核、反馈或控制环节的",
+      "example_en": "a human-in-the-loop review process",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Secure intelligent document processing with Azure Virtual Network support",
+          "url": "https://learn.microsoft.com/en-us/power-platform/architecture/reference-architectures/secure-document-automation"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "business-critical",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "业务关键的（对业务运转至关重要）",
+      "example_en": "a business-critical application",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — business-critical (revision 77942752)",
+          "url": "https://en.wiktionary.org/w/index.php?title=business-critical&oldid=77942752"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "model-driven",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "以模型驱动/以模型为核心的",
+      "example_en": "a model-driven design approach",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Secure intelligent document processing with Azure Virtual Network support",
+          "url": "https://learn.microsoft.com/en-us/power-platform/architecture/reference-architectures/secure-document-automation"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "passkey-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "基于通行密钥的",
+      "example_en": "passkey-based login",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google for Developers — Passkeys use cases",
+          "url": "https://developers.google.com/identity/passkeys/use-cases"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "single-tenant",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "单租户的；一个部署或服务环境面向一个客户或组织的",
+      "example_en": "single-tenant cloud hosting",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Single and multitenant apps in Microsoft Entra ID",
+          "url": "https://learn.microsoft.com/en-us/entra/identity-platform/single-and-multi-tenant-apps"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "work-from-home",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "居家办公的",
+      "example_en": "work-from-home policies",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Federal Trade Commission — Job Scams",
+          "url": "https://consumer.ftc.gov/articles/job-scams"
+        }
+      ],
+      "note": "作动词短语时通常不加连字符：work from home。"
+    },
+    {
+      "headword": "job-ready",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "具备就业所需技能的、能直接上岗的",
+      "example_en": "job-ready graduates",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Rutgers University — Data Analytics Bootcamp syllabus",
+          "url": "https://techcareers.professional.rutgers.edu/hubfs/Data%20Analytics%20Bootcamp%20Syllabus%20%281%29-1.pdf?hsLang=en#page=10"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "data-intensive",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "数据密集型的",
+      "example_en": "data-intensive applications",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "AWS — Choose a processor to minimize the energy used by your workload",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/iot-lens/choose-a-processor-to-minimize-the-energy-used-by-your-workload.html"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "zero-touch",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "无需手动操作的；可自动完成部署、注册等步骤的",
+      "example_en": "zero-touch device enrollment",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Android Developers — What's new for enterprise in Android 10",
+          "url": "https://developer.android.com/work/versions/android-10"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "paper-free",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "无纸化的，不用纸质文件的",
+      "example_en": "The office went paper-free last year.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Herefordshire Council — Health, Care and Wellbeing Scrutiny Committee public reports",
+          "url": "https://councillors.herefordshire.gov.uk/documents/g9607/Public%20reports%20pack%20Monday%2028-Jul-2025%2014.00%20Health%20Care%20and%20Wellbeing%20Scrutiny%20Committee.pdf?T=10#page=65"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "compute-intensive",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "需要大量计算资源的，计算密集型的",
+      "example_en": "Video rendering is a compute-intensive task.",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "AWS — Choose a processor to minimize the energy used by your workload",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/iot-lens/choose-a-processor-to-minimize-the-energy-used-by-your-workload.html"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "slow-growing",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "增长缓慢的",
+      "example_en": "a slow-growing economy",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — slow-growing (revision 91068864)",
+          "url": "https://en.wiktionary.org/w/index.php?title=slow-growing&oldid=91068864"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "carbon-intensive",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "碳排放强度高的；单位产出对应碳排放较高的",
+      "example_en": "carbon-intensive industries",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "World Bank — Section 2.6.3 Climate-Smart Agriculture",
+          "url": "https://documents1.worldbank.org/curated/en/099556012222213645/pdf/P1715180a3bf0d020b09a0e07af942239e.pdf#page=59"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "high-paid",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "高薪的",
+      "example_en": "high-paid executives",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Dictionary — high-paid",
+          "url": "https://dictionary.cambridge.org/dictionary/english/high-paid"
+        }
+      ],
+      "note": "也可写作 highly paid；这里保留有词典依据的连字符形式。"
+    },
+    {
+      "headword": "high-income",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "高收入的",
+      "example_en": "high-income households",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — high-income (revision 87325775)",
+          "url": "https://en.wiktionary.org/w/index.php?title=high-income&oldid=87325775"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "zero-hours",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "不保障最低有薪工时的；零工时制的",
+      "example_en": "a zero-hours contract",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "GOV.UK — Zero-hours contracts",
+          "url": "https://www.gov.uk/contract-types-and-employer-responsibilities/zero-hour-contracts"
+        }
+      ],
+      "note": "多见于英国用语 zero-hours contract。"
+    },
+    {
+      "headword": "time-poor",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "缺少时间的，时间紧张的",
+      "example_en": "time-poor parents",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — time-poor (revision 88623015)",
+          "url": "https://en.wiktionary.org/w/index.php?title=time-poor&oldid=88623015"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "debt-free",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "无债务的",
+      "example_en": "live debt-free",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — debt-free (revision 78092944)",
+          "url": "https://en.wiktionary.org/w/index.php?title=debt-free&oldid=78092944"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "year-over-year",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与上年同期相比的",
+      "example_en": "year-over-year growth",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — year-over-year (revision 84684173)",
+          "url": "https://en.wiktionary.org/w/index.php?title=year-over-year&oldid=84684173"
+        }
+      ],
+      "note": "英式英语中更常用 year-on-year。"
+    },
+    {
+      "headword": "cross-generational",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "跨代际的",
+      "example_en": "cross-generational conversations",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — cross-generational (revision 68885957)",
+          "url": "https://en.wiktionary.org/w/index.php?title=cross-generational&oldid=68885957"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "high-touch",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由人员密切跟进的；以较多人工互动为特色的",
+      "example_en": "high-touch customer service",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — high-touch (revision 89625840)",
+          "url": "https://en.wiktionary.org/w/index.php?title=high-touch&oldid=89625840"
+        }
+      ],
+      "note": "此处为服务用法；描述物体表面时也可指经常被触碰的。"
+    },
+    {
+      "headword": "high-cost",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "高成本的",
+      "example_en": "high-cost housing",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — high-cost (revision 87325771)",
+          "url": "https://en.wiktionary.org/w/index.php?title=high-cost&oldid=87325771"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "school-ready",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "准备好入学的（尤指学前儿童）",
+      "example_en": "school-ready children",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "English Wiktionary — school-ready (revision 81568832)",
+          "url": "https://en.wiktionary.org/w/index.php?title=school-ready&oldid=81568832"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "government-funded",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由政府出资的",
+      "example_en": "a government-funded research project",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Public Contracts Scotland — Government-funded programmes (contract notice)",
+          "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=NOV518717"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "population-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以界定的人群或其代表性样本为基础的",
+      "example_en": "a population-based survey of eating habits",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "CDC Stacks — Health-Related Quality of Life in a Population-Based Sample",
+          "url": "https://stacks.cdc.gov/view/cdc/30138"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "health-related",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与健康有关的",
+      "example_en": "health-related quality of life",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "CDC Stacks — Health-Related Quality of Life in a Population-Based Sample",
+          "url": "https://stacks.cdc.gov/view/cdc/30138"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "school-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以学校为依托（开展）的",
+      "example_en": "a school-based vaccination program",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UNICEF Türkiye — School visit under the Skills Development Programme",
+          "url": "https://www.unicef.org/turkiye/en/press-releases/ministry-national-education-unicef-and-sap-visit-school-under-skills-development"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "youth-led",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由年轻人主导的",
+      "example_en": "a youth-led environmental campaign",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UNICEF — The Youth-led Action Initiative",
+          "url": "https://www.unicef.org/youthledaction/youth-led-action-initiative"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "climate-resilient",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "有气候韧性的；能适应和承受气候冲击的",
+      "example_en": "climate-resilient farming systems",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "World Bank — Section 2.6.3 Climate-Smart Agriculture",
+          "url": "https://documents1.worldbank.org/curated/en/099556012222213645/pdf/P1715180a3bf0d020b09a0e07af942239e.pdf#page=59"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "climate-smart",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "兼顾适应气候变化、提高生产力和尽可能减少排放的（多指农业）",
+      "example_en": "climate-smart agriculture",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "World Bank — Climate-Smart Agriculture",
+          "url": "https://www.worldbank.org/en/topic/climate-smart-agriculture"
+        }
+      ],
+      "note": "具体目标和做法取决于实施场景。"
+    },
+    {
+      "headword": "fire-prone",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "易发生火灾的",
+      "example_en": "fire-prone areas in dry summers",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Forest Service — Analyzing wildfire exposure on a fire-prone landscape",
+          "url": "https://research.fs.usda.gov/treesearch/48614"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "resource-limited",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "可用资源有限的",
+      "example_en": "hospitals in resource-limited settings",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "WHO — Outbreak Toolkit",
+          "url": "https://www.who.int/emergencies/outbreak-toolkit/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "water-efficient",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "节水高效的",
+      "example_en": "water-efficient appliances",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US EPA — The WaterSense Label",
+          "url": "https://www.epa.gov/watersense/watersense-label"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "water-stressed",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "水资源紧张的；可用水量相对需求不足的",
+      "example_en": "water-stressed regions",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UN Statistics Division — Sustainable Development Goal 6",
+          "url": "https://unstats.un.org/sdgs/report/2025/goal-06/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "car-free",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "限制或禁止汽车通行的；没有汽车的",
+      "example_en": "a car-free city center",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "London City Hall — Car free day",
+          "url": "https://www.london.gov.uk/who-we-are/what-london-assembly-does/questions-mayor/find-an-answer/car-free-day-12"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "heat-related",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与高温有关的",
+      "example_en": "heat-related illnesses such as heatstroke",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "CDC Stacks — Picture of America: Heat-Related Illness",
+          "url": "https://stacks.cdc.gov/view/cdc/142633"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "weather-related",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与天气有关的",
+      "example_en": "weather-related flight delays",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "CDC Stacks — Picture of America: Heat-Related Illness",
+          "url": "https://stacks.cdc.gov/view/cdc/142633"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "income-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "按收入水平确定的",
+      "example_en": "income-based rent subsidies",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Federal Student Aid — Repayment plans",
+          "url": "https://studentaid.gov/manage-loans/repayment/plans"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "patient-centered",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以患者为中心的",
+      "example_en": "patient-centered care in hospitals",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "AHRQ — Patient-Centered Care",
+          "url": "https://digital.ahrq.gov/health-care-theme/patient-centered-care?page=0"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "public-facing",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "面向公众的",
+      "example_en": "a public-facing website for the agency",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Hertfordshire Community NHS Trust — Website Design and Implementation Officer",
+          "url": "https://www.jobs.service.gov.uk/jobs/6ac3ae99e7d4cf609bde35c9"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "transit-oriented",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以公共交通为导向规划的",
+      "example_en": "transit-oriented development near the station",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Federal Transit Administration — Transit-Oriented Development",
+          "url": "https://www.transit.dot.gov/TOD"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "community-led",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由社区主导的",
+      "example_en": "a community-led recycling program",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Journal of the International AIDS Society — A Community-Led Integrated HIV, Viral Hepatitis and Sexually Transmitted Infections Testing Programme in Lebanon to Reach Key Populations",
+          "url": "https://europepmc.org/article/MED/43046588"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "climate-friendly",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "对气候影响较小的；有助于减轻气候变化影响的",
+      "example_en": "climate-friendly travel options",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Public Contracts Scotland — Local Heat and Energy Efficiency Strategies",
+          "url": "https://www.publiccontractsscotland.gov.uk/search/show/search_view.aspx?ID=FEB498503"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "climate-neutral",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "气候中和的；在给定范围和时期内不对气候产生净影响的",
+      "example_en": "the company aims to be climate-neutral by 2030",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "European Commission — Guidelines for a just transition towards climate neutrality",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A52021DC0801"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "carbon-negative",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "碳负排放的；在所述核算范围内移除的碳多于排放的",
+      "example_en": "carbon-negative building materials",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IPCC — Global Warming of 1.5°C, Chapter 1",
+          "url": "https://www.ipcc.ch/sr15/chapter/chapter-1/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "zero-carbon",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "零碳的；在所述范围内不产生碳排放的",
+      "example_en": "zero-carbon energy sources",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IPCC — Global Warming of 1.5°C, Chapter 1",
+          "url": "https://www.ipcc.ch/sr15/chapter/chapter-1/"
+        }
+      ],
+      "note": "核算范围依语境而定，不自动涵盖全生命周期。"
+    },
+    {
+      "headword": "zero-emissions",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "零排放的；在所述运行环节或核算范围内不产生相关排放的",
+      "example_en": "zero-emissions vehicles",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Architecture, structures and construction — The zero-emissions resource pool: construction materials compatible with a realistic view of delivering zero-emissions in the UK by 2050",
+          "url": "https://europepmc.org/article/MED/40918219"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "water-intensive",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "用水量大的；耗水量高的",
+      "example_en": "water-intensive crops like rice",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "World Bank — Global Water Security & Sanitation Partnership",
+          "url": "https://www.worldbank.org/en/news/feature/2021/11/15/global-water-security-sanitation-partnership-working-with-country-partners-for-a-resilient-water-future"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "water-scarce",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "缺水的，水资源稀缺的",
+      "example_en": "water-scarce regions in the Middle East",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "World Bank — Global Water Security & Sanitation Partnership",
+          "url": "https://www.worldbank.org/en/news/feature/2021/11/15/global-water-security-sanitation-partnership-working-with-country-partners-for-a-resilient-water-future"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "employee-owned",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由员工全部或部分持有的",
+      "example_en": "an employee-owned company",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "London City Hall — London Ownership Hub",
+          "url": "https://www.london.gov.uk/decisions/dd2575-london-ownership-hub"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "worker-owned",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由工人共同拥有的",
+      "example_en": "worker-owned cooperatives",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "London City Hall — London Ownership Hub",
+          "url": "https://www.london.gov.uk/decisions/dd2575-london-ownership-hub"
+        }
+      ],
+      "note": "常见于合作社语境。"
+    },
+    {
+      "headword": "family-owned",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由一个家族持有的",
+      "example_en": "a family-owned restaurant",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Small Business Administration — Critical Suppliers Prize Competition award announcement",
+          "url": "https://www.sba.gov/sba-newsroom/2026/09/24/sba-announces-18-million-awards-small-businesses-critical-suppliers-competition/"
+        }
+      ],
+      "note": "侧重所有权，不一定由家族成员直接经营。"
+    },
+    {
+      "headword": "women-owned",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由女性拥有的",
+      "example_en": "women-owned small businesses",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Small Business Administration — RapidGov Solutions profile",
+          "url": "https://search.certifications.sba.gov/profile/SCEHLB8T7XJ6/10C99"
+        }
+      ],
+      "note": "具体认证对持有比例等条件可能另有规定。"
+    },
+    {
+      "headword": "minority-owned",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由少数族裔成员拥有的",
+      "example_en": "minority-owned firms",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Small Business Administration — RapidGov Solutions profile",
+          "url": "https://search.certifications.sba.gov/profile/SCEHLB8T7XJ6/10C99"
+        }
+      ],
+      "note": "具体认证对持有比例等条件可能另有规定。"
+    },
+    {
+      "headword": "month-on-month",
+      "category": "新闻与公共议题",
+      "pos": "adv.",
+      "meaning_zh": "与上月相比；环比",
+      "example_en": "sales fell month-on-month",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Office for National Statistics — GDP: Getting the best insight each month",
+          "url": "https://blog.ons.gov.uk/2025/09/12/gdp-getting-the-best-insight-each-month/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "week-on-week",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与上周相比的；周环比的",
+      "example_en": "week-on-week sales growth",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Office for National Statistics — Economic activity and social change, 12 August 2021",
+          "url": "https://www.ons.gov.uk/economy/economicoutputandproductivity/output/bulletins/economicactivityandsocialchangeintheukrealtimeindicators/12august2021"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "conflict-affected",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "受冲突影响的",
+      "example_en": "schools in conflict-affected areas",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UNICEF — Ukraine education case study",
+          "url": "https://www.unicef.org/media/162671/file/Education%20Case%20study%20-%20Ukraine%202024.pdf#page=2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "disaster-prone",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "易受灾的",
+      "example_en": "disaster-prone mountain provinces",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Brazilian journal of biology = Revista brasleira de biologia — Classification of food security status in disaster-prone areas: a comparative analysis of machine learning models using Support Vector Machine, Random Forest, and Logistic Regression",
+          "url": "https://europepmc.org/article/MED/42233850"
+        }
+      ],
+      "note": "与 disaster-hit 相对：-prone 指容易发生灾害，-hit 指已经受灾。"
+    },
+    {
+      "headword": "war-affected",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "受战争影响的",
+      "example_en": "war-affected children",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UNICEF — Ukraine education case study",
+          "url": "https://www.unicef.org/media/162671/file/Education%20Case%20study%20-%20Ukraine%202024.pdf#page=2"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "science-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以科学为依据的",
+      "example_en": "science-based policy advice",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "British journal of sports medicine — Rethinking 'science-based' policy in sport: complexity, evidence and the limits of reductionism",
+          "url": "https://europepmc.org/article/MED/42869624"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "low-stakes",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "后果轻、风险或压力不大的",
+      "example_en": "a low-stakes quiz that doesn't count toward the grade",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Journal of dental education — A Low-Stakes Foundation Assessment to Promote Student Success",
+          "url": "https://europepmc.org/article/MED/42841336"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "capacity-building",
+      "category": "新闻与公共议题",
+      "pos": "n.",
+      "meaning_zh": "能力建设；提升人员或机构开展工作所需的能力",
+      "example_en": "the NGO focuses on capacity-building in local schools",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UN Statistics Division — Sustainable Development Goal 6",
+          "url": "https://unstats.un.org/sdgs/report/2025/goal-06/"
+        }
+      ],
+      "note": "作名词时也常写作 capacity building。"
+    },
+    {
+      "headword": "age-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "基于年龄的，按年龄划分的",
+      "example_en": "age-based ratings help parents choose movies",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "European journal of ageing — Age-based stereotypes in hiring and training: how digitalization and labor shortages reshape employer decisions",
+          "url": "https://europepmc.org/article/MED/42573825"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "right-to-repair",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与维修权有关的；旨在让产品所有者能自行或委托他人修理的",
+      "example_en": "right-to-repair laws for smartphones",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Council of the EU — Council gives final approval to right-to-repair directive",
+          "url": "https://www.consilium.europa.eu/en/press/press-releases/2024/05/30/circular-economy-council-gives-final-approval-to-right-to-repair-directive/"
+        }
+      ],
+      "note": "名词通常写作 right to repair。"
+    },
+    {
+      "headword": "place-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "基于特定地方的，结合当地情况的",
+      "example_en": "a place-based approach to education",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Government — Partnerships for People and Place",
+          "url": "https://www.gov.uk/government/publications/partnerships-for-people-and-place/partnerships-for-people-and-place-guidance-for-local-expressions-of-interest"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "locally-led",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "由当地主导的",
+      "example_en": "locally-led development projects",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Government — Partnerships for People and Place",
+          "url": "https://www.gov.uk/government/publications/partnerships-for-people-and-place/partnerships-for-people-and-place-guidance-for-local-expressions-of-interest"
+        }
+      ],
+      "note": "也常写作 locally led。"
+    },
+    {
+      "headword": "net-negative",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "净值为负的；在气候语境中指净排放为负的",
+      "example_en": "net-negative carbon emissions",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IPCC — AR6 Working Group III, Chapter 6: Energy systems",
+          "url": "https://www.ipcc.ch/report/ar6/wg3/chapter/chapter-6/"
+        }
+      ],
+      "note": ""
     }
   ]
 }
