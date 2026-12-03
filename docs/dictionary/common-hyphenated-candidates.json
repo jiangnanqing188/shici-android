@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "status": "candidate_only",
+  "scope": "拾词常用英语连字符缺词；候选释义与用法独立保留，尚未接入运行时。",
+  "baseline": {
+    "source": "ECDICT",
+    "version": "bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b",
+    "asset_sha256": "71ed9862db593614a529152f97852b35928f3f3f2f6c5b554faca31e95dd2955"
+  },
+  "entries": [
+    {
+      "headword": "self-storage",
+      "category": "日常生活",
+      "pos": "n.",
+      "meaning_zh": "自助仓储；可租用独立储物间，自己存取物品的服务",
+      "example_en": "rent a self-storage unit",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge Business English Dictionary — self-storage",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/self-storage"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "pet-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "允许携带宠物的；对宠物友好的",
+      "example_en": "a pet-friendly hotel",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge English Dictionary — pet-friendly",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/pet-friendly"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "child-friendly",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "适合儿童的；便于儿童使用的",
+      "example_en": "a child-friendly menu",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge English Dictionary — child-friendly",
+          "url": "https://dictionary.cambridge.org/us/dictionary/english/child-friendly"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "nut-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含坚果（成分）的",
+      "example_en": "nut-free snacks for school",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "UK Department for Education — School food standards: allergy guide",
+          "url": "https://www.gov.uk/government/publications/school-food-standards-allergy-guide/school-food-standards-allergy-guide"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "dairy-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "不含乳制品的",
+      "example_en": "dairy-free milk alternatives",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Kingston and Richmond NHS Foundation Trust — Gastro-oesophageal reflux in babies",
+          "url": "https://www.kingstonandrichmond.nhs.uk/services/healthcare-professionals/how-refer/paediatric-referrals/gastro-oesophageal-reflux-babies"
+        }
+      ],
+      "note": "与 lactose-free（无乳糖）不等同。"
+    },
+    {
+      "headword": "plant-based",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "以植物性食材为主的；植物来源的",
+      "example_en": "a plant-based diet",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "University College London Hospitals — A nourishing plant-based diet",
+          "url": "https://www.uclh.nhs.uk/patients-and-visitors/patient-information-pages/nourishing-plant-based-diet"
+        }
+      ],
+      "note": "并不总等于 vegan（纯素）；具体含义取决于语境。"
+    },
+    {
+      "headword": "shelf-stable",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "（食品）未开封时可在常温下存放的，无需冷藏",
+      "example_en": "shelf-stable packaged meals",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge English Dictionary — shelf-stable",
+          "url": "https://dictionary.cambridge.org/dictionary/english/shelf-stable"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "all-you-can-eat",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "（自助餐等）不限量的；（按固定价格提供的服务）不限使用量的",
+      "example_en": "an all-you-can-eat buffet",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge English Dictionary — all-you-can-eat",
+          "url": "https://dictionary.cambridge.org/dictionary/english/all-you-can-eat?topic=restaurants-and-cafes"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "step-free",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "无台阶的；无需走楼梯即可到达的",
+      "example_en": "step-free access to the platform",
+      "sources": [
+        {
+          "kind": "dictionary",
+          "title": "Cambridge English Dictionary — step-free",
+          "url": "https://dictionary.cambridge.org/dictionary/english/step-free"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "spill-proof",
+      "category": "日常生活",
+      "pos": "adj.",
+      "meaning_zh": "防洒漏的；设计成不易溢出的",
+      "example_en": "a spill-proof travel mug",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Philips — Avent Decorated Cup SCF609/01",
+          "url": "https://www.usa.philips.com/c-p/SCF609_01/avent-avent-decorated-cup"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "ai-powered",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "由人工智能驱动的；采用AI技术的",
+      "example_en": "an AI-powered translation tool",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft — What is Copilot, and How Can You Use It?",
+          "url": "https://www.microsoft.com/en-us/microsoft-copilot/for-individuals/do-more-with-ai/general-ai/what-is-copilot"
+        }
+      ],
+      "note": "原文常写作 AI-powered；索引键按现有查词规则小写。"
+    },
+    {
+      "headword": "password-protected",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "需密码才能访问的；受密码保护的",
+      "example_en": "a password-protected folder",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Support — Protect an Excel file",
+          "url": "https://support.microsoft.com/en-us/excel/get-started/protect-an-excel-file?WT.mc_id=ES-MVP-5002204"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "screen-sharing",
+      "category": "数字科技与办公",
+      "pos": "n.",
+      "meaning_zh": "屏幕共享（把屏幕内容实时展示给他人的功能）",
+      "example_en": "turn on screen-sharing during the call",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Apple Developer Documentation — Protecting sensitive content when screen sharing and remote control are active",
+          "url": "https://developer.apple.com/documentation/swiftui/protecting-sensitive-content-when-screen-sharing"
+        }
+      ],
+      "note": "作名词时也常写 screen sharing；本项仅处理连字符写法。"
+    },
+    {
+      "headword": "self-hosted",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "自托管的；由使用方在自己管理的环境中部署运行的",
+      "example_en": "a self-hosted email server",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "GitHub Docs — Self-hosted runners reference",
+          "url": "https://docs.github.com/en/actions/reference/runners/self-hosted-runners"
+        }
+      ],
+      "note": "自托管也可使用自行管理的云服务器，并不限定物理部署位置。"
+    },
+    {
+      "headword": "voice-to-text",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "语音转文字的（把口述内容自动转成文字）",
+      "example_en": "a voice-to-text feature",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google Cloud Blog — Cloud Speech API improves longform audio recognition and adds 30 new language variants",
+          "url": "https://cloud.google.com/blog/products/gcp/cloud-speech-api-improves-longform-audio-recognition-and-adds-30-new-language-variants"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "low-latency",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "低延迟的；输入、传输或处理后等待时间较短的",
+      "example_en": "a low-latency network",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google Cloud Blog — Introducing Falcon: a reliable low-latency hardware transport",
+          "url": "https://cloud.google.com/blog/topics/systems/introducing-falcon-a-reliable-low-latency-hardware-transport"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "user-facing",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "面向用户的（用户直接接触或操作的界面与功能）",
+      "example_en": "user-facing design changes",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Microsoft Learn — Speech Recognition with Windows AI APIs",
+          "url": "https://learn.microsoft.com/en-us/windows/ai/apis/speech-recognition"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "cloud-based",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "基于云端的；依托云计算基础设施运行或提供的",
+      "example_en": "a cloud-based storage service",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Google Cloud — Software as a service (SaaS)",
+          "url": "https://cloud.google.com/saas"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "remote-first",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "远程优先的（公司或流程默认以远程协作方式运作）",
+      "example_en": "a remote-first company",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "GitLab — GitLab Diversity, Inclusion, and Belonging",
+          "url": "https://about.gitlab.com/blog/our-journey-to-a-diverse-and-inclusive-workplace/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "in-app",
+      "category": "数字科技与办公",
+      "pos": "adj.",
+      "meaning_zh": "应用内的（发生在某款手机或软件应用内部）",
+      "example_en": "in-app purchases",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "Apple Developer Documentation — Apple In-App Purchase",
+          "url": "https://developer.apple.com/design/human-interface-guidelines/apple-in-app-purchase"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "evidence-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "基于证据的；以科学研究或数据为依据的",
+      "example_en": "evidence-based policy decisions",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "WHO — New WHO factsheet: how can we tell if plant-based products are healthy?",
+          "url": "https://www.who.int/europe/news-room/22-12-2021-new-who-factsheet-how-can-we-tell-if-plant-based-products-are-healthy"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "community-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "以社区为基础的；在社区开展或依托社区资源的",
+      "example_en": "a community-based health program",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "WHO — Mapping community-based care and support",
+          "url": "https://www.who.int/europe/publications/i/item/WHO-EURO-2025-12081-51853-79478"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "needs-based",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "按实际需求分配或设计的",
+      "example_en": "needs-based funding for schools",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "WHO EMRO — Sustainability and partnership",
+          "url": "https://applications.emro.who.int/dsaf/dsa787.pdf#page=115"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "school-aged",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "学龄的；处于通常上学年龄段的",
+      "example_en": "school-aged children at home",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "CDC — Managing Obesity in Schools",
+          "url": "https://www.cdc.gov/school-health-conditions/chronic/obesity.html"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "low-income",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "低收入的；收入处于相对较低水平的",
+      "example_en": "low-income families",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IPCC — AR6 Synthesis Report: Summary for Policymakers",
+          "url": "https://www.ipcc.ch/report/ar6/syr/longer-report/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "climate-related",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "与气候或气候变化有关的",
+      "example_en": "climate-related disasters",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "IPCC — AR6 Synthesis Report: Summary for Policymakers",
+          "url": "https://www.ipcc.ch/report/ar6/syr/longer-report/"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "flood-prone",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "易发生洪涝的；易被洪水淹没的",
+      "example_en": "a flood-prone river valley",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "FEMA — Managing Floodplain Development Through the NFIP: Part I",
+          "url": "https://www.fema.gov/pdf/fima/FEMA511-02-Chapter1.pdf#page=3"
+        }
+      ],
+      "note": ""
+    },
+    {
+      "headword": "emissions-free",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "（在所指活动、环节或口径下）不产生相应排放的；零排放的",
+      "example_en": "emissions-free public transport",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US Department of Energy — NRC Certifies First U.S. Small Modular Reactor Design",
+          "url": "https://stage.energy.gov/ne/articles/nrc-certifies-first-us-small-modular-reactor-design"
+        }
+      ],
+      "note": "不要从运行环节的零排放推定全生命周期零排放。"
+    },
+    {
+      "headword": "net-zero",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "净零排放的；在特定范围和时段内，排放量与移除量达到平衡的",
+      "example_en": "a net-zero carbon target",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "United Nations — Net Zero Coalition",
+          "url": "https://www.un.org/en/climatechange/net-zero-coalition/"
+        }
+      ],
+      "note": "常见名词写法为 net zero；与不产生排放的 emissions-free 不同。"
+    },
+    {
+      "headword": "water-saving",
+      "category": "新闻与公共议题",
+      "pos": "adj.",
+      "meaning_zh": "节水的；减少用水量的",
+      "example_en": "water-saving appliances",
+      "sources": [
+        {
+          "kind": "usage",
+          "title": "US EPA WaterSense — Using Water Efficiently",
+          "url": "https://www.epa.gov/watersense/using-water-efficiently"
+        }
+      ],
+      "note": ""
+    }
+  ]
+}
