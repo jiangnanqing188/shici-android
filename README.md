@@ -26,7 +26,7 @@
 ## 能做什么
 
 - **阅读时查词**：主动开启悬浮查词，在原文上勾画取词；结果框可拖动，固定提供划词、手动输入与退出入口。
-- **离线词典与词形**：大词库使用本地 SQLite 索引，含 770,482 个可检索词头、56,001 组有来源的单跳词形关系。保留原词条和原型候选，不靠随意截词尾猜单词。
+- **离线词典与词形**：ECDICT 大词库使用本地 SQLite 索引，含 770,482 个可检索词头、56,001 组有来源的单跳词形关系。保留原词条和原型候选，不靠截词尾猜单词。平板开发分支另外内置 195 个常用连字符词，原词库优先，不影响个人补词或考试词书。
 - **个人生词本**：记录查询次数与时间，支持搜索、日期筛选、排序、收藏、笔记和掌握状态；移除时明确选择撤销最近一次查询或删除该词全部学习记录。
 - **补充词义**：为查询词添加自己的释义，与原始词典分别保存。
 - **每天复习**：考研、六级与个人生词共同参与，每日新词目标默认合计 20，优先个人生词，采用四选一作答、复习调度与重启续学。
@@ -173,6 +173,8 @@ cp .tools/generated-study-books/dictionary/study-books.tsv.bin \
 
 ## 词库来源与许可
 
-完整查询词库来自 [ECDICT](https://github.com/skywind3000/ECDICT)，固定版本为 `bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b`，其 MIT 声明保留在 [ECDICT-LICENSE.txt](app/src/main/assets/dictionary/ECDICT-LICENSE.txt)。考试词书来源与固定版本另见来源清单；资产清单中历史的 `redistribution_status` 不因本次公开改写。
+查询主库为 [ECDICT](https://github.com/skywind3000/ECDICT)，固定版本为 `bc015ed2e24a7abef49fc6dbbb7fe32c1dadaf8b`，其 MIT 声明保留在 [ECDICT-LICENSE.txt](app/src/main/assets/dictionary/ECDICT-LICENSE.txt)。考试词书来源与固定版本另见来源清单；资产清单中历史的 `redistribution_status` 不因本次公开改写。
+
+平板开发分支的[内置连字符词表](app/src/main/assets/dictionary/common-hyphenated.tsv)独立于 ECDICT，不需要额外构建。词头、释义和用法来源见[候选底稿](docs/dictionary/common-hyphenated-candidates.json)；例句中文参考 Gemini 4 Neon 译稿，仅供阅读查词使用。
 
 项目自身源码许可证尚未确定；不把第三方词库的 MIT 声明扩展为整个项目的许可证。原始词库、生成数据库、APK、模型、签名及个人数据不纳入 Git；APK 仅通过 Releases 作为测试包分发。
