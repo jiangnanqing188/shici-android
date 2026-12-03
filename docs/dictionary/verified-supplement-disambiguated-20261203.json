@@ -1,0 +1,465 @@
+{
+  "schema_version": 1,
+  "status": "verified_data_only_not_wired_into_app",
+  "reviewed_on": "2026-12-03",
+  "review_scope": "逐条复查其余 35 个初校疑点及上一批待改的 analogue bag。entries 为独立收录；deferred 为不独立收录或待证项。历史批次保留，以此处重审的 ID 为当前处置。",
+  "advisor_model": "gemini-4-neon-high",
+  "advisor_effort_requested": "high",
+  "entries": [
+    {
+      "candidate_id": "S204",
+      "headword": "analogue bag",
+      "kind": "internet_expression",
+      "definition_zh": "装着书、针织用品等的随身包，方便闲暇时不用手机也有事可做。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/01/19/new-words-19-january-2026/",
+      "source_basis": "Cambridge 词典编辑新词观察：包中放书、针织用品等非手机消遣用品，以减少闲暇时用智能手机。",
+      "key": "analogue bag"
+    },
+    {
+      "candidate_id": "P046",
+      "headword": "Annie Swanepoel",
+      "kind": "proper_name",
+      "definition_zh": "儿童及青少年精神科医生，参与过关于狩猎采集社会儿童成长的研究。",
+      "source_url": "https://www.cam.ac.uk/research/news/hunter-gatherer-childhoods-may-offer-clues-to-improving-education-and-wellbeing-in-developed",
+      "source_basis": "剑桥报道明确她是儿童及青少年精神科医生、此研究作者之一。",
+      "key": "annie swanepoel"
+    },
+    {
+      "candidate_id": "P049",
+      "headword": "Association for Child and Adolescent Mental Health",
+      "kind": "proper_name",
+      "definition_zh": "英国一家推动儿童和青少年心理健康研究及实践的慈善机构。",
+      "source_url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search/-/charity-details/1042760/governing-document",
+      "source_basis": "英国慈善监管记录说明机构使命为促进儿童青少年心理健康科学与实践。",
+      "key": "association for child and adolescent mental health"
+    },
+    {
+      "candidate_id": "P008",
+      "headword": "Benin Bronzes",
+      "kind": "proper_name",
+      "definition_zh": "古贝宁王国（今尼日利亚南部）的艺术品，主要是黄铜、青铜等铜合金制成的饰板和雕像，也可包括象牙和木雕等器物。",
+      "source_url": "https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba",
+      "source_basis": "Smithsonian 理事会归还文物记录明确广义范围可包括黄铜饰板、象牙和木雕；其非洲艺术馆展览提供铜合金器物实例。UNESCO 中文用「贝宁青铜器」。",
+      "source_urls": [
+        "https://africa.si.edu/exhibitions/benin-bronzes-ambassadors-oba",
+        "https://www.si.edu/sites/default/files/unit/regents/approved_april_2023_board_minutes.pdf#page=5",
+        "https://courier.unesco.org/zh/articles/helanbowuguanzhimianbenguozhiminshi"
+      ],
+      "display_zh": "贝宁青铜器",
+      "key": "benin bronzes"
+    },
+    {
+      "candidate_id": "P296",
+      "headword": "Codex Sinaiticus",
+      "kind": "proper_name",
+      "definition_zh": "现存最古老的希腊文基督教《圣经》抄本之一，写于公元四世纪，部分由大英图书馆收藏。",
+      "source_url": "https://www.codexsinaiticus.org/en/",
+      "source_basis": "抄本合作机构的专题站核实语言、年代、藏地分布。",
+      "source_urls": [
+        "https://www.codexsinaiticus.org/en/",
+        "https://www.codexsinaiticus.org/en/project/history.aspx"
+      ],
+      "key": "codex sinaiticus"
+    },
+    {
+      "candidate_id": "P032",
+      "headword": "Dorchester County",
+      "kind": "proper_name",
+      "definition_zh": "美国多个县共用的县名，见于马里兰州和南卡罗来纳州；具体所指要看所在州。",
+      "source_url": "https://www.dorchestermd.gov/",
+      "source_basis": "两个县政府均用原英文名。中文释义列出同名而不把裸词头强绑马里兰，不造固定中文译名。",
+      "source_urls": [
+        "https://www.dorchestermd.gov/",
+        "https://www.dorchestercountysc.gov/our-county"
+      ],
+      "key": "dorchester county"
+    },
+    {
+      "candidate_id": "P017",
+      "headword": "Dungeons & Dragons",
+      "kind": "proper_name",
+      "definition_zh": "玩家扮演各自的角色、共同展开冒险的桌面角色扮演游戏。",
+      "source_url": "https://wpn.wizards.com/zh-Hant/products?type=dungeons-and-dragons",
+      "source_basis": "官方产品页使用繁体「龍與地下城」，官方 D&D Beyond 介绍玩家扮演角色并共同冒险。",
+      "source_urls": [
+        "https://wpn.wizards.com/zh-Hant/products?type=dungeons-and-dragons",
+        "https://www.dndbeyond.com/sources/dnd/basic-rules-2014/introduction"
+      ],
+      "display_zh": "龙与地下城",
+      "key": "dungeons & dragons"
+    },
+    {
+      "candidate_id": "S135",
+      "headword": "FOBO",
+      "kind": "abbreviation",
+      "definition_zh": "（决策）怕还有更好的选项而迟迟不作决定；（职场）担心自己或自己的工作因技术变化而被淘汰。",
+      "source_url": "https://www.ted.com/talks/patrick_mcginnis_how_to_make_faster_decisions",
+      "source_basis": "两个独立展开分别见该决策术语提出者的 TED 演讲、Gallup 职场调查，只建一条并列两个义项。",
+      "source_urls": [
+        "https://www.ted.com/talks/patrick_mcginnis_how_to_make_faster_decisions",
+        "https://news.gallup.com/poll/510551/workers-fear-technology-making-jobs-obsolete.aspx"
+      ],
+      "expansion": "fear of a better option / fear of becoming obsolete",
+      "context_zh": "决策 / 职场和技术变化",
+      "key": "fobo"
+    },
+    {
+      "candidate_id": "P295",
+      "headword": "Lindisfarne Gospels",
+      "kind": "proper_name",
+      "definition_zh": "收录四部福音书的中世纪彩饰手抄本，一般认为制作于英格兰林迪斯法恩修道院。",
+      "source_url": "https://searcharchives.bl.uk/catalog/040-001102725",
+      "source_basis": "大英图书馆馆藏目录 Cotton MS Nero D IV 记载四部福音书与多数研究者支持的制作地点，也提到其他学说。",
+      "key": "lindisfarne gospels"
+    },
+    {
+      "candidate_id": "P289",
+      "headword": "Marine Management Organisation",
+      "kind": "proper_name",
+      "definition_zh": "英国负责英格兰海域海洋空间规划、海上活动许可和渔业管理等事务的公共机构。",
+      "source_url": "https://www.gov.uk/government/organisations/marine-management-organisation/about",
+      "source_basis": "GOV.UK 著录其公共机构身份和三项职能；渔业职责另涉及船舶许可和执法，正文未列全。",
+      "key": "marine management organisation"
+    },
+    {
+      "candidate_id": "P085",
+      "headword": "Mozilla Project",
+      "kind": "proper_name",
+      "definition_zh": "源自 Netscape 开放浏览器源代码的开源软件项目。",
+      "source_url": "https://www.mozilla.org/en-US/about/history/",
+      "source_basis": "Mozilla 项目官方历史明确于 1998 年随 Netscape 浏览器套件源代码发布而启动。",
+      "key": "mozilla project"
+    },
+    {
+      "candidate_id": "P042",
+      "headword": "National Museum of Natural History",
+      "kind": "proper_name",
+      "definition_zh": "国家自然历史博物馆；不止一家机构使用这一名称，例如位于美国华盛顿的史密森学会所属馆和位于菲律宾马尼拉的同名馆。",
+      "source_url": "https://naturalhistory.si.edu/visit",
+      "source_basis": "华盛顿、马尼拉两家机构的官网均明确使用同样拼法。不把同名机构说成分馆。",
+      "source_urls": [
+        "https://naturalhistory.si.edu/visit",
+        "https://www.nationalmuseum.gov.ph/our-museums/national-museum-of-natural-history/"
+      ],
+      "key": "national museum of natural history"
+    },
+    {
+      "candidate_id": "P101",
+      "headword": "National Portrait Gallery",
+      "kind": "proper_name",
+      "definition_zh": "国家肖像馆；美国华盛顿、英国伦敦和澳大利亚堪培拉都有使用这一名称的机构。",
+      "source_url": "https://www.si.edu/newsdesk/factsheets/national-portrait-gallery",
+      "source_basis": "三个馆的官方页面明确使用 National Portrait Gallery；列举同名而不默认一国。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/national-portrait-gallery",
+        "https://www.npg.org.uk/visit/",
+        "https://www.portrait.gov.au/"
+      ],
+      "key": "national portrait gallery"
+    },
+    {
+      "candidate_id": "P045",
+      "headword": "Nikhil Chaudhary",
+      "kind": "proper_name",
+      "definition_zh": "进化人类学研究者，研究狩猎采集社会的儿童照料、社会关系等问题。",
+      "source_url": "https://www.cam.ac.uk/research/news/hunter-gatherer-childhoods-may-offer-clues-to-improving-education-and-wellbeing-in-developed",
+      "source_basis": "剑桥团队报道他在狩猎采集群体研究儿童照料，有合作照料等实地工作。",
+      "key": "nikhil chaudhary"
+    },
+    {
+      "candidate_id": "P267",
+      "headword": "Nobel Peace Center",
+      "kind": "proper_name",
+      "definition_zh": "位于挪威奥斯陆，介绍诺贝尔和平奖及其得主事迹的博物馆。",
+      "source_url": "https://www.nobelpeacecenter.org/en/about-us",
+      "source_basis": "中心官网中、英版核实中文名、馆址和博物馆职能。",
+      "source_urls": [
+        "https://www.nobelpeacecenter.org/en/about-us",
+        "https://www.nobelpeacecenter.org/chinese"
+      ],
+      "display_zh": "诺贝尔和平中心",
+      "key": "nobel peace center"
+    },
+    {
+      "candidate_id": "S259",
+      "headword": "OFN",
+      "kind": "abbreviation",
+      "definition_zh": "（赌咒强调）我发誓、我说真的；也可用于粗俗地表示强烈否定或拒绝，相当于“绝不”“门儿都没有”。",
+      "source_url": "https://www.dictionary.com/culture/acronyms/ofn",
+      "source_basis": "Dictionary.com 缩写专题列两种展开；对 foenem 的字面所指，其他记录不同，不写「对头」或词源，仅翻译两种有例证的语用功能。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/ofn",
+        "https://rapdictionary.com/meaning/ofn/",
+        "https://rapdictionary.com/meaning/foenem/"
+      ],
+      "expansion": "on foenem (also on foe and ’nem) / oh fuck no",
+      "context_zh": "网络俚语",
+      "key": "ofn"
+    },
+    {
+      "candidate_id": "P154",
+      "headword": "Paul Sabatier University",
+      "kind": "proper_name",
+      "definition_zh": "法国图卢兹第三大学的英文名称。该校以科学、技术和医学为主要领域，2025 年由新设的 Université de Toulouse 接替。",
+      "source_url": "https://www.utoulouse.fr/en/about-us",
+      "source_basis": "法国法令规定从 2025 年 1 月 1 日起新设的 Université de Toulouse 取代图卢兹第三大学并纳入其他院校；大学作历史名沿用，不作简单改名。",
+      "source_urls": [
+        "https://www.utoulouse.fr/en/about-us",
+        "https://www.legifrance.gouv.fr/jorf/id/JORFSCTA000050732912"
+      ],
+      "key": "paul sabatier university"
+    },
+    {
+      "candidate_id": "P170",
+      "headword": "Representative List of the Intangible Cultural Heritage of Humanity",
+      "kind": "proper_name",
+      "definition_zh": "联合国教科文组织根据《保护非物质文化遗产公约》设立的名录，旨在让公众更了解非物质文化遗产及其重要性，并促进尊重文化多样性的对话。",
+      "source_url": "https://ich.unesco.org/en/convention",
+      "source_basis": "公约第 16 条原文列出提高非遗知名度、增进认识和促进对话；公约中文版使用该名。",
+      "source_urls": [
+        "https://ich.unesco.org/en/convention",
+        "https://ich.unesco.org/doc/src/2003_Convention_Basic_Texts_2024_version_ZH.pdf#page=17"
+      ],
+      "display_zh": "人类非物质文化遗产代表作名录",
+      "key": "representative list of the intangible cultural heritage of humanity"
+    },
+    {
+      "candidate_id": "S249",
+      "headword": "searchless retail",
+      "kind": "expressive_term",
+      "definition_zh": "用人工智能工具找商品、无需自己搜索的网购方式，不一定由人工智能代为下单。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/06/22/new-words-22-june-2026/",
+      "source_basis": "Cambridge 新词观察与 predictive shopping、agentic commerce 分开；用例允许但不要求在 AI 对话中购买。",
+      "context_zh": "电子商务新用语",
+      "key": "searchless retail"
+    }
+  ],
+  "deferred": [
+    {
+      "candidate_id": "P003",
+      "headword": "U.S. Environmental Protection Agency",
+      "kind": "proper_name",
+      "definition_zh": "美国联邦环境监管机构，负责实施和执行联邦环境保护法规等。",
+      "source_url": "https://www.epa.gov/aboutepa/our-mission-and-what-we-do",
+      "source_basis": "商务部门明确此英文全称和中文名；原 ECDICT 只有不带国别的词头及释义“环境保护署”，不能仅据此认定同实体或自动分流。暂留明确国别的独立释义待核，不收裸 EPA。",
+      "source_urls": [
+        "https://www.epa.gov/aboutepa/our-mission-and-what-we-do",
+        "https://chinawto.mofcom.gov.cn/article/jsbl/zszc/202511/20251103606671.shtml"
+      ],
+      "display_zh": "美国环境保护署",
+      "decision": "possible_alias_no_auto_route",
+      "advisor_decision": "PASS",
+      "advisor_comment": "不自动并入无国别旧词头的审慎处置妥当，译名与释义准确。"
+    },
+    {
+      "candidate_id": "P012",
+      "headword": "Time to Act",
+      "kind": "proper_name",
+      "definition_zh": "是时候行动了；作为标题，在英国皇家莎士比亚剧团资料中可指研究莎士比亚戏剧教学对儿童及青少年语言、社交和情绪发展的影响的项目。",
+      "source_url": "https://www.rsc.org.uk/research/current-research/time-to-act",
+      "source_basis": "剧团确有此标题，UNEP 也将其用作普通号召，不单建剧团义。",
+      "source_urls": [
+        "https://www.rsc.org.uk/research/current-research/time-to-act",
+        "https://www.unep.org/news-and-stories/speech/case-climate-action-closed-time-act"
+      ],
+      "context_zh": "皇家莎士比亚剧团艺术教育语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "已补全“影响”，语义完整通顺，语境限定处置妥当。"
+    },
+    {
+      "candidate_id": "P029",
+      "headword": "Sinclair dinosaur exhibit",
+      "kind": "proper_name",
+      "definition_zh": "辛克莱石油公司在 1964—1965 年纽约世界博览会上办的恐龙展。",
+      "source_url": "https://www.nps.gov/articles/000/tourism-and-dinosaurs.htm",
+      "source_basis": "美国国家公园管理局称正式展区 Dinoland；原词组是描述性短语，不能当正式唯一专名。",
+      "context_zh": "1964—1965 年纽约世博会语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "识别为描述性短语并作语境处置恰当，释义自然准确。"
+    },
+    {
+      "candidate_id": "P030",
+      "headword": "U.S. Supreme Court",
+      "kind": "proper_name",
+      "definition_zh": "美国联邦司法体系的最高法院。",
+      "source_url": "https://www.supremecourt.gov/about/constitutional.aspx",
+      "source_basis": "原 ECDICT 已有 supreme court of the united states、united states supreme court 两个同实体词头；完整题面写法只留同义变体候选，不新建也不分流到泛称 Supreme Court。",
+      "source_urls": [
+        "https://www.supremecourt.gov/about/constitutional.aspx",
+        "https://qyfw.nbyz.gov.cn/zygxpt/fzfw/zylfw/qqyxsswsfswzy/art/2024/art_ee5502e67a8544e383ff203921721682.html"
+      ],
+      "display_zh": "美国联邦最高法院",
+      "decision": "alias_same_entity_no_new_entry",
+      "advisor_decision": "PASS",
+      "advisor_comment": "释义准确，同实体归并至美国最高法院而非泛称，处置恰当。"
+    },
+    {
+      "candidate_id": "P036",
+      "headword": "Peacock",
+      "kind": "proper_name",
+      "definition_zh": "NBCUniversal 旗下的流媒体平台。",
+      "source_url": "https://www.peacocktv.com/",
+      "source_basis": "Peacock 官网可确认平台归属；旧词头已有孔雀等义，品牌义只能留作语境候选。",
+      "context_zh": "影视流媒体语境",
+      "decision": "context_existing_key",
+      "advisor_decision": "PASS",
+      "advisor_comment": "不覆盖“孔雀”旧义，留作语境候选恰当，释义简洁准确。"
+    },
+    {
+      "candidate_id": "P048",
+      "headword": "University of Cambridge",
+      "kind": "proper_name",
+      "definition_zh": "位于英国剑桥，办学历史可追溯至 1209 年的大学。",
+      "source_url": "https://www.cam.ac.uk/about-the-university/history",
+      "source_basis": "原 ECDICT 的 cambridge university 已译为剑桥大学；官网历史及中文教育部材料核实此全称和中文名，只留同实体变体候选。",
+      "source_urls": [
+        "https://www.cam.ac.uk/about-the-university/history",
+        "https://www.moe.gov.cn/jyb_xwfb/xw_fbh/moe_2069/moe_2098/moe_2250/tnull_2598.html"
+      ],
+      "display_zh": "剑桥大学",
+      "decision": "alias_same_entity_no_new_entry",
+      "advisor_decision": "PASS",
+      "advisor_comment": "释义准确，作为剑桥大学同实体变体不重复建条，处置恰当。"
+    },
+    {
+      "candidate_id": "P142",
+      "headword": "Kelly Martin",
+      "kind": "proper_name",
+      "definition_zh": "美国野地消防工作者，曾担任国际野地火灾协会会长，也曾负责优胜美地国家公园的消防与航空工作。",
+      "source_url": "https://www.iawfonline.org/members/kelly-martin/",
+      "source_basis": "协会官方履历，但同名人不应被自动归为此人，保留在语境备查。",
+      "context_zh": "野地火灾管理语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "已补人物身份引导，表述完整自然，语境备查处置恰当。"
+    },
+    {
+      "candidate_id": "P166",
+      "headword": "Citizen Archivist",
+      "kind": "proper_name",
+      "definition_zh": "志愿协助整理档案的人；在美国国家档案馆的项目中，志愿者可转录历史文件或为照片加标签。",
+      "source_url": "https://www.archives.gov/citizen-archivist",
+      "source_basis": "档案馆官方同时用此说法称呼志愿者及项目，不只作唯一项目名。",
+      "context_zh": "美国国家档案馆语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "先给通义再说明档案馆语境，不硬绑唯一项目名，自然准确。"
+    },
+    {
+      "candidate_id": "P240",
+      "headword": "Audio Working Group",
+      "kind": "proper_name",
+      "definition_zh": "音频工作组；在 W3C 指负责制定 Web 音频相关规范的工作组。",
+      "source_url": "https://www.w3.org/groups/wg/audio/",
+      "source_basis": "W3C 官网组名和任务可核；裸称不唯一，不补造英文词头。",
+      "context_zh": "W3C 技术标准语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "裸称不唯一故作语境处置，释义限定W3C语境且表述清晰。"
+    },
+    {
+      "candidate_id": "P246",
+      "headword": "Math Working Group",
+      "kind": "proper_name",
+      "definition_zh": "数学工作组；在 W3C 指负责 MathML 数学标记规范的工作组。",
+      "source_url": "https://www.w3.org/groups/wg/math/",
+      "source_basis": "W3C 官网组名和任务可核；裸称不唯一，不补造英文词头。",
+      "context_zh": "W3C 技术标准语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "裸称不唯一故作语境处置，W3C限定明确，释义简洁准确。"
+    },
+    {
+      "candidate_id": "P251",
+      "headword": "Privacy Working Group",
+      "kind": "proper_name",
+      "definition_zh": "隐私工作组；在 W3C 指负责制定 Web 隐私保护规范的工作组。",
+      "source_url": "https://www.w3.org/groups/wg/privacy/",
+      "source_basis": "W3C 官网组名和任务可核；裸称不唯一，不补造英文词头。",
+      "context_zh": "W3C 技术标准语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "措辞已自然准确，裸称作W3C语境限定处置妥当。"
+    },
+    {
+      "candidate_id": "P273",
+      "headword": "Economic Botany Collection",
+      "kind": "proper_name",
+      "definition_zh": "经济植物学馆藏；邱园的此类馆藏包括具有实用价值的植物、真菌及相关制品。",
+      "source_url": "https://www.kew.org/science/collections-and-resources/collections/economic-botany-collection",
+      "source_basis": "邱园该馆藏已核实，哈佛也有经济植物学相关馆藏；不声称哈佛的官方馆藏完全同名，不把这个词组硬绑邱园。",
+      "source_urls": [
+        "https://www.kew.org/science/collections-and-resources/collections/economic-botany-collection",
+        "https://www.huh.harvard.edu/economic-botany-library-oakes-ames"
+      ],
+      "context_zh": "英国邱园馆藏语境",
+      "decision": "context_specific",
+      "advisor_decision": "PASS",
+      "advisor_comment": "改作语境处置避免硬绑邱园，先通译后说明邱园馆藏，妥当。"
+    },
+    {
+      "candidate_id": "S024",
+      "headword": "TLDR",
+      "kind": "abbreviation",
+      "definition_zh": "（1）太长，没看；（2）长文或讨论的简短摘要，常用来标示“省流版”。",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/tldr",
+      "source_basis": "Cambridge 将无分号和带分号列为同条变体，并分列吐槽和摘要两义；旧库已有带分号键，优先留作同键新版义项候选。",
+      "expansion": "too long; didn't read",
+      "context_zh": "网络聊天、论坛",
+      "decision": "alias_with_missing_sense",
+      "advisor_decision": "PASS",
+      "advisor_comment": "两义完整准确，中文自然；归并同键并补齐摘要义的处置恰当。"
+    },
+    {
+      "candidate_id": "S060",
+      "headword": "webcast",
+      "kind": "expressive_term",
+      "definition_zh": "通过互联网播送的音频或视频节目。",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/webcast",
+      "source_basis": "Cambridge 定义为用互联网播送的节目；旧库已有网络广播与直播释义，不重复建条。",
+      "decision": "already_covered",
+      "advisor_decision": "PASS",
+      "advisor_comment": "释义简洁准确，已去除冗余套话，不重复建条处置合理。"
+    },
+    {
+      "candidate_id": "S083",
+      "headword": "IIRC",
+      "kind": "abbreviation",
+      "definition_zh": "如果我没记错；凭记忆说某件事但不完全确定时使用。",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/iirc",
+      "source_basis": "Cambridge 展开 if I remember correctly 与旧库实际释义一致，无须新增。",
+      "expansion": "if I remember correctly",
+      "context_zh": "非正式书面交流",
+      "decision": "already_covered",
+      "advisor_decision": "PASS",
+      "advisor_comment": "展开、释义及不确定语气均准确自然，不重复新增处置合理。"
+    },
+    {
+      "candidate_id": "S093",
+      "headword": "DAE",
+      "kind": "abbreviation",
+      "definition_zh": "还有别人也……吗？发帖问是否有人和自己有相同经历、习惯或看法。",
+      "source_url": "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean",
+      "source_basis": "Reddit 官方用法列出两个现在时展开；词头与旧库数据采集设备冲突。",
+      "expansion": "does anyone else / does anybody else",
+      "context_zh": "论坛、社交媒体",
+      "decision": "context_existing_key",
+      "advisor_decision": "PASS",
+      "advisor_comment": "双展开准确，中文自然；按现有键留语境义避免覆盖旧义恰当。"
+    },
+    {
+      "candidate_id": "S108",
+      "headword": "crosspost",
+      "kind": "expressive_term",
+      "definition_zh": "把一个社区里的帖子转发到另一个社区。Reddit 的转发通常附有原帖预览。",
+      "source_url": "https://support.reddithelp.com/hc/en-us/articles/4835584113684-What-is-reposting-fka-crossposting",
+      "source_basis": "Reddit 官方称 Crosspost 已改名 Repost；旧库计算机义不等于此平台用法，但旧键存在，另留语境义而不覆盖。",
+      "context_zh": "Reddit 等网络社区",
+      "decision": "context_existing_key",
+      "advisor_decision": "PASS",
+      "advisor_comment": "释义准确自然，改按现有键留语境义消除了原归类矛盾，处置得当。"
+    }
+  ]
+}
