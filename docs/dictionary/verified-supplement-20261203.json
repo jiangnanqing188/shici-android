@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "status": "verified_data_only_not_wired_into_app",
+  "reviewed_on": "2026-12-03",
+  "review_scope": "23 条之前有错义、证据不足或两轮顾问判断不一致的候选。只收公开出处支持、AGY 判 PASS 且不与原查询键冲突者；不代表全部 569 条已逐条核实。",
+  "advisor_model": "gemini-4-neon-high",
+  "advisor_effort_requested": "high",
+  "entries": [
+    {
+      "candidate_id": "P098",
+      "key": "authoring tool accessibility guidelines",
+      "headword": "Authoring Tool Accessibility Guidelines",
+      "kind": "proper_name",
+      "definition_zh": "W3C《无障碍创作工具指南》：要求创作工具自身易于无障碍使用，并帮助作者生成无障碍网页内容。",
+      "source_url": "https://www.w3.org/Translations/ATAG20-zh/",
+      "source_basis": "W3C 授权简体中文译名；指南分工具界面本身与支持制作无障碍内容两部分。"
+    },
+    {
+      "candidate_id": "S214",
+      "key": "bio-baiting",
+      "headword": "bio-baiting",
+      "kind": "network_slang",
+      "definition_zh": "（网络交友）在交友资料中夸大自己的魅力、趣味或其他特质，使本人看起来比实际更吸引人。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/01/12/new-words-12-january-2026/",
+      "source_basis": "Cambridge 定义的是夸大个人简介，不等于冒用完整虚构身份。"
+    },
+    {
+      "candidate_id": "S193",
+      "key": "firewave",
+      "headword": "firewave",
+      "kind": "term",
+      "definition_zh": "多场野火在短期内集中爆发的现象，常发生于持续高温干旱之后，也可能波及城镇。",
+      "source_url": "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/",
+      "source_basis": "Collins 年度词编辑说明是热旱后短时间多起野火，经常发生在城镇及城市，不限于建成区，也不是单场野火。"
+    },
+    {
+      "candidate_id": "S231",
+      "key": "fopo",
+      "headword": "FOPO",
+      "kind": "abbreviation",
+      "definition_zh": "fear of people’s opinions 的缩写；过度担心别人怎么看自己，或害怕受到他人评判。",
+      "source_url": "https://www.dictionary.com/culture/acronyms/fopo",
+      "source_basis": "Dictionary.com 与创用者引语支持主展开，也见 fear of other people’s opinions；并非 FOMO 的反义词。"
+    },
+    {
+      "candidate_id": "P082",
+      "key": "imaging x-ray polarimetry explorer",
+      "headword": "Imaging X-ray Polarimetry Explorer",
+      "kind": "proper_name",
+      "definition_zh": "NASA 用于观测天体 X 射线偏振的空间天文台（IXPE）。",
+      "source_url": "https://science.nasa.gov/mission/IXPE/",
+      "source_basis": "NASA 官网明确说明任务类别、对象和偏振用途。"
+    },
+    {
+      "candidate_id": "S177",
+      "key": "loud working",
+      "headword": "loud working",
+      "kind": "workplace_slang",
+      "definition_zh": "（职场新用法）刻意让同事或公众看到自己有多忙、多努力，或主动声张工作成绩的做法。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 用语观察明确是让他人注意到努力和忙碌，举通过社媒宣扬成果的例子；不是办公室音量问题。"
+    },
+    {
+      "candidate_id": "S253",
+      "key": "maxxing",
+      "headword": "maxxing",
+      "kind": "network_slang",
+      "definition_zh": "（网络）把某方面做到极致；可单用，也可接在词后构成新词。",
+      "source_url": "https://www.dictionary.com/word-of-the-year",
+      "source_basis": "Dictionary.com 释义与年度词说明均支持 maximizing 的优化义，以及单用与构词两种用法。"
+    },
+    {
+      "candidate_id": "P144",
+      "key": "north american tree-ring fire-scar network",
+      "headword": "North American tree-ring fire-scar network",
+      "kind": "term",
+      "definition_zh": "汇集北美树木年轮中的火烧痕迹记录、用于研究历史野火的数据网络。",
+      "source_url": "https://esajournals.onlinelibrary.wiley.com/doi/full/10.1002/ecs2.4159",
+      "source_basis": "Margolis 等原始论文标题与正文使用此拼写，USGS 同写法；火疤是野火留下的可研究记录，不是主动烧树。"
+    },
+    {
+      "candidate_id": "S201",
+      "key": "rejection cake",
+      "headword": "rejection cake",
+      "kind": "network_slang",
+      "definition_zh": "（网络）大学申请被拒后，装饰好并发到社交媒体上、用自嘲来表达失落的蛋糕。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/07/20/new-words-20-july-2026/",
+      "source_basis": "Cambridge 新词观察用于申请大学被拒，装饰并分享到社媒，以轻松方式表达失望；未推广至所有类型的被拒。"
+    },
+    {
+      "candidate_id": "S006",
+      "key": "slopaganda",
+      "headword": "slopaganda",
+      "kind": "network_slang",
+      "definition_zh": "（网络）用生成式人工智能制作、并在网上大量传播的低质量宣传内容。",
+      "source_url": "https://corp.oup.com/news/slopaganda-is-the-oxford-word-of-the-year-2026/",
+      "source_basis": "Oxford Languages 年度词说明明确：生成式 AI 产出的低质 propaganda，在网上尤其社媒广泛传播；不泛指商业通稿。"
+    },
+    {
+      "candidate_id": "S202",
+      "key": "slow social era",
+      "headword": "Slow Social Era",
+      "kind": "network_slang",
+      "definition_zh": "（社交媒体趋势）人们减少使用社交媒体、用得更审慎的一段时期或趋势。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/06/29/new-words-29-june-2026/",
+      "source_basis": "Cambridge 以此拼写记录一个趋势标签，指少用、更有选择地用，不是必须彻底退出，更非专名。"
+    },
+    {
+      "candidate_id": "S185",
+      "key": "tasteslop",
+      "headword": "tasteslop",
+      "kind": "network_slang",
+      "definition_zh": "（网络）看似有品位、实际上平庸雷同的人工智能生成内容，如服饰或室内设计图片。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/07/27/new-words-27-july-2026/",
+      "source_basis": "Cambridge 新词观察明确是人工智能生成、追求风格表象但平淡且缺乏原创性的内容。"
+    },
+    {
+      "candidate_id": "S206",
+      "key": "trendslop",
+      "headword": "trendslop",
+      "kind": "term",
+      "definition_zh": "人工智能模型不结合具体情况分析，而倾向于照搬流行说法或追随热门趋势来作答的现象。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/04/20/new-words-20-april-2026/",
+      "source_basis": "Cambridge 新词观察明确是 AI 回答倾向，追随热门做法而不分析适用情境；不是泛指蹭热点的内容。"
+    },
+    {
+      "candidate_id": "S224",
+      "key": "vibe revenue",
+      "headword": "vibe revenue",
+      "kind": "term",
+      "definition_zh": "（人工智能行业新用法）公司因外界看好人工智能前景而获得、并非建立在产品已取得商业成功基础上的资金。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/01/26/new-words-26-january-2026/",
+      "source_basis": "Cambridge 在观察到的特定用法中确实用 money or funding，不是按普通 revenue 硬译成已实现营收。"
+    },
+    {
+      "candidate_id": "S119",
+      "key": "watch streak",
+      "headword": "watch streak",
+      "kind": "platform_term",
+      "definition_zh": "（Twitch）连续观看同一频道直播的场次记录。",
+      "source_url": "https://help.twitch.tv/s/article/recover-watch-streaks?language=en_US",
+      "source_basis": "Twitch 的频道 Watch Streak 帮助页按连续观看同一频道的直播场次定义；不扩展到其他平台或 Twitch 的其他奖励产品。"
+    }
+  ],
+  "deferred": [
+    {
+      "candidate_id": "S176",
+      "headword": "pinger",
+      "advisor_status": "HOLD",
+      "decision": "existing_key_requires_sense_merge",
+      "suggested_definition_zh": "（职场新用法）明明离同事很近，却习惯发即时消息而不当面说话的人。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 以邻座仍坚持发消息为例，限定职场场景，不覆盖旧义。",
+      "reason": "释义合摘要且限新用法，但仅单篇新词博客报道，未成正式词典义项，宜暂缓收录。"
+    },
+    {
+      "candidate_id": "S178",
+      "headword": "job-dropping",
+      "advisor_status": "HOLD",
+      "decision": "source_needs_corroboration",
+      "suggested_definition_zh": "（职场新用法）为了健康或工作生活平衡，放弃薪水更高的工作机会（如升职）。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 指为了身心状态而拒绝待遇更好的职业机会，并举拒绝升职的例子。",
+      "reason": "仅单篇新词博客报道，不宜径作正式词条；拟释“放弃”易误解，宜按原文改“拒绝”。"
+    },
+    {
+      "candidate_id": "S179",
+      "headword": "bubble-wrapping",
+      "advisor_status": "HOLD",
+      "decision": "source_needs_corroboration",
+      "suggested_definition_zh": "（职场新用法）因怕冲突而过度谨慎、回避直说并一味迎合的做法。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 举不断道歉、压下自己的意见和过度迎合等行为；与通常义分开。",
+      "reason": "仅单篇新词博客报道，不宜径作正式词条；拟释宜补明“沟通”语境并待多源佐证。"
+    },
+    {
+      "candidate_id": "S180",
+      "headword": "soft off day",
+      "advisor_status": "HOLD",
+      "decision": "source_needs_corroboration",
+      "suggested_definition_zh": "（远程办公俚语）名义上居家办公、实际尽量少工作并腾时间处理私事的一天。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 说明仍属居家办公日，不是正式休假。",
+      "reason": "释义合摘要，但仅见单篇新词观察博客，不宜等同正式词典词条，且标“俚语”偏早。"
+    },
+    {
+      "candidate_id": "S182",
+      "headword": "larper",
+      "advisor_status": "PASS",
+      "decision": "existing_key_requires_sense_merge",
+      "suggested_definition_zh": "（网络，贬）假装自己有某种身份或立场的人。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/04/the-word-watcher-annoying-people/",
+      "source_basis": "Cambridge 将真人角色扮演者和不真诚、假装成某一身份的网络新义分开。",
+      "reason": "改释消除原译歧义并保留旧义，符合摘要；唯来源仅新词博客，入典宜补正式源。"
+    },
+    {
+      "candidate_id": "S195",
+      "headword": "Manchesterism",
+      "advisor_status": "PASS",
+      "decision": "existing_key_requires_sense_merge",
+      "suggested_definition_zh": "（当代英国政治）与安迪·伯纳姆相关的理念，主张把更多权力交给地方，并兼顾经济增长与社会进步。",
+      "source_url": "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/",
+      "source_basis": "Collins 将现代义归于 Andy Burnham，明确权力下放、经济增长和社会进步；另有十九世纪旧义，本义作限定。",
+      "reason": "拟释已作当代英国政治限定并与出处核心主张一致，术语分类合适。"
+    },
+    {
+      "candidate_id": "S209",
+      "headword": "meta face",
+      "advisor_status": "REVISE",
+      "decision": "definition_needs_revision",
+      "suggested_definition_zh": "（社交媒体）人工智能修图让不同人的面孔都显得同样精致、完美得不真实的趋势。",
+      "source_url": "https://dictionaryblog.cambridge.org/2025/05/26/new-words-26-may-2025/",
+      "source_basis": "Cambridge 新词观察称 AI 美化照片后人们看上去同样无瑕且不真实，限该项编辑义，不限定 Meta 平台。",
+      "reason": "词头指同质化面孔样貌，出处未称“趋势”，宜将结尾“趋势”改为“样貌”或“现象”。"
+    },
+    {
+      "candidate_id": "S218",
+      "headword": "BYOAI",
+      "advisor_status": "REVISE",
+      "decision": "definition_needs_revision",
+      "suggested_definition_zh": "bring your own artificial intelligence 的缩写；指企业允许员工在工作中使用自己选择的人工智能工具的做法。",
+      "source_url": "https://dictionaryblog.cambridge.org/2024/09/02/new-words-2-september-2024/",
+      "source_basis": "该 Cambridge 来源直接支持这一职场政策义；现在只收这一语境，不声称所有用法都须得到雇主许可。",
+      "reason": "出处支持政策义，但拟释缺语境限定，易误解为须雇主许可，宜加“（职场政策）”。"
+    }
+  ]
+}
