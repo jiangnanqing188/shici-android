@@ -40,6 +40,15 @@ class LearningRulesTest {
         val lastHour = start + 24 * 60 * 60 * 1000L
         assertEquals(1, LearningRules.summarize(emptyList(), listOf(event("late", lastHour)), day, zone).todayQueries)
     }
+    @Test fun vocabularySearchUsesOnlyDisplayedFieldsAndIgnoresCase() {
+        val item = word(0).copy(
+            entry = entry.copy(headword = "walking", meaning = "步行", partOfSpeech = "verb"),
+            lastForm = "WALKED", note = "On foot", source = "private-source"
+        )
+        for (query in listOf("", "ALKI", "步", "lked", "FOOT")) assertTrue(query, item.matchesSearch(query))
+        for (query in listOf("verb", "private-source", "unrelated")) assertFalse(query, item.matchesSearch(query))
+    }
+
     @Test fun emptyStoreHasOnlyZeros() {
         assertEquals(LearningStats(0, 0, 0, 0, 0), LearningRules.summarize(emptyList(), emptyList(), LocalDate.now(), ZoneId.systemDefault()))
     }

@@ -171,8 +171,6 @@ class MainActivity : Activity() {
     private var vocabularyPageAnchor: String? = null
     private var restoredVocabularyScroll: Int? = null
     private var hasLearningSnapshot = false
-    private class VocabularyFilter(val source: List<LearnedWord>, val search: String, val favorites: Boolean,
-                                   val matches: List<LearnedWord>)
     private var vocabularyFilter: VocabularyFilter? = null
     private var vocabularyOrder: Pair<VocabularySort, List<LearnedWord>>? = null
     // The single live animated guide page. Only one may exist: a rebuild/re-entry pauses and closes
@@ -277,6 +275,7 @@ class MainActivity : Activity() {
     private var cleaningLostExport = false
     private var exportDialog: AlertDialog? = null
     private var exportButton: Button? = null
+    private var visibleExportCount = 0
     @Volatile private var inlineDetail: WordDetailBinding? = null
     @Volatile private var dialogDetail: WordDetailBinding? = null
     // A save/revoke/delete in the open detail is in flight; every detail control is frozen, and a
@@ -835,7 +834,11 @@ class MainActivity : Activity() {
                     hasLearningSnapshot = true
                     dialogDetail?.update(words.firstOrNull { it.entry.key == dialogDetail?.key })
                     when (page) {
-                        MainPage.VOCABULARY -> { renderWords(preserveDetail = true); updateExportButton() }
+                        MainPage.VOCABULARY -> {
+                            vocabularyCountView?.text = vocabularyCountText()
+                            renderWords(preserveDetail = true)
+                            refreshVocabularyScope()
+                        }
                         // Never rebuild a page that holds live input / an editor owner on an ordinary
                         // background refresh. Leaving the page is the only path that invalidates them.
                         // TRANSLATION owns an ML Kit session and a draft; it is deliberately excluded.
@@ -1142,7 +1145,7 @@ class MainActivity : Activity() {
             onlyFavorites = value
             resetVocabularyPage()
             renderWords(preserveDetail = true)
-            updateExportButton()
+            refreshVocabularyScope()
         }
         toolbar.onSortChanged = { value ->
             vocabularySort = value
@@ -1173,6 +1176,7 @@ class MainActivity : Activity() {
         scrolledList.addView(toolbar)
         scrolledList.space(8)
         scrolledList.addView(selectionCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
+        wordListHeader = text("", 14f, Paper.secondary).also { scrolledList.addView(it) }
         scrolledList.addView(rowList)
         val listScroll = ScrollView(this).apply { isFillViewport = true; addView(scrolledList) }
         vocabularyScroll = listScroll
@@ -1193,11 +1197,12 @@ class MainActivity : Activity() {
                 search = s.toString()
                 resetVocabularyPage()
                 renderWords(preserveDetail = true)
-                updateExportButton()
+                refreshVocabularyScope()
             }
             override fun afterTextChanged(s: Editable?) {}
         })
         renderWords()
+        refreshVocabularyScope()
     }
     /**
      * The export-selection panel behind the toolbar's "管理与导出". The buttons keep their original
@@ -1237,7 +1242,6 @@ class MainActivity : Activity() {
         exportButton = exportAction
         card.space(8)
         card.addView(exportAction, LinearLayout.LayoutParams(-1, -2))
-        updateExportButton()
         card.addView(helpDisclosure("导出范围说明") {
             addView(text("「恢复全部」把导出范围恢复为默认：当前搜索/仅收藏筛出的全部词，不必逐个勾选。", 14f, Paper.secondary))
             addView(text("勾选只决定 PDF 导出范围，不改词库、查询次数或学习进度。默认（尚未改动勾选）导出当前筛选全部；一旦勾选、取消或清空，就按你的勾选集合导出，清空即 0 个，不会自动变回全部；点“恢复全部”才回到默认全量。全选只包含当前搜索/仅收藏筛出的词，日期范围仍在导出选项中取交集。", 14f, Paper.secondary))
@@ -1255,7 +1259,7 @@ class MainActivity : Activity() {
         selectionPanel?.visibility = if (value) View.VISIBLE else View.GONE
         vocabularyToolbar?.setState(onlyFavorites, vocabularySort, value)
         renderWords(preserveDetail = true)
-        updateExportButton()
+        refreshVocabularyScope()
         // The panel sits directly under the toolbar at the top of the scrolling area. If the list
         // was scrolled down, opening it would otherwise look like nothing happened, so bring that
         // top region back into view. Closing never scrolls and never edits the selection.
@@ -1267,20 +1271,14 @@ class MainActivity : Activity() {
      */
     private fun vocabularyCountText(): String =
         if (words.isEmpty()) ""
-        else "共 ${words.size} 个词 · 待复习 ${words.count { !it.mastered }} 个"
+        else "共 ${words.size} 个词 · 待复习 ${stats.learning} 个"
     private fun filteredWords(): List<LearnedWord> {
-        val query = search.trim()
-        vocabularyFilter?.let {
-            if (it.source === words && it.search == query && it.favorites == onlyFavorites) return it.matches
+        val next = VocabularyFilter.apply(words, search, onlyFavorites, vocabularyFilter)
+        if (next !== vocabularyFilter) {
+            vocabularyFilter = next
+            vocabularyOrder = null
         }
-        val matches = if (query.isEmpty() && !onlyFavorites) words else words.filter { word ->
-            (!onlyFavorites || word.favorite) && (query.isEmpty() ||
-                word.entry.headword.contains(query, true) || word.entry.meaning.contains(query, true) ||
-                word.lastForm.contains(query, true) || word.note.contains(query, true))
-        }
-        vocabularyFilter = VocabularyFilter(words, query, onlyFavorites, matches)
-        vocabularyOrder = null
-        return matches
+        return next.matches
     }
 
     private fun orderedVocabulary(): List<LearnedWord> {
@@ -1300,7 +1298,12 @@ class MainActivity : Activity() {
     private fun scrollToVocabularyRows() {
         val scroll = vocabularyScroll ?: return
         val rows = searchList ?: return
-        scroll.post { if (vocabularyScroll === scroll && searchList === rows) scroll.scrollTo(0, rows.top) }
+        scroll.post {
+            if (vocabularyScroll === scroll && searchList === rows) {
+                val header = wordListHeader?.takeIf { it.visibility == View.VISIBLE }
+                scroll.scrollTo(0, (header ?: rows).top)
+            }
+        }
     }
     /**
      * The frozen scope for one request. `null` is the untouched default ("all rows of the current
@@ -1312,14 +1315,28 @@ class MainActivity : Activity() {
 
     /** Rows the current filter would export under the present intent; an explicit set intersects it. */
     private fun exportScopeCount(list: List<LearnedWord> = filteredWords()): Int =
-        if (exportSelectionExplicit) list.count { it.entry.key in exportSelection } else list.size
+        when {
+            !exportSelectionExplicit -> list.size
+            exportSelection.isEmpty() -> 0
+            else -> list.count { it.entry.key in exportSelection }
+        }
 
     private fun updateExportButton() {
-        // Eligibility is checked against a fresh repository read, never against the UI cache. An
-        // empty current filter, an intentionally emptied selection (explicit zero), a busy session
-        // or a lost SAF request can never start a new picker.
         exportButton?.isEnabled = !exportSession.busy && lostExportRequestCode < 0 &&
-            !cleaningLostExport && exportScopeCount() > 0
+            !cleaningLostExport && visibleExportCount > 0
+    }
+
+    private fun refreshVocabularyScope() {
+        // Membership/selection changes refresh both controls. Paging and sorting change neither.
+        // This count is display-only: export() still checks scope and reads fresh repository rows.
+        val list = filteredWords()
+        visibleExportCount = exportScopeCount(list)
+        updateExportButton()
+        val summary = listSummary(list, visibleExportCount)
+        wordListHeader?.apply {
+            text = summary
+            visibility = if (summary.isBlank()) View.GONE else View.VISIBLE
+        }
     }
     private fun selectAllFilteredForExport() {
         // An explicit "all of this filter" intent, remembered as the current keys: exactly the rows
@@ -1330,7 +1347,7 @@ class MainActivity : Activity() {
         exportSelectionExplicit = true
         exportScopeNotRestored = false
         renderWords(preserveDetail = true)
-        updateExportButton()
+        refreshVocabularyScope()
     }
     private fun clearExportSelection() {
         // Clearing is itself an explicit choice: zero words, never an implicit "all".
@@ -1338,7 +1355,7 @@ class MainActivity : Activity() {
         exportSelectionExplicit = true
         exportScopeNotRestored = false
         renderWords(preserveDetail = true)
-        updateExportButton()
+        refreshVocabularyScope()
     }
     private fun useAllFilteredForExport() {
         // The only supported way back to the default scope, so an emptied selection can never be
@@ -1347,7 +1364,7 @@ class MainActivity : Activity() {
         exportSelectionExplicit = false
         exportScopeNotRestored = false
         renderWords(preserveDetail = true)
-        updateExportButton()
+        refreshVocabularyScope()
     }
     /**
      * Rebuilds rows and (in split layout) the detail. [explicitSelection] is the exact row snapshot
@@ -1373,14 +1390,7 @@ class MainActivity : Activity() {
             vocabularyPage = pageIndex
             vocabularyPageAnchor = if (anchoredIndex >= 0) anchor else list.getOrNull(start)?.entry?.key
         }
-        vocabularyCountView?.text = vocabularyCountText()
         searchList?.removeAllViews()
-        val summary = listSummary(list)
-        wordListHeader = text(summary, 14f, Paper.secondary).apply {
-            // The resting state (no filter, default export scope) needs no extra line.
-            visibility = if (summary.isBlank()) View.GONE else View.VISIBLE
-        }
-        searchList?.addView(wordListHeader)
         // No per-row or per-list delete explanation: the row menu's "移除…" opens the existing
         // scope chooser, which states both scopes (undo-last vs. whole word) in full at the moment
         // of choice, followed by the second dangerous confirmation for the whole-word scope.
@@ -1458,7 +1468,7 @@ class MainActivity : Activity() {
      * already states the count. Any explicit selection — above all an explicit zero — is always
      * spelled out so it can never be mistaken for "all". The sort stays on the toolbar chip.
      */
-    private fun listSummary(list: List<LearnedWord>): String {
+    private fun listSummary(list: List<LearnedWord>, inScope: Int): String {
         val filters = buildList {
             if (search.isNotBlank()) add("搜索“${search.trim()}”")
             if (onlyFavorites) add("仅收藏")
@@ -1473,20 +1483,9 @@ class MainActivity : Activity() {
             !exportSelectionExplicit ->
                 if (vocabularyManaging && list.isNotEmpty()) "导出当前筛选全部（${list.size} 个）" else ""
             exportSelection.isEmpty() -> "已清空勾选：导出 0 个"
-            else -> {
-                val inFilter = list.count { it.entry.key in exportSelection }
-                "已勾选 ${exportSelection.size} 个（筛选内 $inFilter 个）"
-            }
+            else -> "已勾选 ${exportSelection.size} 个（筛选内 $inScope 个）"
         }
         return listOfNotNull(count, scope.takeIf { it.isNotBlank() }).joinToString(" · ")
-    }
-    private fun refreshListSummary() {
-        val summary = listSummary(filteredWords())
-        wordListHeader?.apply {
-            text = summary
-            visibility = if (summary.isBlank()) View.GONE else View.VISIBLE
-        }
-        vocabularyCountView?.text = vocabularyCountText()
     }
     /**
      * One compact vocabulary row: the word, a one-line meaning, a light query/time line and the
@@ -1515,8 +1514,7 @@ class MainActivity : Activity() {
                     }
                     if (checked) exportSelection += word.entry.key else exportSelection -= word.entry.key
                     exportScopeNotRestored = false
-                    refreshListSummary()
-                    updateExportButton()
+                    refreshVocabularyScope()
                 }
             }
             container.addView(check)

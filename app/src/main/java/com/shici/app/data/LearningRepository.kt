@@ -1372,6 +1372,7 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
 
     fun words(search: String = ""): List<LearnedWord> {
         val words = mutableListOf<LearnedWord>()
+        val query = search.trim()
         // Display-only merge: the `words` row keeps the original snapshot and the user row stays the
         // single source of supplement content. Personal fields, counts and source labels are unchanged.
         val users = readUserEntries(readableDatabase).associateBy { it.entryKey }
@@ -1391,8 +1392,7 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
                     c.long("first_at"), c.long("last_at"), c.int("mastered") == 1, c.text("note"),
                     c.int("favorite") == 1
                 )
-                if (search.isBlank() || listOf(word.entry.headword, word.entry.meaning, word.lastForm, word.note)
-                        .any { it.contains(search.trim(), ignoreCase = true) }) words += word
+                if (word.matchesSearch(query)) words += word
             }
         }
         return words

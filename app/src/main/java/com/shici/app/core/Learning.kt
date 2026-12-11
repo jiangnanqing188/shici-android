@@ -31,7 +31,11 @@ data class LearnedWord(
      * queries were all revoked is retained in `words` but is not an active favourite.
      */
     val favorite: Boolean = false
-)
+) {
+    /** UI filtering and export reads search the same four displayed fields. The caller trims once. */
+    fun matchesSearch(query: String): Boolean = query.isEmpty() || entry.headword.contains(query, true) ||
+        entry.meaning.contains(query, true) || lastForm.contains(query, true) || note.contains(query, true)
+}
 
 data class LearningStats(
     val totalQueries: Int,
@@ -52,16 +56,22 @@ object LearningRules {
     }
 
     fun summarize(words: List<LearnedWord>, events: List<QueryEvent>, date: LocalDate, zone: ZoneId): LearningStats {
-        val active = events.filterNot { it.revoked }
         val start = date.atStartOfDay(zone).toInstant().toEpochMilli()
         val end = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-        return LearningStats(
-            totalQueries = active.size,
-            todayQueries = active.count { it.time >= start && it.time < end },
-            todayNew = words.count { it.firstAt >= start && it.firstAt < end },
-            learning = words.count { !it.mastered },
-            mastered = words.count { it.mastered }
-        )
+        var totalQueries = 0
+        var todayQueries = 0
+        for (event in events) {
+            if (event.revoked) continue
+            totalQueries++
+            if (event.time >= start && event.time < end) todayQueries++
+        }
+        var todayNew = 0
+        var mastered = 0
+        for (word in words) {
+            if (word.firstAt >= start && word.firstAt < end) todayNew++
+            if (word.mastered) mastered++
+        }
+        return LearningStats(totalQueries, todayQueries, todayNew, words.size - mastered, mastered)
     }
 
     fun localDate(time: Long, zone: ZoneId): LocalDate = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()
