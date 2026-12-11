@@ -1,0 +1,4437 @@
+{
+  "schema_version": 1,
+  "status": "advisor_screened_data_only_not_wired_into_app",
+  "screened_on": "2026-12-03",
+  "screening_scope": "仅 AGY 逐词初校判 OK、拟新增、不涉及旧义增补、具公开参考且未与原库／内置补充键冲突的记录。引用是候选收集时所列公开出处，本批未逐条打开网页复核。无别名自动扩张；不改变既有查词或学习数据。",
+  "advisor_model": "gemini-4-neon-high",
+  "advisor_effort_requested": "high",
+  "entries": [
+    {
+      "candidate_id": "P034",
+      "key": "1964–65 world's fair",
+      "headword": "1964–65 World’s Fair",
+      "kind": "proper_name",
+      "definition_zh": "1964–1965 年在纽约举办的世界博览会。",
+      "source_urls": [
+        "https://www.sinclairoil.com/sites/default/files/Sinclair%20Oil%20DINO%20Fact%20Sheet.pdf#page=2"
+      ]
+    },
+    {
+      "candidate_id": "P168",
+      "key": "access to archival databases",
+      "headword": "Access to Archival Databases",
+      "kind": "proper_name",
+      "definition_zh": "美国国家档案馆提供的结构化档案数据库在线检索入口。",
+      "source_urls": [
+        "https://www.archives.gov/research/start/online-tools"
+      ]
+    },
+    {
+      "candidate_id": "P097",
+      "key": "accessible rich internet applications",
+      "headword": "Accessible Rich Internet Applications",
+      "kind": "proper_name",
+      "definition_zh": "为复杂界面补充无障碍语义的 W3C 规范系列。",
+      "source_urls": [
+        "https://www.w3.org/WAI/standards-guidelines/"
+      ]
+    },
+    {
+      "candidate_id": "S091",
+      "key": "afaik",
+      "headword": "AFAIK",
+      "kind": "abbreviation",
+      "definition_zh": "据我所知，表示回答仅基于自己掌握的信息。",
+      "source_urls": [
+        "https://downloads.bbc.co.uk/learningenglish/gtd/academicwriting/GTD_academic_writing_08_discussion_acronyms_and_emoji.pdf#page=1"
+      ],
+      "expansion": "as far as I know",
+      "context_zh": "论坛讨论中给出个人了解的情况并留有余地。"
+    },
+    {
+      "candidate_id": "S222",
+      "key": "agentic commerce",
+      "headword": "agentic commerce",
+      "kind": "internet_expression",
+      "definition_zh": "AI 工具代顾客搜索、比较并完成购买的网购模式",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/06/22/new-words-22-june-2026/"
+      ],
+      "context_zh": "智能代理全流程代购的新型电商形态"
+    },
+    {
+      "candidate_id": "S219",
+      "key": "ai washing",
+      "headword": "AI washing",
+      "kind": "internet_expression",
+      "definition_zh": "公司夸大或谎称用AI改善产品服务以蹭热度",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/09/02/new-words-2-september-2024/"
+      ],
+      "context_zh": "批评名不副实的AI营销话术时使用"
+    },
+    {
+      "candidate_id": "S250",
+      "key": "aiaas",
+      "headword": "AIaaS",
+      "kind": "abbreviation",
+      "definition_zh": "通过统一服务平台按需使用的AI能力提供模式",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/09/02/new-words-2-september-2024/"
+      ],
+      "expansion": "artificial intelligence as a service",
+      "context_zh": "指云端订阅式调用的各类AI工具与服务"
+    },
+    {
+      "candidate_id": "P025",
+      "key": "alliance for creativity and entertainment",
+      "headword": "Alliance for Creativity and Entertainment",
+      "kind": "proper_name",
+      "definition_zh": "媒体娱乐行业组建的反盗版联盟，打击非法流媒体与内容盗版。",
+      "source_urls": [
+        "https://www.alliance4creativity.com/faqs/"
+      ]
+    },
+    {
+      "candidate_id": "S150",
+      "key": "amaa",
+      "headword": "AMAA",
+      "kind": "abbreviation",
+      "definition_zh": "随便问（几乎什么都可以），但保留少数不便回答的话题。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "expansion": "ask me almost anything",
+      "context_zh": "论坛开放问答帖标签，比 AMA 限制略多。"
+    },
+    {
+      "candidate_id": "P120",
+      "key": "anacostia community museum",
+      "headword": "Anacostia Community Museum",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属博物馆，聚焦城市社区的历史与文化。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "S262",
+      "key": "anti-haul",
+      "headword": "anti-haul",
+      "kind": "internet_expression",
+      "definition_zh": "列出自己不推荐购买的产品并说明原因的分享帖",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2023/04/03/new-words-3-april-2023/"
+      ],
+      "context_zh": "社交平台上与种草 haul 相对的劝退内容"
+    },
+    {
+      "candidate_id": "P234",
+      "key": "artemis accords",
+      "headword": "Artemis Accords",
+      "kind": "proper_name",
+      "definition_zh": "关于和平探测与利用太空的国际合作原则文件。",
+      "source_urls": [
+        "https://www.nasa.gov/artemis-accords/"
+      ]
+    },
+    {
+      "candidate_id": "P053",
+      "key": "artemis ii",
+      "headword": "Artemis II",
+      "kind": "proper_name",
+      "definition_zh": "NASA 阿耳忒弥斯计划中的载人绕月任务。",
+      "source_urls": [
+        "https://www.nasa.gov/nasa-missions/"
+      ]
+    },
+    {
+      "candidate_id": "P126",
+      "key": "arts and industries building",
+      "headword": "Arts and Industries Building",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会的艺术与工业展馆建筑，用于展览与公共活动。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P229",
+      "key": "atmospheric remote-sensing infrared exoplanet large-survey",
+      "headword": "Atmospheric Remote-sensing Infrared Exoplanet Large-survey",
+      "kind": "proper_name",
+      "definition_zh": "用红外观测研究大量系外行星大气组成的欧洲空间局任务。",
+      "source_urls": [
+        "https://www.esa.int/ga/articles/about-us/directorates/science/esa-s-cosmic-vision"
+      ]
+    },
+    {
+      "candidate_id": "S002",
+      "key": "aura farming",
+      "headword": "aura farming",
+      "kind": "internet_expression",
+      "definition_zh": "刻意营造有范儿、有魅力的形象以吸引关注",
+      "source_urls": [
+        "https://corp.oup.com/news/the-oxford-word-of-the-year-2025-is-rage-bait/"
+      ],
+      "context_zh": "调侃某人摆pose、装酷刷存在感时使用，勿用于形容天生气质"
+    },
+    {
+      "candidate_id": "S153",
+      "key": "aura points",
+      "headword": "aura points",
+      "kind": "internet_expression",
+      "definition_zh": "给个人魅力、气场或社交表现算的虚构分，玩笑式加减分。",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/decoding-the-generations-the-language-of-gen-z-and-gen-alpha/"
+      ],
+      "context_zh": "年轻人互相调侃气场的网络用语。"
+    },
+    {
+      "candidate_id": "P276",
+      "key": "aviation weather center",
+      "headword": "Aviation Weather Center",
+      "kind": "proper_name",
+      "definition_zh": "美国气象系统提供航空气象预报与运行信息的中心。",
+      "source_urls": [
+        "https://www.weather.gov/about/nws"
+      ]
+    },
+    {
+      "candidate_id": "P150",
+      "key": "beaty rubens",
+      "headword": "Beaty Rubens",
+      "kind": "proper_name",
+      "definition_zh": "英国广播制作人与作者，研究早期广播史并著书介绍。",
+      "source_urls": [
+        "https://www.bodleian.ox.ac.uk/node/4279616"
+      ]
+    },
+    {
+      "candidate_id": "P132",
+      "key": "bepicolombo",
+      "headword": "BepiColombo",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局与日本宇宙航空研究开发机构合作的水星探测任务。",
+      "source_urls": [
+        "https://www.esa.int/Science_Exploration/Space_Science/BepiColombo"
+      ]
+    },
+    {
+      "candidate_id": "S188",
+      "key": "bffr",
+      "headword": "BFFR",
+      "kind": "abbreviation",
+      "definition_zh": "说真的吗？叫对方别开玩笑，或对离谱说法表难以置信。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/bffr"
+      ],
+      "expansion": "be fucking for real",
+      "context_zh": "网络聊天反问用语，含粗话。"
+    },
+    {
+      "candidate_id": "S056",
+      "key": "binge-watch",
+      "headword": "binge-watch",
+      "kind": "internet_expression",
+      "definition_zh": "一口气连看多集影视内容，停不下来",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/binge-watch"
+      ],
+      "context_zh": "流媒体追剧场景，如周末刷完整季"
+    },
+    {
+      "candidate_id": "S183",
+      "key": "birthdayzilla",
+      "headword": "birthdayzilla",
+      "kind": "internet_expression",
+      "definition_zh": "把生日当大事办、还要求别人隆重对待的人",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/11/04/the-word-watcher-annoying-people/"
+      ],
+      "context_zh": "调侃索取生日待遇、小题大做者"
+    },
+    {
+      "candidate_id": "S194",
+      "key": "bixie",
+      "headword": "bixie",
+      "kind": "internet_expression",
+      "definition_zh": "融合波波头与精灵短发特征的短发造型",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "发型讨论中指介于bob与pixie之间的剪法"
+    },
+    {
+      "candidate_id": "P005",
+      "key": "blackwater national wildlife refuge",
+      "headword": "Blackwater National Wildlife Refuge",
+      "kind": "proper_name",
+      "definition_zh": "美国鱼类及野生动物管理局管理的国家野生动物保护区，位于马里兰州，包含潮汐湿地。",
+      "source_urls": [
+        "https://www.fws.gov/locations/blackwater-national-wildlife-refuge"
+      ]
+    },
+    {
+      "candidate_id": "S205",
+      "key": "boomerslop",
+      "headword": "boomerslop",
+      "kind": "internet_expression",
+      "definition_zh": "AI生成的、专门吸引婴儿潮一代的低质网络内容",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2025/12/08/new-words-8-december-2025/"
+      ],
+      "context_zh": "指面向老年受众的粗糙AI文章或图片"
+    },
+    {
+      "candidate_id": "S165",
+      "key": "boy dinner",
+      "headword": "boy dinner",
+      "kind": "internet_expression",
+      "definition_zh": "准备省事、份量偏大的一餐的戏称",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/08/31/the-word-watcher-food-and-drink/"
+      ],
+      "context_zh": "与girl dinner对照，指随手对付但不精致的大份饭"
+    },
+    {
+      "candidate_id": "S003",
+      "key": "brain rot",
+      "headword": "brain rot",
+      "kind": "internet_expression",
+      "definition_zh": "戏称沉迷低质量网络内容导致脑子变钝，也指这类内容本身",
+      "source_urls": [
+        "https://corp.oup.com/word-of-the-year/"
+      ],
+      "context_zh": "自嘲刷了一整天短视频后头昏时使用"
+    },
+    {
+      "candidate_id": "P031",
+      "key": "brett kavanaugh",
+      "headword": "Brett Kavanaugh",
+      "kind": "proper_name",
+      "definition_zh": "美国联邦最高法院大法官。",
+      "source_urls": [
+        "https://www.supremecourt.gov/opinions/22pdf/21-454_4g15.pdf"
+      ]
+    },
+    {
+      "candidate_id": "P200",
+      "key": "bright angel trail",
+      "headword": "Bright Angel Trail",
+      "kind": "proper_name",
+      "definition_zh": "美国大峡谷南缘通往谷底的重要徒步路线。",
+      "source_urls": [
+        "https://www.nps.gov/grca/planyourvisit/trail-distances.htm"
+      ]
+    },
+    {
+      "candidate_id": "S014",
+      "key": "broligarchy",
+      "headword": "broligarchy",
+      "kind": "internet_expression",
+      "definition_zh": "bro 与 oligarchy 的混成词，讽刺少数富有且有权势的男性（常指科技圈人物）构成的统治圈子。",
+      "source_urls": [
+        "https://www.cambridge.org/re/news-and-insights/cambridge-dictionary-adds-skibidi-delulu-and-tradwife"
+      ],
+      "context_zh": "批评政治或商业权力集中于一小群男性科技富豪时使用。"
+    },
+    {
+      "candidate_id": "P176",
+      "key": "browser testing and tools working group",
+      "headword": "Browser Testing and Tools Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，研发浏览器内网页应用测试与调试技术标准。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "S237",
+      "key": "btdt",
+      "headword": "BTDT",
+      "kind": "abbreviation",
+      "definition_zh": "这我经历过，表示对某事感同身受或不以为奇。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/btdt"
+      ],
+      "expansion": "been there, done that",
+      "context_zh": "聊天中回应他人经历，表“老油条了”。"
+    },
+    {
+      "candidate_id": "S260",
+      "key": "btsd",
+      "headword": "BTSD",
+      "kind": "abbreviation",
+      "definition_zh": "开学舞会，青少年指高中返校季舞会。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/btsd"
+      ],
+      "expansion": "back to school dance",
+      "context_zh": "学生聊天里简称开学季社交活动。"
+    },
+    {
+      "candidate_id": "P153",
+      "key": "byrne bussey marconi fellow",
+      "headword": "Byrne Bussey Marconi Fellow",
+      "kind": "proper_name",
+      "definition_zh": "博德利图书馆的一类访问研究员头衔，面向早期广播史等研究者。",
+      "source_urls": [
+        "https://visit.bodleian.ox.ac.uk/events-exhibitions/past-exhibitions"
+      ]
+    },
+    {
+      "candidate_id": "S109",
+      "key": "cake day",
+      "headword": "cake day",
+      "kind": "internet_expression",
+      "definition_zh": "账号或社区创建的周年纪念日",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/15484546290068-Community-settings"
+      ],
+      "context_zh": "Reddit 中庆祝注册周年的说法"
+    },
+    {
+      "candidate_id": "S144",
+      "key": "career cushioning",
+      "headword": "career cushioning",
+      "kind": "internet_expression",
+      "definition_zh": "在职期间提前铺垫人脉、物色下家以防职业变故",
+      "source_urls": [
+        "https://www.weforum.org/stories/jobs-and-the-future-of-work/top-workplace-buzzwords-2023-experts"
+      ],
+      "context_zh": "形容没离职先找退路、给自己加缓冲的行为"
+    },
+    {
+      "candidate_id": "S192",
+      "key": "carspreading",
+      "headword": "carspreading",
+      "kind": "internet_expression",
+      "definition_zh": "汽车逐代变大变重、占据更多城市空间的趋势",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "媒体评论中批评车辆越造越臃肿时使用"
+    },
+    {
+      "candidate_id": "P175",
+      "key": "cascading style sheets (css) working group",
+      "headword": "Cascading Style Sheets (CSS) Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 内负责开发与维护 CSS 标准规范的工作组。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "S241",
+      "key": "cashtag",
+      "headword": "cashtag",
+      "kind": "internet_expression",
+      "definition_zh": "股票代码前加美元符号构成的标签，聚合相关讨论",
+      "source_urls": [
+        "https://help.x.com/en/resources/glossary"
+      ],
+      "context_zh": "社交平台上谈论个股时的话题标记"
+    },
+    {
+      "candidate_id": "S038",
+      "key": "catfishing",
+      "headword": "catfishing",
+      "kind": "internet_expression",
+      "definition_zh": "网上伪造身份或人设与他人建立感情关系以行骗",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/catfishing"
+      ],
+      "context_zh": "网络交友骗局语境，冒用照片与虚构身份"
+    },
+    {
+      "candidate_id": "P292",
+      "key": "center for folklife and cultural heritage",
+      "headword": "Center for Folklife and Cultural Heritage",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会开展民俗与文化遗产研究及公众文化项目的中心。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P288",
+      "key": "centre for environment, fisheries and aquaculture science",
+      "headword": "Centre for Environment, Fisheries and Aquaculture Science",
+      "kind": "proper_name",
+      "definition_zh": "英国研究水环境、渔业和水产养殖的政府科学机构。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations/centre-for-environment-fisheries-and-aquaculture-science/about"
+      ]
+    },
+    {
+      "candidate_id": "P054",
+      "key": "chandra x-ray observatory",
+      "headword": "Chandra X-ray Observatory",
+      "kind": "proper_name",
+      "definition_zh": "用于研究宇宙中高能现象的 X 射线空间观测设施。",
+      "source_urls": [
+        "https://www.nasa.gov/nasa-missions/"
+      ]
+    },
+    {
+      "candidate_id": "P256",
+      "key": "channel islands national marine sanctuary",
+      "headword": "Channel Islands National Marine Sanctuary",
+      "kind": "proper_name",
+      "definition_zh": "美国加州海峡群岛附近海洋保护区，保护海洋栖息地和沉船等遗产。",
+      "source_urls": [
+        "https://sanctuaries.noaa.gov/media/docs/2016-national-marine-sanctuary-system-brochure.pdf#page=1"
+      ]
+    },
+    {
+      "candidate_id": "S116",
+      "key": "channel points",
+      "headword": "channel points",
+      "kind": "internet_expression",
+      "definition_zh": "Twitch 观众看直播或参与频道活动所得积分，可兑换该频道奖励。",
+      "source_urls": [
+        "https://help.twitch.tv/s/article/viewer-channel-point-guide?language=en_US"
+      ],
+      "context_zh": "Twitch 平台功能词，仅直播语境。"
+    },
+    {
+      "candidate_id": "P225",
+      "key": "characterising exoplanet satellite",
+      "headword": "Characterising Exoplanet Satellite",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局精确测量已知系外行星特征的卫星任务。",
+      "source_urls": [
+        "https://www.esa.int/ga/articles/about-us/directorates/science/esa-s-cosmic-vision"
+      ]
+    },
+    {
+      "candidate_id": "S215",
+      "key": "chatfishing",
+      "headword": "chatfishing",
+      "kind": "internet_expression",
+      "definition_zh": "在交友软件上用 AI 工具代写聊天消息",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/01/12/new-words-12-january-2026/"
+      ],
+      "context_zh": "约会聊天中借助生成式 AI 与人对话"
+    },
+    {
+      "candidate_id": "P004",
+      "key": "chesapeake bay program",
+      "headword": "Chesapeake Bay Program",
+      "kind": "proper_name",
+      "definition_zh": "美国切萨皮克湾流域保护与恢复的多方合作机制（联邦、州、地方共同参与），非切萨皮克湾自然地名本身。",
+      "source_urls": [
+        "https://www.chesapeakebay.net/who/partners"
+      ]
+    },
+    {
+      "candidate_id": "S143",
+      "key": "chronically online",
+      "headword": "chronically online",
+      "kind": "internet_expression",
+      "definition_zh": "长期泡在网上，言谈观点深受网络亚文化影响",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/chronically-online"
+      ],
+      "context_zh": "调侃某人的梗或说法只有重度网民才懂时使用"
+    },
+    {
+      "candidate_id": "P160",
+      "key": "chronicling america",
+      "headword": "Chronicling America",
+      "kind": "proper_name",
+      "definition_zh": "美国国会图书馆提供的历史报纸数字馆藏，可在线检索。",
+      "source_urls": [
+        "https://www.loc.gov/collections/chronicling-america/about-this-collection/"
+      ]
+    },
+    {
+      "candidate_id": "S174",
+      "key": "circlejerk",
+      "headword": "circlejerk",
+      "kind": "internet_expression",
+      "definition_zh": "贬称论坛里互相吹捧、自说自话的小圈子讨论。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "context_zh": "批评社区只求内部认同、排斥异见；原词粗俗。"
+    },
+    {
+      "candidate_id": "P002",
+      "key": "clean water act",
+      "headword": "Clean Water Act",
+      "kind": "proper_name",
+      "definition_zh": "美国联邦水污染防治基本法律，EPA依其监管水体污染，见于2024年考研英语（一）阅读Text 4。",
+      "source_urls": [
+        "https://www.epa.gov/laws-regulations/summary-clean-water-act",
+        "https://www.mee.gov.cn/gkml/sthjbgw/qt/201610/t20161025_366142.htm"
+      ],
+      "display_zh": "清洁水法"
+    },
+    {
+      "candidate_id": "P277",
+      "key": "climate prediction center",
+      "headword": "Climate Prediction Center",
+      "kind": "proper_name",
+      "definition_zh": "美国国家气象局提供季节等时间尺度气候预测的机构。",
+      "source_urls": [
+        "https://www.weather.gov/about/nws"
+      ]
+    },
+    {
+      "candidate_id": "S160",
+      "key": "climate quitting",
+      "headword": "climate quitting",
+      "kind": "internet_expression",
+      "definition_zh": "因不满雇主应对气候变化的表现而离职",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/talking-about-work-in-2023"
+      ],
+      "context_zh": "指以环保立场为由主动辞职"
+    },
+    {
+      "candidate_id": "S211",
+      "key": "clip farming",
+      "headword": "clip farming",
+      "kind": "internet_expression",
+      "definition_zh": "在视频里故意做出惊人或夸张言行，以产出被大量转发的短片",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/02/02/new-words-2-february-2026/"
+      ],
+      "context_zh": "社交媒体流量玩法，靠出格片段博传播"
+    },
+    {
+      "candidate_id": "P231",
+      "key": "commercial lunar payload services",
+      "headword": "Commercial Lunar Payload Services",
+      "kind": "proper_name",
+      "definition_zh": "NASA 计划，借助商业着陆服务将仪器与试验装置送往月面。",
+      "source_urls": [
+        "https://science.nasa.gov/lunar-science/programs/clps/"
+      ]
+    },
+    {
+      "candidate_id": "P239",
+      "key": "convention concerning the protection of the world cultural and natural heritage",
+      "headword": "Convention Concerning the Protection of the World Cultural and Natural Heritage",
+      "kind": "proper_name",
+      "definition_zh": "确立文化与自然世界遗产国际保护框架的公约。",
+      "source_urls": [
+        "https://whc.unesco.org/en/conventiontext/"
+      ]
+    },
+    {
+      "candidate_id": "P093",
+      "key": "convention on biological diversity",
+      "headword": "Convention on Biological Diversity",
+      "kind": "proper_name",
+      "definition_zh": "以生物多样性保护、可持续利用和惠益分享为核心议题的国际公约。",
+      "source_urls": [
+        "https://www.un.org/esa/dsd/susdevtopics/sdt_intelaw.shtml"
+      ]
+    },
+    {
+      "candidate_id": "S104",
+      "key": "coolcation",
+      "headword": "coolcation",
+      "kind": "internet_expression",
+      "definition_zh": "为躲避炎热而前往凉爽目的地的度假方式",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2025-ai-meets-authenticity-as-society-shifts/"
+      ],
+      "context_zh": "指夏天避暑式旅行，如北上或高海拔避热"
+    },
+    {
+      "candidate_id": "P121",
+      "key": "cooper hewitt, smithsonian design museum",
+      "headword": "Cooper Hewitt, Smithsonian Design Museum",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会位于纽约的设计博物馆，收藏与展示设计作品。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "S087",
+      "key": "copium",
+      "headword": "copium",
+      "kind": "internet_expression",
+      "definition_zh": "为安慰自己而编出的解释或借口，带调侃意味",
+      "source_urls": [
+        "https://www.dictionary.com/browse/copium"
+      ],
+      "context_zh": "调侃某人不愿面对现实、自我麻醉时使用"
+    },
+    {
+      "candidate_id": "S127",
+      "key": "copypasta",
+      "headword": "copypasta",
+      "kind": "internet_expression",
+      "definition_zh": "论坛和社交平台反复复制粘贴传播的固定一段文字。",
+      "source_urls": [
+        "https://www.dictionary.com/browse/copypasta"
+      ],
+      "context_zh": "描述网络迷因式文本刷屏现象。"
+    },
+    {
+      "candidate_id": "P057",
+      "key": "creative commons",
+      "headword": "Creative Commons",
+      "kind": "proper_name",
+      "definition_zh": "非营利组织及其开放版权许可体系，许可证与组织本身视语境区分。",
+      "source_urls": [
+        "https://creativecommons.org/about/"
+      ]
+    },
+    {
+      "candidate_id": "P211",
+      "key": "cryosat",
+      "headword": "CryoSat",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局通过雷达高度计观测地球冰层的任务。",
+      "source_urls": [
+        "https://www.esa.int/articles/about-us/directorates/operations/earth-explorers"
+      ]
+    },
+    {
+      "candidate_id": "S213",
+      "key": "dark social",
+      "headword": "dark social",
+      "kind": "internet_expression",
+      "definition_zh": "内容经私聊等私密渠道分享，导致难以追踪来源",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/02/02/new-words-2-february-2026/"
+      ],
+      "context_zh": "描述公开平台之外的私密内容传播现象"
+    },
+    {
+      "candidate_id": "P131",
+      "key": "davinci",
+      "headword": "DAVINCI",
+      "kind": "proper_name",
+      "definition_zh": "NASA 金星探测任务，使用下降探测器重点研究金星大气。",
+      "source_urls": [
+        "https://science.nasa.gov/venus/exploration/"
+      ]
+    },
+    {
+      "candidate_id": "S261",
+      "key": "de-influencing",
+      "headword": "de-influencing",
+      "kind": "internet_expression",
+      "definition_zh": "在社交平台上劝人别买某些热门商品，反向种草",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2023/04/03/new-words-3-april-2023/"
+      ],
+      "context_zh": "针对网红带货的反向抵制式分享"
+    },
+    {
+      "candidate_id": "S164",
+      "key": "dead internet theory",
+      "headword": "dead internet theory",
+      "kind": "internet_expression",
+      "definition_zh": "认为网上大量内容与活动出自自动程序的理论",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/07/27/new-words-27-july-2026/"
+      ],
+      "context_zh": "网络阴谋论式说法，未经证实，勿当既定事实引用"
+    },
+    {
+      "candidate_id": "S124",
+      "key": "decel",
+      "headword": "decel",
+      "kind": "internet_expression",
+      "definition_zh": "主张放慢AI等技术发展的人，某些用法带贬意",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "科技圈争论加速派与减速派时使用"
+    },
+    {
+      "candidate_id": "S045",
+      "key": "deepfake",
+      "headword": "deepfake",
+      "kind": "internet_expression",
+      "definition_zh": "用AI等合成手段伪造出的逼真假影像或假音频",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/deepfake?topic=internet-terminology-and-abbreviations"
+      ],
+      "context_zh": "指虚假但高度拟真的换脸视频、仿声音频等"
+    },
+    {
+      "candidate_id": "S011",
+      "key": "delulu",
+      "headword": "delulu",
+      "kind": "internet_expression",
+      "definition_zh": "戏谑说法，形容脱离现实、痴心妄想的（delusional 的诙谐变形）。",
+      "source_urls": [
+        "https://www.cambridge.org/core/blog/2025/08/29/cup-skibidi-delulu-tradwife-are-new-words-in-the-cambridge-dictionary/"
+      ],
+      "context_zh": "网络调侃语气，如“delulu is the solulu”；仅取玩笑义，不按临床妄想诊断解读。"
+    },
+    {
+      "candidate_id": "P198",
+      "key": "department for general assembly and conference management",
+      "headword": "Department for General Assembly and Conference Management",
+      "kind": "proper_name",
+      "definition_zh": "为联合国机构会议与文件提供服务的部门。",
+      "source_urls": [
+        "https://www.un.org/dgacm/en",
+        "https://www.un.org/dgacm/zh"
+      ],
+      "display_zh": "大会和会议管理部"
+    },
+    {
+      "candidate_id": "P197",
+      "key": "department of political and peacebuilding affairs",
+      "headword": "Department of Political and Peacebuilding Affairs",
+      "kind": "proper_name",
+      "definition_zh": "支持冲突预防、调解和建设和平的联合国部门。",
+      "source_urls": [
+        "https://dppa.un.org/en",
+        "https://www.un.org/zh/about-us/un-system"
+      ],
+      "display_zh": "政治和建设和平事务部"
+    },
+    {
+      "candidate_id": "S053",
+      "key": "deplatform",
+      "headword": "deplatform",
+      "kind": "internet_expression",
+      "definition_zh": "封禁或移除某人的账号及公开发声渠道",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/deplatform"
+      ],
+      "context_zh": "指平台下架账号、剥夺其发言机会"
+    },
+    {
+      "candidate_id": "P202",
+      "key": "desert view watchtower",
+      "headword": "Desert View Watchtower",
+      "kind": "proper_name",
+      "definition_zh": "大峡谷南缘东端附近的观景塔，Mary Colter 设计。",
+      "source_urls": [
+        "https://www.nps.gov/places/000/desert-view-watchtower.htm"
+      ]
+    },
+    {
+      "candidate_id": "S156",
+      "key": "desk-bombing",
+      "headword": "desk-bombing",
+      "kind": "internet_expression",
+      "definition_zh": "不打招呼不预约，直接走到别人桌旁打断其工作",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/talking-about-work-in-2023"
+      ],
+      "context_zh": "形容无视消息渠道、当面突袭式找同事谈事"
+    },
+    {
+      "candidate_id": "P241",
+      "key": "devices and sensors working group",
+      "headword": "Devices and Sensors Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定安全且保护隐私的设备能力客户端 API。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/das/"
+      ]
+    },
+    {
+      "candidate_id": "S208",
+      "key": "digital decay",
+      "headword": "digital decay",
+      "kind": "internet_expression",
+      "definition_zh": "网上信息逐渐消失或变得无法访问的过程",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2025/08/18/new-words-18-august-2025/"
+      ],
+      "context_zh": "指链接失效、网页删除导致的数字内容湮灭"
+    },
+    {
+      "candidate_id": "P280",
+      "key": "digital europe programme",
+      "headword": "Digital Europe Programme",
+      "kind": "proper_name",
+      "definition_zh": "欧盟推动企业、政府和居民采用数字技术的资金计划。",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/activities/digital-programme"
+      ]
+    },
+    {
+      "candidate_id": "S248",
+      "key": "digital sobriety",
+      "headword": "digital sobriety",
+      "kind": "internet_expression",
+      "definition_zh": "为减轻科技的环境影响而节制使用手机电脑等设备",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2025/04/28/new-words-28-april-2025/"
+      ],
+      "context_zh": "指有意识压缩上网、存储等数字消耗的环保做法"
+    },
+    {
+      "candidate_id": "P035",
+      "key": "disney+",
+      "headword": "Disney+",
+      "kind": "proper_name",
+      "definition_zh": "华特迪士尼公司旗下的流媒体订阅服务。",
+      "source_urls": [
+        "https://thewaltdisneycompany.com/app/uploads/2025/01/2024-Annual-Report.pdf#page=11"
+      ]
+    },
+    {
+      "candidate_id": "P185",
+      "key": "distributed tracing working group",
+      "headword": "Distributed Tracing Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定跨工具分布式追踪互操作规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "S052",
+      "key": "dogpile",
+      "headword": "dogpile",
+      "kind": "internet_expression",
+      "definition_zh": "许多人一齐在网上集中攻击、批评同一对象",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/dogpile"
+      ],
+      "context_zh": "形容评论区众人围攻一人；与字面堆成一堆无关"
+    },
+    {
+      "candidate_id": "S131",
+      "key": "doom spending",
+      "headword": "doom spending",
+      "kind": "internet_expression",
+      "definition_zh": "面对压力或不确定的未来，靠超出承受力的消费换暂时的安慰",
+      "source_urls": [
+        "https://www.cambridgeenglish.org/news/view/parasocial-is-cambridge-dictionarys-word-of-the-year-2025/"
+      ],
+      "context_zh": "描述情绪化过度消费的网络流行说法"
+    },
+    {
+      "candidate_id": "S007",
+      "key": "doomerism",
+      "headword": "doomerism",
+      "kind": "internet_expression",
+      "definition_zh": "对社会、环境或未来走向的深刻悲观论调，常见于在线讨论",
+      "source_urls": [
+        "https://corp.oup.com/word-of-the-year/"
+      ],
+      "context_zh": "形容网上认定一切只会变糟的言论时使用"
+    },
+    {
+      "candidate_id": "S005",
+      "key": "doomscrolling",
+      "headword": "doomscrolling",
+      "kind": "internet_expression",
+      "definition_zh": "明知心情变差却停不下来地滚动浏览负面新闻或内容",
+      "source_urls": [
+        "https://www.merriam-webster.com/dictionary/doomscroll"
+      ],
+      "context_zh": "描述深夜忍不住刷坏消息的习惯时使用"
+    },
+    {
+      "candidate_id": "P134",
+      "key": "double asteroid redirection test",
+      "headword": "Double Asteroid Redirection Test",
+      "kind": "proper_name",
+      "definition_zh": "NASA 测试动能撞击改变小行星伴星轨道的任务。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/dart/"
+      ]
+    },
+    {
+      "candidate_id": "S055",
+      "key": "doxxing",
+      "headword": "doxxing",
+      "kind": "internet_expression",
+      "definition_zh": "未经本人同意在网上公开其个人身份或隐私信息",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/doxing"
+      ],
+      "context_zh": "指泄露他人住址、真名等隐私的侵权行为"
+    },
+    {
+      "candidate_id": "P218",
+      "key": "e-theses online service",
+      "headword": "E-Theses Online Service",
+      "kind": "proper_name",
+      "definition_zh": "大英图书馆面向英国博士论文的在线元数据与访问服务。",
+      "source_urls": [
+        "https://www.bl.uk/collection"
+      ]
+    },
+    {
+      "candidate_id": "P183",
+      "key": "earth surface mineral dust source investigation",
+      "headword": "Earth Surface Mineral Dust Source Investigation",
+      "kind": "proper_name",
+      "definition_zh": "NASA 用成像光谱观测地表矿物尘源的任务。",
+      "source_urls": [
+        "https://science.nasa.gov/earth-science/missions/earth-missions-iss-instruments/"
+      ]
+    },
+    {
+      "candidate_id": "P210",
+      "key": "earthcare",
+      "headword": "EarthCARE",
+      "kind": "proper_name",
+      "definition_zh": "欧洲和日本合作研究云、气溶胶与地球辐射平衡的卫星任务。",
+      "source_urls": [
+        "https://www.esa.int/pl/articles/about-us/directorates/earth-observation-programmes/futureeo/earth-explorers-esa-s-pioneering-science-missions-for-earth"
+      ]
+    },
+    {
+      "candidate_id": "P181",
+      "key": "ecosystem spaceborne thermal radiometer experiment on space station",
+      "headword": "ECOsystem Spaceborne Thermal Radiometer Experiment on Space Station",
+      "kind": "proper_name",
+      "definition_zh": "国际空间站搭载的 NASA 热辐射观测实验，用于研究植被温度。",
+      "source_urls": [
+        "https://science.nasa.gov/earth-science/missions/"
+      ]
+    },
+    {
+      "candidate_id": "S147",
+      "key": "eli5",
+      "headword": "ELI5",
+      "kind": "abbreviation",
+      "definition_zh": "请讲得像我五岁小孩也能懂，要求直白浅显解释。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "expansion": "explain it like I'm five",
+      "context_zh": "论坛求助求通俗解释复杂问题时用。"
+    },
+    {
+      "candidate_id": "S145",
+      "key": "engagement pod",
+      "headword": "engagement pod",
+      "kind": "internet_expression",
+      "definition_zh": "成员相互点赞评论转发、彼此刷热度的社交媒体小群",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/07/13/new-words-13-july-2026/"
+      ],
+      "context_zh": "指为营造帖子人气而组建的互助互吹群组"
+    },
+    {
+      "candidate_id": "S088",
+      "key": "enshittification",
+      "headword": "enshittification",
+      "kind": "internet_expression",
+      "definition_zh": "平台为逐利不断牺牲体验、服务日渐恶化的过程",
+      "source_urls": [
+        "https://www.dictionary.com/browse/enshittification"
+      ],
+      "context_zh": "评论网站越来越难用、广告变多时使用；词带粗俗色彩"
+    },
+    {
+      "candidate_id": "P075",
+      "key": "europa clipper",
+      "headword": "Europa Clipper",
+      "kind": "proper_name",
+      "definition_zh": "NASA 木星系统任务，以多次飞掠研究木卫二及其潜在宜居性。",
+      "source_urls": [
+        "https://science.nasa.gov/svs/nasas-planetary-fleets-including-mars-venus-discovery-missions-and-small-body-missions/"
+      ]
+    },
+    {
+      "candidate_id": "P282",
+      "key": "european digital identity wallet",
+      "headword": "European Digital Identity Wallet",
+      "kind": "proper_name",
+      "definition_zh": "欧盟用于线上身份验证及存储、出示数字证件的数字身份钱包。",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/factpages/european-digital-identity-wallet"
+      ]
+    },
+    {
+      "candidate_id": "P281",
+      "key": "european digital innovation hubs",
+      "headword": "European Digital Innovation Hubs",
+      "kind": "proper_name",
+      "definition_zh": "欧盟帮助企业和公共机构试用技术、培训与数字化转型的区域枢纽网络。",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/policies/edihs"
+      ]
+    },
+    {
+      "candidate_id": "P284",
+      "key": "european high performance computing joint undertaking",
+      "headword": "European High Performance Computing Joint Undertaking",
+      "kind": "proper_name",
+      "definition_zh": "欧盟支持欧洲超级计算基础设施及技术发展的联合机构。",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/factpages/digital-europe-programme"
+      ]
+    },
+    {
+      "candidate_id": "P139",
+      "key": "european southern observatory",
+      "headword": "European Southern Observatory",
+      "kind": "proper_name",
+      "definition_zh": "开展地面天文观测并运营天文设施的国际组织。",
+      "source_urls": [
+        "https://www.eso.org/public/about-eso/"
+      ]
+    },
+    {
+      "candidate_id": "P062",
+      "key": "european space agency",
+      "headword": "European Space Agency",
+      "kind": "proper_name",
+      "definition_zh": "欧洲多国合作的政府间航天机构，组织空间科学与探索任务。",
+      "source_urls": [
+        "https://www.esa.int/cs/media/the-european-space-agency-explained",
+        "https://www.cas.cn/yw/202605/t20260519_5109973.shtml"
+      ],
+      "display_zh": "欧洲空间局"
+    },
+    {
+      "candidate_id": "S203",
+      "key": "exfluencer",
+      "headword": "exfluencer",
+      "kind": "internet_expression",
+      "definition_zh": "停止创作带货、退出网络转向私密生活的前网红",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/02/16/new-words-16-february-2026/"
+      ],
+      "context_zh": "形容主动淡出社媒的昔日内容创作者"
+    },
+    {
+      "candidate_id": "P227",
+      "key": "exomars rosalind franklin rover",
+      "headword": "ExoMars Rosalind Franklin Rover",
+      "kind": "proper_name",
+      "definition_zh": "ExoMars 计划中用于研究火星地质和寻找生命痕迹的巡视车。",
+      "source_urls": [
+        "https://www.esa.int/articles/about-us/directorates/science/mission-navigator"
+      ]
+    },
+    {
+      "candidate_id": "P155",
+      "key": "exomars trace gas orbiter",
+      "headword": "ExoMars Trace Gas Orbiter",
+      "kind": "proper_name",
+      "definition_zh": "ExoMars 项目的火星轨道器，分析火星大气微量气体并承担通信中继。",
+      "source_urls": [
+        "https://www.esa.int/sl/missions/about-us/directorates/human-and-robotic-exploration/mars/exomars/trace-gas-orbiter"
+      ]
+    },
+    {
+      "candidate_id": "S233",
+      "key": "f4f",
+      "headword": "F4F",
+      "kind": "abbreviation",
+      "definition_zh": "互相关注，你关注我我就回关，多作话题标签。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/f4f"
+      ],
+      "expansion": "follow for follow",
+      "context_zh": "Instagram 等平台涨粉互推用语。"
+    },
+    {
+      "candidate_id": "S247",
+      "key": "fanum tax",
+      "headword": "Fanum tax",
+      "kind": "internet_expression",
+      "definition_zh": "未经同意顺手拿走朋友食物的玩笑说法",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/11/04/new-words-4-november-2024/"
+      ],
+      "context_zh": "调侃抢食行为时使用，名称源自创作者Fanum"
+    },
+    {
+      "candidate_id": "P252",
+      "key": "federated identity working group",
+      "headword": "Federated Identity Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定网站请求联合身份凭据以认证用户的规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/fedid/"
+      ]
+    },
+    {
+      "candidate_id": "S126",
+      "key": "finsta",
+      "headword": "finsta",
+      "kind": "internet_expression",
+      "definition_zh": "只给亲友看的 Instagram 小号，比公开主号更随意。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/slang/finsta"
+      ],
+      "context_zh": "社媒语境；与公开主号相对的私密账号。"
+    },
+    {
+      "candidate_id": "S099",
+      "key": "foaf",
+      "headword": "FOAF",
+      "kind": "abbreviation",
+      "definition_zh": "朋友的朋友，指来源不明的转述人物。",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "friend of a friend",
+      "context_zh": "网上传闻常以此模糊信息出处，如“我朋友的朋友说”。"
+    },
+    {
+      "candidate_id": "S112",
+      "key": "forum channel",
+      "headword": "forum channel",
+      "kind": "internet_expression",
+      "definition_zh": "以独立帖子形式组织长期讨论的频道类型",
+      "source_urls": [
+        "https://support.discord.com/hc/en-us/articles/6208479917079-Forum-Channels-FAQ"
+      ],
+      "context_zh": "适合问答、汇总等可持续讨论的话题频道"
+    },
+    {
+      "candidate_id": "P167",
+      "key": "founders online",
+      "headword": "Founders Online",
+      "kind": "proper_name",
+      "definition_zh": "美国国家档案馆公开建国人物书信、文稿等历史文献的数字项目。",
+      "source_urls": [
+        "https://founders.archives.gov/"
+      ]
+    },
+    {
+      "candidate_id": "S122",
+      "key": "friendslop",
+      "headword": "friendslop",
+      "kind": "internet_expression",
+      "definition_zh": "制作简单、乐趣主要靠和朋友同玩的游戏，带调侃",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "指画面粗糙但和朋友开黑很欢乐的多人游戏"
+    },
+    {
+      "candidate_id": "S157",
+      "key": "frolleague",
+      "headword": "frolleague",
+      "kind": "internet_expression",
+      "definition_zh": "由同事相处成朋友的人",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/talking-about-work-in-2023"
+      ],
+      "context_zh": "形容关系好到下班也来往的工作伙伴"
+    },
+    {
+      "candidate_id": "S136",
+      "key": "ftfy",
+      "headword": "FTFY",
+      "kind": "abbreviation",
+      "definition_zh": "帮你改好了，回帖时修正或调侃式改写对方的话",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/zh-cn/articles/205313845-%E8%BF%99%E4%BA%9B%E8%A1%A8%E8%BE%BE%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D"
+      ],
+      "expansion": "fixed that for you",
+      "context_zh": "论坛回帖用语，有时故意篡改原话开玩笑"
+    },
+    {
+      "candidate_id": "P214",
+      "key": "futureeo",
+      "headword": "FutureEO",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局的对地观测研发计划，其科学任务包括 Earth Explorers。",
+      "source_urls": [
+        "https://www.esa.int/about-us/directorates/earth-observation-programmes/futureeo"
+      ]
+    },
+    {
+      "candidate_id": "S187",
+      "key": "fyp",
+      "headword": "FYP",
+      "kind": "abbreviation",
+      "definition_zh": "短视频平台按个人喜好推荐的“为你”内容页。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/fyp"
+      ],
+      "expansion": "for you page",
+      "context_zh": "描述抖音、TikTok 等算法推荐流。"
+    },
+    {
+      "candidate_id": "S033",
+      "key": "gaslighting",
+      "headword": "gaslighting",
+      "kind": "internet_expression",
+      "definition_zh": "持续操纵他人，使其怀疑自己的观察或判断",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/gaslighting"
+      ],
+      "context_zh": "仅指系统性心理操纵；一般批评或单纯意见分歧勿用此词"
+    },
+    {
+      "candidate_id": "S191",
+      "key": "ghost job",
+      "headword": "ghost job",
+      "kind": "internet_expression",
+      "definition_zh": "长期挂着却并无实际补缺计划的招聘广告",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "求职者吐槽投简历石沉大海、疑似虚假岗位时使用"
+    },
+    {
+      "candidate_id": "S161",
+      "key": "girl dinner",
+      "headword": "girl dinner",
+      "kind": "internet_expression",
+      "definition_zh": "一个人随手拼盘的小份零食式晚餐",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2023/10/02/new-words-2-october-2023/"
+      ],
+      "context_zh": "社媒流行说法，形容懒得做饭时的随意晚餐"
+    },
+    {
+      "candidate_id": "S163",
+      "key": "girl math",
+      "headword": "girl math",
+      "kind": "internet_expression",
+      "definition_zh": "用戏谑自造逻辑合理化某笔花销的说法",
+      "source_urls": [
+        "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/4D02E3A6C622C1B43A2459BDB9D06AA7/9781009785808AR.pdf/gendered_neologisms_and_social_transformation.pdf#page=27"
+      ],
+      "context_zh": "调侃购物脑回路，如'用现金买等于免费'，非正式财务算法"
+    },
+    {
+      "candidate_id": "P205",
+      "key": "glasgow climate pact",
+      "headword": "Glasgow Climate Pact",
+      "kind": "proper_name",
+      "definition_zh": "联合国气候变化会议在格拉斯哥通过的一组气候行动决定。",
+      "source_urls": [
+        "https://unfccc.int/process-and-meetings/bodies/constituted-bodies/wim-excom/chronology"
+      ]
+    },
+    {
+      "candidate_id": "P206",
+      "key": "glasgow dialogue",
+      "headword": "Glasgow Dialogue",
+      "kind": "proper_name",
+      "definition_zh": "就应对气候变化相关损失和损害的融资安排展开的对话机制。",
+      "source_urls": [
+        "https://unfccc.int/process-and-meetings/bodies/constituted-bodies/wim-excom/chronology"
+      ]
+    },
+    {
+      "candidate_id": "P180",
+      "key": "global ecosystem dynamics investigation",
+      "headword": "Global Ecosystem Dynamics Investigation",
+      "kind": "proper_name",
+      "definition_zh": "NASA 测量全球植被垂直结构的空间激光雷达项目。",
+      "source_urls": [
+        "https://science.nasa.gov/earth-science/missions/earth-missions-iss-instruments/"
+      ]
+    },
+    {
+      "candidate_id": "P026",
+      "key": "global innovation policy center",
+      "headword": "Global Innovation Policy Center",
+      "kind": "proper_name",
+      "definition_zh": "美国商会下设机构，关注知识产权保护与创新政策研究。",
+      "source_urls": [
+        "https://www.uschamber.com/program/global-innovation-policy-center"
+      ]
+    },
+    {
+      "candidate_id": "P209",
+      "key": "global stocktake",
+      "headword": "Global Stocktake",
+      "kind": "proper_name",
+      "definition_zh": "盘点《巴黎协定》实施情况及集体进展的进程。",
+      "source_urls": [
+        "https://unfccc.int/topics/resilience/resources/decisions-and-conclusions-about-loss-and-damage"
+      ]
+    },
+    {
+      "candidate_id": "S034",
+      "key": "glow up",
+      "headword": "glow up",
+      "kind": "internet_expression",
+      "definition_zh": "外表、自信或整体状态显著变好",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/glow-up?topic=make-up-and-skin-care"
+      ],
+      "context_zh": "常用于前后对比帖，形容变美、变自信的变化"
+    },
+    {
+      "candidate_id": "S238",
+      "key": "gmh",
+      "headword": "GMH",
+      "kind": "abbreviation",
+      "definition_zh": "给我希望，分享暖心事时用，与 FML 相对。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/gmh"
+      ],
+      "expansion": "gives me hope",
+      "context_zh": "社媒传播正能量故事的标签。"
+    },
+    {
+      "candidate_id": "P087",
+      "key": "gnu affero general public license",
+      "headword": "GNU Affero General Public License",
+      "kind": "proper_name",
+      "definition_zh": "GNU 自由软件许可证，要求网络交互环境下也提供源代码。",
+      "source_urls": [
+        "https://www.gnu.org/licenses/license-list.html"
+      ]
+    },
+    {
+      "candidate_id": "P088",
+      "key": "gnu free documentation license",
+      "headword": "GNU Free Documentation License",
+      "kind": "proper_name",
+      "definition_zh": "GNU 面向文档的自由许可协议。",
+      "source_urls": [
+        "https://www.gnu.org/licenses/license-list.html"
+      ]
+    },
+    {
+      "candidate_id": "S090",
+      "key": "goblin mode",
+      "headword": "goblin mode",
+      "kind": "internet_expression",
+      "definition_zh": "不顾形象与社会期待、怎么舒服怎么来的摆烂状态",
+      "source_urls": [
+        "https://www.dictionary.com/culture/slang/goblin-mode"
+      ],
+      "context_zh": "自嘲在家邋遢躺平、拒绝精致时使用"
+    },
+    {
+      "candidate_id": "S234",
+      "key": "goty",
+      "headword": "GOTY",
+      "kind": "abbreviation",
+      "definition_zh": "年度游戏，媒体或玩家评出的年度最佳游戏。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/goty"
+      ],
+      "expansion": "Game of the Year",
+      "context_zh": "游戏圈年末评选、讨论榜单时用。"
+    },
+    {
+      "candidate_id": "P242",
+      "key": "gpu for the web working group",
+      "headword": "GPU for the Web Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，为 Web 平台与系统 3D 图形计算能力定义接口。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/gpu/"
+      ]
+    },
+    {
+      "candidate_id": "P094",
+      "key": "green climate fund",
+      "headword": "Green Climate Fund",
+      "kind": "proper_name",
+      "definition_zh": "支持发展中国家开展气候减缓与适应行动的国际气候基金。",
+      "source_urls": [
+        "https://www.un.org/sustainabledevelopment/climate-change/"
+      ]
+    },
+    {
+      "candidate_id": "P015",
+      "key": "greg rutkowski",
+      "headword": "Greg Rutkowski",
+      "kind": "proper_name",
+      "definition_zh": "波兰数字插画师，作品风格被 AI 图像工具频繁模仿。",
+      "source_urls": [
+        "https://rutkowski.artstation.com/"
+      ]
+    },
+    {
+      "candidate_id": "S200",
+      "key": "grwm",
+      "headword": "GRWM",
+      "kind": "abbreviation",
+      "definition_zh": "跟我一起准备，展示化妆、穿搭过程的短视频标签。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/grwm"
+      ],
+      "expansion": "get ready with me",
+      "context_zh": "社媒美妆穿搭类内容的固定格式词。"
+    },
+    {
+      "candidate_id": "P299",
+      "key": "gutenberg bible",
+      "headword": "Gutenberg Bible",
+      "kind": "proper_name",
+      "definition_zh": "古腾堡在欧洲使用金属活字印刷的早期拉丁文圣经版本。",
+      "source_urls": [
+        "https://shop.bl.uk/products/treasures-postcard-pack"
+      ]
+    },
+    {
+      "candidate_id": "P221",
+      "key": "heilbrunn timeline of art history",
+      "headword": "Heilbrunn Timeline of Art History",
+      "kind": "proper_name",
+      "definition_zh": "大都会艺术博物馆按时间、地区与主题组织的线上艺术史资源。",
+      "source_urls": [
+        "https://www.metmuseum.org/ko/toah/about"
+      ]
+    },
+    {
+      "candidate_id": "S243",
+      "key": "hidden reply",
+      "headword": "hidden reply",
+      "kind": "internet_expression",
+      "definition_zh": "被原帖作者移出主讨论流、需经专门入口才能看到的回复",
+      "source_urls": [
+        "https://help.x.com/en/resources/glossary"
+      ],
+      "context_zh": "平台治理低质量回复的手段"
+    },
+    {
+      "candidate_id": "P122",
+      "key": "hirshhorn museum and sculpture garden",
+      "headword": "Hirshhorn Museum and Sculpture Garden",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属的现代艺术博物馆与雕塑园。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P260",
+      "key": "holy thorn reliquary",
+      "headword": "Holy Thorn Reliquary",
+      "kind": "proper_name",
+      "definition_zh": "大英博物馆所藏中世纪圣物匣，用于容纳被认为来自荆棘冠的刺。",
+      "source_urls": [
+        "https://www.britishmuseum.org/sites/default/files/2024-01/British-Museum-map-January-2024.pdf#page=2"
+      ]
+    },
+    {
+      "candidate_id": "S246",
+      "key": "hopecore",
+      "headword": "hopecore",
+      "kind": "internet_expression",
+      "definition_zh": "以暖心乐观内容对抗负面网络叙事的风格",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2025/10/13/new-words-13-october-2025/"
+      ],
+      "context_zh": "指专发治愈系短片、文字的积极内容流派"
+    },
+    {
+      "candidate_id": "S041",
+      "key": "hot take",
+      "headword": "hot take",
+      "kind": "internet_expression",
+      "definition_zh": "网上匆促发表的强烈评论，易引发争论",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/hot-take"
+      ],
+      "context_zh": "评论某人抛出争议性观点、不在乎是否周全时使用"
+    },
+    {
+      "candidate_id": "P051",
+      "key": "hubble space telescope",
+      "headword": "Hubble Space Telescope",
+      "kind": "proper_name",
+      "definition_zh": "在太空轨道上运行的天文观测望远镜，长期用于宇宙深空观测。",
+      "source_urls": [
+        "https://science.nasa.gov/universe/observatories/"
+      ]
+    },
+    {
+      "candidate_id": "S138",
+      "key": "ianad",
+      "headword": "IANAD",
+      "kind": "abbreviation",
+      "definition_zh": "我不是医生，讨论健康话题前声明非专业",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/zh-cn/articles/205313845-%E8%BF%99%E4%BA%9B%E8%A1%A8%E8%BE%BE%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D"
+      ],
+      "expansion": "I am not a doctor",
+      "context_zh": "非正式讨论中的免责声明，避免被当医疗建议"
+    },
+    {
+      "candidate_id": "S081",
+      "key": "ianal",
+      "headword": "IANAL",
+      "kind": "abbreviation",
+      "definition_zh": "我不是律师，讨论法律话题前先声明非专业",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "I am not a lawyer",
+      "context_zh": "论坛发言免责声明，避免被当法律意见"
+    },
+    {
+      "candidate_id": "P182",
+      "key": "ice, cloud, and land elevation satellite-2",
+      "headword": "Ice, Cloud, and Land Elevation Satellite-2",
+      "kind": "proper_name",
+      "definition_zh": "NASA 用激光测量冰层及地表高程的卫星。",
+      "source_urls": [
+        "https://science.nasa.gov/earth-science/missions/"
+      ]
+    },
+    {
+      "candidate_id": "S096",
+      "key": "icydk",
+      "headword": "ICYDK",
+      "kind": "abbreviation",
+      "definition_zh": "顺带告诉你，用于提示对方可能不知道的信息。",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "in case you didn't know",
+      "context_zh": "论坛或聊天中补充背景信息时开场。"
+    },
+    {
+      "candidate_id": "S022",
+      "key": "icymi",
+      "headword": "ICYMI",
+      "kind": "abbreviation",
+      "definition_zh": "怕你错过（用于重发旧帖或回顾）",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/icymi?topic=conventions-used-on-the-internet-and-in-email"
+      ],
+      "expansion": "in case you missed it",
+      "context_zh": "转发旧闻或提醒回顾时使用，并非新信息"
+    },
+    {
+      "candidate_id": "S236",
+      "key": "idr",
+      "headword": "IDR",
+      "kind": "abbreviation",
+      "definition_zh": "我不记得了，聊天中表示想不起来。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/idr"
+      ],
+      "expansion": "I don't remember",
+      "context_zh": "短信中回应被问及往事或细节时用。"
+    },
+    {
+      "candidate_id": "S226",
+      "key": "ihy",
+      "headword": "IHY",
+      "kind": "abbreviation",
+      "definition_zh": "我讨厌你，线上聊天多带玩笑或反讽语气。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/ihy"
+      ],
+      "expansion": "I hate you",
+      "context_zh": "聊天或社媒调侃用，通常非真恨意。"
+    },
+    {
+      "candidate_id": "S199",
+      "key": "ijbol",
+      "headword": "IJBOL",
+      "kind": "abbreviation",
+      "definition_zh": "我一下笑出声了，表示忍不住放声大笑。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/ijbol"
+      ],
+      "expansion": "I just burst out laughing",
+      "context_zh": "聊天中替代 LOL 的爆笑反应。"
+    },
+    {
+      "candidate_id": "S235",
+      "key": "ijs",
+      "headword": "IJS",
+      "kind": "abbreviation",
+      "definition_zh": "我只是随口一说，说完直率意见后缓和语气。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/ijs"
+      ],
+      "expansion": "I'm just saying",
+      "context_zh": "聊天中发表逆耳真话后补一句以示“只是提醒”。"
+    },
+    {
+      "candidate_id": "S227",
+      "key": "imao",
+      "headword": "IMAO",
+      "kind": "abbreviation",
+      "definition_zh": "依我这个傲慢之见，自嘲或反讽地发表观点。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/imao"
+      ],
+      "expansion": "in my arrogant opinion",
+      "context_zh": "聊天中戏仿性表态，类似 IMHO 的夸张版。"
+    },
+    {
+      "candidate_id": "P189",
+      "key": "immersive web working group",
+      "headword": "Immersive Web Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，开发浏览器访问虚拟与增强现实设备能力的规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P060",
+      "key": "intergovernmental panel on climate change",
+      "headword": "Intergovernmental Panel on Climate Change",
+      "kind": "proper_name",
+      "definition_zh": "评估气候变化科学、影响及应对策略的政府间机构，发布权威评估报告。",
+      "source_urls": [
+        "https://www.ipcc.ch/languages-2/chinese/"
+      ],
+      "display_zh": "政府间气候变化专门委员会"
+    },
+    {
+      "candidate_id": "P141",
+      "key": "international association of wildland fire",
+      "headword": "International Association of Wildland Fire",
+      "kind": "proper_name",
+      "definition_zh": "围绕野火科学与火灾管理开展交流的国际专业协会。",
+      "source_urls": [
+        "https://www.iawfonline.org/article/presidents-desk-the-importance-of-the-iawf/"
+      ]
+    },
+    {
+      "candidate_id": "P073",
+      "key": "international centre for settlement of investment disputes",
+      "headword": "International Centre for Settlement of Investment Disputes",
+      "kind": "proper_name",
+      "definition_zh": "世界银行集团成员，负责国际投资争端的仲裁与调解。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system"
+      ]
+    },
+    {
+      "candidate_id": "P020",
+      "key": "international energy agency",
+      "headword": "International Energy Agency",
+      "kind": "proper_name",
+      "definition_zh": "政府间能源政策研究与国际合作组织，发布全球能源统计与展望报告。",
+      "source_urls": [
+        "https://www.iea.org/countries/China?language=zh"
+      ],
+      "display_zh": "国际能源署"
+    },
+    {
+      "candidate_id": "P112",
+      "key": "international fund for agricultural development",
+      "headword": "International Fund for Agricultural Development",
+      "kind": "proper_name",
+      "definition_zh": "联合国专门机构，聚焦农村减贫。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system",
+        "https://www.un.org/zh/about-us/un-system"
+      ],
+      "display_zh": "国际农业发展基金"
+    },
+    {
+      "candidate_id": "P071",
+      "key": "international organization for migration",
+      "headword": "International Organization for Migration",
+      "kind": "proper_name",
+      "definition_zh": "联合国系统内处理移民事务、提供移民合作与援助服务的机构。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system"
+      ]
+    },
+    {
+      "candidate_id": "P272",
+      "key": "international plant names index",
+      "headword": "International Plant Names Index",
+      "kind": "proper_name",
+      "definition_zh": "检索已发表植物名称及其发表出处的国际索引。",
+      "source_urls": [
+        "https://www.ipni.org/about"
+      ]
+    },
+    {
+      "candidate_id": "P052",
+      "key": "international space station",
+      "headword": "International Space Station",
+      "kind": "proper_name",
+      "definition_zh": "绕地球运行的多国微重力研究实验室。",
+      "source_urls": [
+        "https://science.nasa.gov/universe/observatories/"
+      ]
+    },
+    {
+      "candidate_id": "P179",
+      "key": "internationalization working group",
+      "headword": "Internationalization Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，推动 Web 技术支持多语言、多文字与各地文化。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P058",
+      "key": "internet archive",
+      "headword": "Internet Archive",
+      "kind": "proper_name",
+      "definition_zh": "保存网站和数字内容并向公众开放访问的非营利机构。",
+      "source_urls": [
+        "https://archive.org/about/"
+      ]
+    },
+    {
+      "candidate_id": "S184",
+      "key": "ipad kid",
+      "headword": "iPad kid",
+      "kind": "internet_expression",
+      "definition_zh": "戏称整天盯着平板或手机屏幕的小孩",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/11/04/the-word-watcher-annoying-people/"
+      ],
+      "context_zh": "词带评价色彩，仅作调侃，不作健康结论"
+    },
+    {
+      "candidate_id": "P223",
+      "key": "irene lewisohn costume reference library",
+      "headword": "Irene Lewisohn Costume Reference Library",
+      "kind": "proper_name",
+      "definition_zh": "大都会艺术博物馆旗下服装史与时尚参考图书馆。",
+      "source_urls": [
+        "https://www.metmuseum.org/fr/hubs/research-at-the-met"
+      ]
+    },
+    {
+      "candidate_id": "S189",
+      "key": "istg",
+      "headword": "ISTG",
+      "kind": "abbreviation",
+      "definition_zh": "我发誓，用来强调说真话、表决心或显不耐烦。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/istg"
+      ],
+      "expansion": "I swear to God",
+      "context_zh": "聊天中加强承诺或恼火语气的固定缩写。"
+    },
+    {
+      "candidate_id": "S100",
+      "key": "iydmma",
+      "headword": "IYDMMA",
+      "kind": "abbreviation",
+      "definition_zh": "如果你不介意我问的话，礼貌探问的引子。",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "if you don't mind me asking",
+      "context_zh": "聊天中欲问敏感或私人话题时先表态。"
+    },
+    {
+      "candidate_id": "S021",
+      "key": "iykyk",
+      "headword": "IYKYK",
+      "kind": "abbreviation",
+      "definition_zh": "懂的人自然懂",
+      "source_urls": [
+        "https://dictionary.cambridge.org/uk/dictionary/english/iykyk?q=IYKYK"
+      ],
+      "expansion": "if you know, you know",
+      "context_zh": "社交媒体用语，暗示圈内人才懂的梗或体验，无需多解释"
+    },
+    {
+      "candidate_id": "P050",
+      "key": "james webb space telescope",
+      "headword": "James Webb Space Telescope",
+      "kind": "proper_name",
+      "definition_zh": "NASA、ESA、CSA 合作的红外空间望远镜，用于观测遥远宇宙天体。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/webb/"
+      ]
+    },
+    {
+      "candidate_id": "S097",
+      "key": "jooc",
+      "headword": "JOOC",
+      "kind": "abbreviation",
+      "definition_zh": "纯粹好奇问问，非正式提问的礼貌开场。",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "just out of curiosity",
+      "context_zh": "聊天中好奇发问、不带冒犯意图时用。"
+    },
+    {
+      "candidate_id": "P047",
+      "key": "journal of child psychology and psychiatry",
+      "headword": "Journal of Child Psychology and Psychiatry",
+      "kind": "proper_name",
+      "definition_zh": "儿童心理与精神病学研究期刊。",
+      "source_urls": [
+        "https://www.acamh.org/blog/hunter-gatherer-childhoods-may-offer-clues-to-improving-education-and-wellbeing-in-developed-countries-cambridge-study-argues/"
+      ]
+    },
+    {
+      "candidate_id": "P245",
+      "key": "json-ld working group",
+      "headword": "JSON-LD Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，维护 JSON-LD 1.1 系列标准及相关工作组说明。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/json-ld/"
+      ]
+    },
+    {
+      "candidate_id": "P024",
+      "key": "kajaani",
+      "headword": "Kajaani",
+      "kind": "proper_name",
+      "definition_zh": "芬兰城市，LUMI 超级计算机数据中心所在地。",
+      "source_urls": [
+        "https://lumi-supercomputer.eu/lumi_supercomputer/"
+      ]
+    },
+    {
+      "candidate_id": "P016",
+      "key": "karla ortiz",
+      "headword": "Karla Ortiz",
+      "kind": "proper_name",
+      "definition_zh": "美国概念艺术家和插画师。",
+      "source_urls": [
+        "https://www.karlaortizart.com/about/"
+      ]
+    },
+    {
+      "candidate_id": "P303",
+      "key": "keating-owen child labor act",
+      "headword": "Keating-Owen Child Labor Act",
+      "kind": "proper_name",
+      "definition_zh": "美国1916年以限制跨州销售遏制童工的立法，后被判违宪。",
+      "source_urls": [
+        "https://www.archives.gov/milestone-documents/list"
+      ]
+    },
+    {
+      "candidate_id": "P190",
+      "key": "kepler space telescope",
+      "headword": "Kepler Space Telescope",
+      "kind": "proper_name",
+      "definition_zh": "NASA 通过观测恒星亮度周期变化寻找系外行星的太空望远镜。",
+      "source_urls": [
+        "https://science.nasa.gov/exoplanets/missions/"
+      ]
+    },
+    {
+      "candidate_id": "P092",
+      "key": "kyoto protocol",
+      "headword": "Kyoto Protocol",
+      "kind": "proper_name",
+      "definition_zh": "《联合国气候变化框架公约》下的国际议定书，为发达国家设定减排义务。",
+      "source_urls": [
+        "https://www.un.org/climatesecuritymechanism/en/climate-dictionary"
+      ]
+    },
+    {
+      "candidate_id": "P140",
+      "key": "laboratory of tree-ring research",
+      "headword": "Laboratory of Tree-Ring Research",
+      "kind": "proper_name",
+      "definition_zh": "亚利桑那大学的树木年轮研究机构。",
+      "source_urls": [
+        "https://www.ltrr.arizona.edu/~tswetnam/"
+      ]
+    },
+    {
+      "candidate_id": "P115",
+      "key": "landsat 9",
+      "headword": "Landsat 9",
+      "kind": "proper_name",
+      "definition_zh": "NASA 与美国地质调查局合作的陆地遥感卫星，持续观测地表变化。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/landsat-9/"
+      ]
+    },
+    {
+      "candidate_id": "P063",
+      "key": "large hadron collider",
+      "headword": "Large Hadron Collider",
+      "kind": "proper_name",
+      "definition_zh": "位于欧洲核子研究中心的高能粒子加速对撞装置，用于基本粒子研究。",
+      "source_urls": [
+        "https://home.cern/science/accelerators/large-hadron-collider",
+        "https://www.cas.cn/cm/202612/t20261201_5125355.shtml"
+      ],
+      "display_zh": "大型强子对撞机"
+    },
+    {
+      "candidate_id": "P226",
+      "key": "laser interferometer space antenna",
+      "headword": "Laser Interferometer Space Antenna",
+      "kind": "proper_name",
+      "definition_zh": "使用空间激光干涉技术探测引力波的计划。",
+      "source_urls": [
+        "https://www.esa.int/ga/articles/about-us/directorates/science/esa-s-cosmic-vision"
+      ]
+    },
+    {
+      "candidate_id": "S162",
+      "key": "lazy girl job",
+      "headword": "lazy girl job",
+      "kind": "internet_expression",
+      "definition_zh": "不需长时间投入、待遇尚可且常可远程的工作",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2023/10/02/new-words-2-october-2023/"
+      ],
+      "context_zh": "网络自嘲或理想化说法，非正式岗位分类"
+    },
+    {
+      "candidate_id": "S255",
+      "key": "let him cook",
+      "headword": "let him cook",
+      "kind": "internet_expression",
+      "definition_zh": "让某人放手去做他擅长的事",
+      "source_urls": [
+        "https://www.dictionary.com/culture/slang/let-him-cook"
+      ],
+      "context_zh": "劝旁观者别插嘴、静待其发挥时使用"
+    },
+    {
+      "candidate_id": "P261",
+      "key": "lewis chessmen",
+      "headword": "Lewis Chessmen",
+      "kind": "proper_name",
+      "definition_zh": "在苏格兰刘易斯岛发现的中世纪雕刻棋子，多数由海象牙制成。",
+      "source_urls": [
+        "https://www.britishmuseum.org/collection/object/H_1831-1101-78"
+      ]
+    },
+    {
+      "candidate_id": "S257",
+      "key": "lhh",
+      "headword": "LHH",
+      "kind": "abbreviation",
+      "definition_zh": "笑疯了，形容笑得特别厉害。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/lhh"
+      ],
+      "expansion": "laughing hella hard",
+      "context_zh": "聊天中表示狂笑反应，比 LOL 更强。"
+    },
+    {
+      "candidate_id": "P158",
+      "key": "lisa pathfinder",
+      "headword": "LISA Pathfinder",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局检验太空引力波测量所需技术的试验任务。",
+      "source_urls": [
+        "https://www.esa.int/media/esa-science-missions"
+      ]
+    },
+    {
+      "candidate_id": "P171",
+      "key": "list of intangible cultural heritage in need of urgent safeguarding",
+      "headword": "List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+      "kind": "proper_name",
+      "definition_zh": "收录传承受到威胁项目的联合国教科文组织名录。",
+      "source_urls": [
+        "https://ich.unesco.org/en/lists",
+        "https://ich.unesco.org/doc/src/2003_Convention_Basic_Texts_2024_version_ZH.pdf#page=17"
+      ],
+      "display_zh": "急需保护的非物质文化遗产名录"
+    },
+    {
+      "candidate_id": "P238",
+      "key": "list of world heritage in danger",
+      "headword": "List of World Heritage in Danger",
+      "kind": "proper_name",
+      "definition_zh": "标记面临重大威胁、需要特别关注的世界遗产的名录。",
+      "source_urls": [
+        "https://whc.unesco.org/en/convention"
+      ]
+    },
+    {
+      "candidate_id": "P151",
+      "key": "listen in: how radio changed the home",
+      "headword": "Listen In: How Radio Changed the Home",
+      "kind": "proper_name",
+      "definition_zh": "博德利图书馆展览及同名书，讲述早期广播如何改变英国家庭生活。",
+      "source_urls": [
+        "https://www.bodleian.ox.ac.uk/node/4279616"
+      ]
+    },
+    {
+      "candidate_id": "S057",
+      "key": "live stream",
+      "headword": "live stream",
+      "kind": "internet_expression",
+      "definition_zh": "事件发生的同时通过网络实时播出",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/live-stream?q=livestream"
+      ],
+      "context_zh": "直播场景，观看与拍摄几乎同步进行"
+    },
+    {
+      "candidate_id": "S058",
+      "key": "live vlogging",
+      "headword": "live vlogging",
+      "kind": "internet_expression",
+      "definition_zh": "边拍边即时发布到网上的视频博客形式",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/live-vlogging"
+      ],
+      "context_zh": "博主实时记录生活的视频日志"
+    },
+    {
+      "candidate_id": "P217",
+      "key": "living knowledge network",
+      "headword": "Living Knowledge Network",
+      "kind": "proper_name",
+      "definition_zh": "大英图书馆与公共图书馆等机构开展的合作网络。",
+      "source_urls": [
+        "https://www.bl.uk/files/v5dwkion/production/678ce151e62de61d1e00a4de0925a2d83036f66d.pdf/knowledge-matters-british-library-strategy-2023-30.pdf?dl=#page=7"
+      ]
+    },
+    {
+      "candidate_id": "S061",
+      "key": "lmk",
+      "headword": "LMK",
+      "kind": "abbreviation",
+      "definition_zh": "聊天用语，请对方有消息、结果或想法时告诉自己。",
+      "source_urls": [
+        "https://www.dictionary.com/browse/lmk"
+      ],
+      "expansion": "let me know",
+      "context_zh": "短信或聊天中请对方后续告知，如“LMK 你的决定”。"
+    },
+    {
+      "candidate_id": "S239",
+      "key": "lmy",
+      "headword": "LMY",
+      "kind": "abbreviation",
+      "definition_zh": "爱你又想你，短信中表达思念与爱意。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/lmy"
+      ],
+      "expansion": "love and miss you",
+      "context_zh": "异地亲友日常问候时用。"
+    },
+    {
+      "candidate_id": "S151",
+      "key": "looksmaxxing",
+      "headword": "looksmaxxing",
+      "kind": "internet_expression",
+      "definition_zh": "尽力改善外表，如注重日常打理、穿搭等。",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/a-year-when-hedonism-and-anxiety-combine/"
+      ],
+      "context_zh": "网络自我提升用语；不宣传任何医疗效果。"
+    },
+    {
+      "candidate_id": "P152",
+      "key": "ludovic orlando",
+      "headword": "Ludovic Orlando",
+      "kind": "proper_name",
+      "definition_zh": "法国进化生物学研究者，参与研究驴的驯化历史。",
+      "source_urls": [
+        "https://cagt.cnrs.fr/orlando-ludovic/"
+      ]
+    },
+    {
+      "candidate_id": "P023",
+      "key": "lumi",
+      "headword": "LUMI",
+      "kind": "proper_name",
+      "definition_zh": "位于芬兰的欧洲超级计算机，服务于大规模科学与人工智能计算。",
+      "source_urls": [
+        "https://lumi-supercomputer.eu/lumi_supercomputer/"
+      ]
+    },
+    {
+      "candidate_id": "P133",
+      "key": "lunar reconnaissance orbiter",
+      "headword": "Lunar Reconnaissance Orbiter",
+      "kind": "proper_name",
+      "definition_zh": "NASA 环月探测器，用于详细观测并测绘月球表面。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/lro/"
+      ]
+    },
+    {
+      "candidate_id": "P232",
+      "key": "lunar terrain vehicle",
+      "headword": "Lunar Terrain Vehicle",
+      "kind": "proper_name",
+      "definition_zh": "NASA 月球地形车项目，为航天员月面移动与装备运载提供支持。",
+      "source_urls": [
+        "https://science.nasa.gov/lunar-science/programs/lunar-instrument-development/"
+      ]
+    },
+    {
+      "candidate_id": "P233",
+      "key": "lunar vertex",
+      "headword": "Lunar Vertex",
+      "kind": "proper_name",
+      "definition_zh": "着陆器与巡视车携带的月球科学仪器组合，研究 Reiner Gamma 旋涡。",
+      "source_urls": [
+        "https://science.nasa.gov/lunar-science/programs/lunar-instrument-development/"
+      ]
+    },
+    {
+      "candidate_id": "P298",
+      "key": "luttrell psalter",
+      "headword": "Luttrell Psalter",
+      "kind": "proper_name",
+      "definition_zh": "英国中世纪插图《诗篇》抄本，插图也表现当时的农事及日常生活。",
+      "source_urls": [
+        "https://blogs-archive.bl.uk/"
+      ]
+    },
+    {
+      "candidate_id": "S229",
+      "key": "lya",
+      "headword": "LYA",
+      "kind": "abbreviation",
+      "definition_zh": "永远爱你，也可指爱你们所有人，短信表达爱意。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/lya"
+      ],
+      "expansion": "love you always",
+      "context_zh": "亲密聊天或群发祝福时用。"
+    },
+    {
+      "candidate_id": "S065",
+      "key": "lysm",
+      "headword": "LYSM",
+      "kind": "abbreviation",
+      "definition_zh": "非常爱你，短信中表达爱意或感激。",
+      "source_urls": [
+        "https://dictionary.reverso.net/english-definition/LYSM"
+      ],
+      "expansion": "love you so much",
+      "context_zh": "非正式表达，亲密关系中或感谢友人时用。"
+    },
+    {
+      "candidate_id": "P018",
+      "key": "magic: the gathering",
+      "headword": "Magic: The Gathering",
+      "kind": "proper_name",
+      "definition_zh": "集换式卡牌游戏，官方中文名为万智牌。",
+      "source_urls": [
+        "https://magic.wizards.com/zh-Hans"
+      ],
+      "display_zh": "万智牌"
+    },
+    {
+      "candidate_id": "S133",
+      "key": "main character syndrome",
+      "headword": "main character syndrome",
+      "kind": "internet_expression",
+      "definition_zh": "把自己当成一切事情的主角、视他人为配角的倾向",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2021/08/02/new-words-2-august-2021/"
+      ],
+      "context_zh": "网络调侃式说法，并非医学诊断"
+    },
+    {
+      "candidate_id": "P174",
+      "key": "man and the biosphere programme",
+      "headword": "Man and the Biosphere Programme",
+      "kind": "proper_name",
+      "definition_zh": "推动人与环境关系研究与实践的联合国教科文组织计划。",
+      "source_urls": [
+        "https://www.unesco.org/en/lists-designations",
+        "https://articles.unesco.org/sites/default/files/medias/fichiers/2023/05/Community%20Learning%20Centres%20in%20China%20CHN%20FINAL.pdf#page=11"
+      ],
+      "display_zh": "人与生物圈计划"
+    },
+    {
+      "candidate_id": "P274",
+      "key": "marianne north gallery",
+      "headword": "Marianne North Gallery",
+      "kind": "proper_name",
+      "definition_zh": "英国邱园内展示植物画家 Marianne North 作品的展馆。",
+      "source_urls": [
+        "https://www.kew.org/kew-gardens/whats-in-the-gardens/marianne-north-gallery"
+      ]
+    },
+    {
+      "candidate_id": "P108",
+      "key": "mars 2020",
+      "headword": "Mars 2020",
+      "kind": "proper_name",
+      "definition_zh": "NASA 火星探测任务，包括毅力号火星车。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/mars-2020-perseverance/"
+      ]
+    },
+    {
+      "candidate_id": "P106",
+      "key": "mars odyssey",
+      "headword": "Mars Odyssey",
+      "kind": "proper_name",
+      "definition_zh": "研究火星表面化学与矿物、并提供通信中继的 NASA 轨道探测任务。",
+      "source_urls": [
+        "https://science.nasa.gov/mars/"
+      ]
+    },
+    {
+      "candidate_id": "P105",
+      "key": "mars reconnaissance orbiter",
+      "headword": "Mars Reconnaissance Orbiter",
+      "kind": "proper_name",
+      "definition_zh": "使用高分辨率成像等仪器研究火星的轨道探测器。",
+      "source_urls": [
+        "https://science.nasa.gov/mars/"
+      ]
+    },
+    {
+      "candidate_id": "P107",
+      "key": "mars science laboratory",
+      "headword": "Mars Science Laboratory",
+      "kind": "proper_name",
+      "definition_zh": "NASA 的火星探测任务，携带好奇号火星车开展地表科考。",
+      "source_urls": [
+        "https://science.nasa.gov/mars/"
+      ]
+    },
+    {
+      "candidate_id": "P203",
+      "key": "mary colter",
+      "headword": "Mary Colter",
+      "kind": "proper_name",
+      "definition_zh": "美国建筑师，与大峡谷多处历史建筑相关。",
+      "source_urls": [
+        "https://www.nps.gov/places/000/desert-view-watchtower.htm"
+      ]
+    },
+    {
+      "candidate_id": "S223",
+      "key": "meme stock",
+      "headword": "meme stock",
+      "kind": "internet_expression",
+      "definition_zh": "经社交媒体走红、受散户热捧的股票",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/08/26/new-words-26-august-2024/"
+      ],
+      "context_zh": "网络社区驱动的投资话题股票"
+    },
+    {
+      "candidate_id": "P173",
+      "key": "memory of the world register",
+      "headword": "Memory of the World Register",
+      "kind": "proper_name",
+      "definition_zh": "收录具有全球意义文献遗产的联合国教科文组织名录。",
+      "source_urls": [
+        "https://www.unesco.org/en/lists-designations",
+        "https://www.unesco.org/zh/lists-designations"
+      ],
+      "display_zh": "世界记忆名录"
+    },
+    {
+      "candidate_id": "P146",
+      "key": "merced wild and scenic river",
+      "headword": "Merced Wild and Scenic River",
+      "kind": "proper_name",
+      "definition_zh": "美国加州默塞德河受联邦野生风景河流保护的河段。",
+      "source_urls": [
+        "https://www.nps.gov/yose/getinvolved/mrp.htm"
+      ]
+    },
+    {
+      "candidate_id": "S264",
+      "key": "micro-influencer",
+      "headword": "micro-influencer",
+      "kind": "internet_expression",
+      "definition_zh": "粉丝不多但能影响特定人群购买选择的创作者",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2017/07/03/new-words-3-july-2017/"
+      ],
+      "context_zh": "营销语境中的小体量意见领袖"
+    },
+    {
+      "candidate_id": "S103",
+      "key": "micro-retirement",
+      "headword": "micro-retirement",
+      "kind": "internet_expression",
+      "definition_zh": "职业生涯中主动安排的短期离职休整，之后重返职场",
+      "source_urls": [
+        "https://www.collinsdictionary.com/us/dictionary/english/micro-retirement"
+      ],
+      "context_zh": "形容工作数年后请假一两年充电再回来的做法"
+    },
+    {
+      "candidate_id": "S008",
+      "key": "microdrama",
+      "headword": "microdrama",
+      "kind": "internet_expression",
+      "definition_zh": "为手机等平台制作、每集极短的竖屏短剧",
+      "source_urls": [
+        "https://corp.oup.com/word-of-the-year/"
+      ],
+      "context_zh": "指短视频App上的分集爽剧时使用，勿与常规电视剧混淆"
+    },
+    {
+      "candidate_id": "P270",
+      "key": "millennium seed bank partnership",
+      "headword": "Millennium Seed Bank Partnership",
+      "kind": "proper_name",
+      "definition_zh": "英国邱园与国际伙伴合作采集、保存野生植物种子的计划。",
+      "source_urls": [
+        "https://brahmsonline.kew.org/msbp/samara/ENewsletter"
+      ]
+    },
+    {
+      "candidate_id": "P021",
+      "key": "millennium technology prize",
+      "headword": "Millennium Technology Prize",
+      "kind": "proper_name",
+      "definition_zh": "芬兰颁发的两年一次的国际技术奖项，奖励提升生活质量的科技创新。",
+      "source_urls": [
+        "https://millenniumprize.org/news-articles/news/solar-cell-pioneer-wins-the-1-million-millennium-technology-prize/"
+      ]
+    },
+    {
+      "candidate_id": "S110",
+      "key": "modmail",
+      "headword": "modmail",
+      "kind": "internet_expression",
+      "definition_zh": "用户与社区版主团队互通消息的系统",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/categories/15482766715284-Moderation"
+      ],
+      "context_zh": "Reddit 向管理团队反映问题的私信渠道"
+    },
+    {
+      "candidate_id": "S121",
+      "key": "mogging",
+      "headword": "mogging",
+      "kind": "internet_expression",
+      "definition_zh": "在外貌、表现或气场上把别人或他物比下去，常带戏谑",
+      "source_urls": [
+        "https://www.collinsdictionary.com/us/woty"
+      ],
+      "context_zh": "调侃某人一站出来就碾压全场时使用"
+    },
+    {
+      "candidate_id": "P259",
+      "key": "monitor national marine sanctuary",
+      "headword": "Monitor National Marine Sanctuary",
+      "kind": "proper_name",
+      "definition_zh": "美国保护南北战争时期铁甲舰 USS Monitor 沉船的海洋保护区。",
+      "source_urls": [
+        "https://sanctuaries.noaa.gov/50/storied-seas.html"
+      ]
+    },
+    {
+      "candidate_id": "P255",
+      "key": "monterey bay national marine sanctuary",
+      "headword": "Monterey Bay National Marine Sanctuary",
+      "kind": "proper_name",
+      "definition_zh": "美国加利福尼亚海岸保护海藻林及海底峡谷等生态系统的海洋保护区。",
+      "source_urls": [
+        "https://sanctuaries.noaa.gov/media/docs/2016-national-marine-sanctuary-system-brochure.pdf#page=1"
+      ]
+    },
+    {
+      "candidate_id": "P038",
+      "key": "motion picture association",
+      "headword": "Motion Picture Association",
+      "kind": "proper_name",
+      "definition_zh": "美国电影、电视及流媒体行业组织。",
+      "source_urls": [
+        "https://www.motionpictures.org/about/"
+      ]
+    },
+    {
+      "candidate_id": "S137",
+      "key": "mrw",
+      "headword": "MRW",
+      "kind": "abbreviation",
+      "definition_zh": "当……时我的反应，常配反应图使用",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/zh-cn/articles/205313845-%E8%BF%99%E4%BA%9B%E8%A1%A8%E8%BE%BE%E6%98%AF%E4%BB%80%E4%B9%88%E6%84%8F%E6%80%9D"
+      ],
+      "expansion": "my reaction when",
+      "context_zh": "论坛配图梗的常见标题格式"
+    },
+    {
+      "candidate_id": "P290",
+      "key": "museum conservation institute",
+      "headword": "Museum Conservation Institute",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会研究藏品材质、老化与保护措施的机构。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "S075",
+      "key": "myob",
+      "headword": "MYOB",
+      "kind": "abbreviation",
+      "definition_zh": "管好你自己的事，别多管闲事",
+      "source_urls": [
+        "https://www.apsu.edu/writingcenter/writing-resources/Text-Message-Language.pdf#page=1"
+      ],
+      "expansion": "mind your own business",
+      "context_zh": "口语聊天中语气直接地拒绝他人干涉"
+    },
+    {
+      "candidate_id": "P083",
+      "key": "nancy grace roman space telescope",
+      "headword": "Nancy Grace Roman Space Telescope",
+      "kind": "proper_name",
+      "definition_zh": "NASA 广视场红外太空望远镜任务，面向宇宙学和系外行星研究。",
+      "source_urls": [
+        "https://www.nasa.gov/nasa-missions/"
+      ]
+    },
+    {
+      "candidate_id": "P193",
+      "key": "nasa exoplanet archive",
+      "headword": "NASA Exoplanet Archive",
+      "kind": "proper_name",
+      "definition_zh": "汇集已确认系外行星、宿主恒星及相关资料的公开数据库。",
+      "source_urls": [
+        "https://science.nasa.gov/astrophysics/programs/exep/missions/"
+      ]
+    },
+    {
+      "candidate_id": "P100",
+      "key": "national air and space museum",
+      "headword": "National Air and Space Museum",
+      "kind": "proper_name",
+      "definition_zh": "美国史密森学会旗下的航空航天博物馆，收藏飞行器与航天藏品。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P165",
+      "key": "national archives catalog",
+      "headword": "National Archives Catalog",
+      "kind": "proper_name",
+      "definition_zh": "美国国家档案馆的在线档案目录，可搜索案卷描述与数字化档案。",
+      "source_urls": [
+        "https://www.archives.gov/research/catalog/help/using"
+      ]
+    },
+    {
+      "candidate_id": "P275",
+      "key": "national centers for environmental prediction",
+      "headword": "National Centers for Environmental Prediction",
+      "kind": "proper_name",
+      "definition_zh": "美国国家气象局下设，提供天气气候等预报的多中心机构。",
+      "source_urls": [
+        "https://www.weather.gov/about/nws"
+      ]
+    },
+    {
+      "candidate_id": "P041",
+      "key": "national commission for museums and monuments",
+      "headword": "National Commission for Museums and Monuments",
+      "kind": "proper_name",
+      "definition_zh": "尼日利亚主管全国博物馆、文物与古迹的政府机构。",
+      "source_urls": [
+        "https://africa.si.edu/exhibition/visionary-viewpoints-africas-arts-museum-insights"
+      ]
+    },
+    {
+      "candidate_id": "P286",
+      "key": "national heritage memorial fund",
+      "headword": "National Heritage Memorial Fund",
+      "kind": "proper_name",
+      "definition_zh": "英国保存具有国家价值、面临流失风险遗产的资助基金。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations"
+      ]
+    },
+    {
+      "candidate_id": "P138",
+      "key": "national institute for health and care excellence",
+      "headword": "National Institute for Health and Care Excellence",
+      "kind": "proper_name",
+      "definition_zh": "英国为卫生与社会照护提供循证指南的机构。",
+      "source_urls": [
+        "https://www.nice.org.uk/about"
+      ]
+    },
+    {
+      "candidate_id": "P302",
+      "key": "national labor relations act",
+      "headword": "National Labor Relations Act",
+      "kind": "proper_name",
+      "definition_zh": "美国1935年劳资关系立法，涉及组织工会和集体谈判的权利。",
+      "source_urls": [
+        "https://www.archives.gov/milestone-documents/national-labor-relations-act"
+      ]
+    },
+    {
+      "candidate_id": "P123",
+      "key": "national museum of african american history and culture",
+      "headword": "National Museum of African American History and Culture",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会博物馆，聚焦非裔美国人的历史与文化。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P040",
+      "key": "national museum of african art",
+      "headword": "National Museum of African Art",
+      "kind": "proper_name",
+      "definition_zh": "美国史密森尼体系下属的非洲艺术博物馆，收藏并研究非洲艺术品。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/releases/smithsonian-returns-29-benin-bronzes-national-commission-museums-and-monuments",
+        "https://www.sdcourt.gov.cn/dyzy/372897/372830/42353776/index.html"
+      ],
+      "display_zh": "国立非洲艺术博物馆"
+    },
+    {
+      "candidate_id": "P124",
+      "key": "national museum of the american indian",
+      "headword": "National Museum of the American Indian",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属博物馆，展示美洲原住民的历史与文化。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P125",
+      "key": "national postal museum",
+      "headword": "National Postal Museum",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属博物馆，聚焦邮政历史与集邮藏品。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P148",
+      "key": "national register of historic places",
+      "headword": "National Register of Historic Places",
+      "kind": "proper_name",
+      "definition_zh": "美国官方名录，登记有历史意义的建筑、遗址和区域。",
+      "source_urls": [
+        "https://www.nps.gov/articles/yosemite-national-park-california.htm"
+      ]
+    },
+    {
+      "candidate_id": "P127",
+      "key": "national zoo and conservation biology institute",
+      "headword": "National Zoo and Conservation Biology Institute",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属的动物园与保护生物学研究机构。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P137",
+      "key": "natural environment research council",
+      "headword": "Natural Environment Research Council",
+      "kind": "proper_name",
+      "definition_zh": "英国资助环境科学研究与相关培训的机构。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations/natural-environment-research-council/about"
+      ]
+    },
+    {
+      "candidate_id": "P130",
+      "key": "neo surveyor",
+      "headword": "NEO Surveyor",
+      "kind": "proper_name",
+      "definition_zh": "NASA 使用红外观测寻找潜在危险近地小行星和彗星的太空望远镜任务。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/neo-surveyor/"
+      ]
+    },
+    {
+      "candidate_id": "S010",
+      "key": "nepo baby",
+      "headword": "nepo baby",
+      "kind": "internet_expression",
+      "definition_zh": "调侃或批评靠知名亲属人脉获得职业机会的人，非字面婴儿",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/nepo-baby"
+      ],
+      "context_zh": "评论星二代、行业二代轻松上位时使用"
+    },
+    {
+      "candidate_id": "P077",
+      "key": "new horizons",
+      "headword": "New Horizons",
+      "kind": "proper_name",
+      "definition_zh": "NASA 航天器，曾飞掠冥王星并研究柯伊伯带天体。",
+      "source_urls": [
+        "https://science.nasa.gov/svs/nasas-planetary-fleets-including-mars-venus-discovery-missions-and-small-body-missions/"
+      ]
+    },
+    {
+      "candidate_id": "P116",
+      "key": "nisar",
+      "headword": "NISAR",
+      "kind": "proper_name",
+      "definition_zh": "NASA 与印度空间研究组织合作的合成孔径雷达对地观测任务。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/nisar/"
+      ]
+    },
+    {
+      "candidate_id": "S086",
+      "key": "no cap",
+      "headword": "no cap",
+      "kind": "internet_expression",
+      "definition_zh": "不是吹牛，真的；强调所言没有夸大",
+      "source_urls": [
+        "https://www.dictionary.com/articles/gen-z-slang"
+      ],
+      "context_zh": "口语中强调自己说的是实话时使用"
+    },
+    {
+      "candidate_id": "P268",
+      "key": "nobel assembly at karolinska institutet",
+      "headword": "Nobel Assembly at Karolinska Institutet",
+      "kind": "proper_name",
+      "definition_zh": "卡罗琳斯卡学院负责授予诺贝尔生理学或医学奖的诺贝尔大会。",
+      "source_urls": [
+        "https://www.nobelprize.org/uploads/2023/04/annual-review-2022-2.pdf#page=46"
+      ]
+    },
+    {
+      "candidate_id": "P265",
+      "key": "nobel prize museum",
+      "headword": "Nobel Prize Museum",
+      "kind": "proper_name",
+      "definition_zh": "位于斯德哥尔摩、介绍诺贝尔奖及历届得主成就的博物馆。",
+      "source_urls": [
+        "https://www.nobelprize.org/were-in-this-forever-the-history-of-the-nobel-foundation/"
+      ]
+    },
+    {
+      "candidate_id": "P269",
+      "key": "norwegian nobel committee",
+      "headword": "Norwegian Nobel Committee",
+      "kind": "proper_name",
+      "definition_zh": "负责评选诺贝尔和平奖的挪威诺贝尔委员会。",
+      "source_urls": [
+        "https://www.nobelprize.org/were-in-this-forever-the-history-of-the-nobel-foundation/"
+      ]
+    },
+    {
+      "candidate_id": "P266",
+      "key": "norwegian nobel institute",
+      "headword": "Norwegian Nobel Institute",
+      "kind": "proper_name",
+      "definition_zh": "为挪威诺贝尔委员会事务和研究提供支持的机构。",
+      "source_urls": [
+        "https://www.nobelprize.org/were-in-this-forever-the-history-of-the-nobel-foundation/"
+      ]
+    },
+    {
+      "candidate_id": "S168",
+      "key": "novelty account",
+      "headword": "novelty account",
+      "kind": "internet_expression",
+      "definition_zh": "专为特定梗或特定风格回复而注册的账号",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "context_zh": "社区里玩梗身份的专用账号"
+    },
+    {
+      "candidate_id": "S098",
+      "key": "noyb",
+      "headword": "NOYB",
+      "kind": "abbreviation",
+      "definition_zh": "不关你的事，直接拒绝透露信息。",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "none of your business",
+      "context_zh": "被追问隐私时直接回绝的聊天用语。"
+    },
+    {
+      "candidate_id": "S149",
+      "key": "nsfl",
+      "headword": "NSFL",
+      "kind": "abbreviation",
+      "definition_zh": "警示内容极度令人不适，常指血腥等重口画面。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "expansion": "not safe for life",
+      "context_zh": "帖子上对敏感 gore 内容的预警标签。"
+    },
+    {
+      "candidate_id": "P081",
+      "key": "nuclear spectroscopic telescope array",
+      "headword": "Nuclear Spectroscopic Telescope Array",
+      "kind": "proper_name",
+      "definition_zh": "NuSTAR 的全称，开展高能 X 射线天文学观测的太空望远镜任务。",
+      "source_urls": [
+        "https://science.nasa.gov/exoplanets/missions/"
+      ]
+    },
+    {
+      "candidate_id": "S212",
+      "key": "nuisance streamer",
+      "headword": "nuisance streamer",
+      "kind": "internet_expression",
+      "definition_zh": "故意在线上或公共场合惹事扰民以吸引观众的直播者",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/02/02/new-words-2-february-2026/"
+      ],
+      "context_zh": "靠制造冲突和麻烦博眼球的直播博主"
+    },
+    {
+      "candidate_id": "P169",
+      "key": "office of government information services",
+      "headword": "Office of Government Information Services",
+      "kind": "proper_name",
+      "definition_zh": "美国国家档案馆下属办公室，就信息自由法争议提供调解等服务。",
+      "source_urls": [
+        "https://www.archives.gov/ogis"
+      ]
+    },
+    {
+      "candidate_id": "P199",
+      "key": "office of internal oversight services",
+      "headword": "Office of Internal Oversight Services",
+      "kind": "proper_name",
+      "definition_zh": "对联合国业务进行审计、调查和评价的机构。",
+      "source_urls": [
+        "https://oios.un.org/",
+        "https://www.un.org/zh/about-us/un-system"
+      ],
+      "display_zh": "内部监督事务厅"
+    },
+    {
+      "candidate_id": "P110",
+      "key": "office of the united nations high commissioner for human rights",
+      "headword": "Office of the United Nations High Commissioner for Human Rights",
+      "kind": "proper_name",
+      "definition_zh": "协调并支持联合国人权工作的机构。",
+      "source_urls": [
+        "https://www.un.org/en/our-work/protect-human-rights",
+        "https://www.un.org/zh/our-work/protect-human-rights"
+      ],
+      "display_zh": "联合国人权事务高级专员办事处"
+    },
+    {
+      "candidate_id": "P257",
+      "key": "olympic coast national marine sanctuary",
+      "headword": "Olympic Coast National Marine Sanctuary",
+      "kind": "proper_name",
+      "definition_zh": "美国华盛顿州奥林匹克半岛外海的海洋保护区。",
+      "source_urls": [
+        "https://sanctuaries.noaa.gov/science/condition/welcome.html"
+      ]
+    },
+    {
+      "candidate_id": "S070",
+      "key": "omw",
+      "headword": "OMW",
+      "kind": "abbreviation",
+      "definition_zh": "在路上、马上到，告知自己正赶过来。",
+      "source_urls": [
+        "https://www.apsu.edu/writingcenter/writing-resources/Text-Message-Language.pdf#page=1"
+      ],
+      "expansion": "on my way",
+      "context_zh": "聊天中告知对方即将到达赴约地点。"
+    },
+    {
+      "candidate_id": "S240",
+      "key": "onw",
+      "headword": "ONW",
+      "kind": "abbreviation",
+      "definition_zh": "删去多余字词，写作编辑的精简建议。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/onw"
+      ],
+      "expansion": "omit needless words",
+      "context_zh": "改稿、写作点评时的缩写用语。"
+    },
+    {
+      "candidate_id": "S148",
+      "key": "ootl",
+      "headword": "OOTL",
+      "kind": "abbreviation",
+      "definition_zh": "没跟上消息，不了解大家正在讨论的背景。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "expansion": "out of the loop",
+      "context_zh": "论坛中坦承不知情、求人补课时用。"
+    },
+    {
+      "candidate_id": "P055",
+      "key": "openstreetmap",
+      "headword": "OpenStreetMap",
+      "kind": "proper_name",
+      "definition_zh": "社区协作维护的开放地理数据与免费地图项目。",
+      "source_urls": [
+        "https://www.openstreetmap.org/copyright/sp"
+      ]
+    },
+    {
+      "candidate_id": "P118",
+      "key": "orbiting carbon observatory-2",
+      "headword": "Orbiting Carbon Observatory-2",
+      "kind": "proper_name",
+      "definition_zh": "观测大气二氧化碳的对地卫星任务，用于碳循环研究。",
+      "source_urls": [
+        "https://science.nasa.gov/svs/nasas-fleet-of-active-satellites-july-2025/"
+      ]
+    },
+    {
+      "candidate_id": "P076",
+      "key": "osiris-rex",
+      "headword": "OSIRIS-REx",
+      "kind": "proper_name",
+      "definition_zh": "NASA 小行星采样返回任务，研究对象为贝努。",
+      "source_urls": [
+        "https://science.nasa.gov/svs/nasas-planetary-fleets-including-mars-venus-discovery-missions-and-small-body-missions/"
+      ]
+    },
+    {
+      "candidate_id": "S082",
+      "key": "otoh",
+      "headword": "OTOH",
+      "kind": "abbreviation",
+      "definition_zh": "另一方面，讨论中转入对立观点或补充考量",
+      "source_urls": [
+        "https://www.ruf.rice.edu/~kemmer/Words04/usage/slang_internet.html"
+      ],
+      "expansion": "on the other hand",
+      "context_zh": "网络讨论里对比论证时的转折用语"
+    },
+    {
+      "candidate_id": "S228",
+      "key": "otw",
+      "headword": "OTW",
+      "kind": "abbreviation",
+      "definition_zh": "在路上、正赶来，告知即将到达。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/otw"
+      ],
+      "expansion": "on the way",
+      "context_zh": "短信告知赴约进度时用。"
+    },
+    {
+      "candidate_id": "P262",
+      "key": "oxus treasure",
+      "headword": "Oxus Treasure",
+      "kind": "proper_name",
+      "definition_zh": "与古波斯阿契美尼德时期相关的一组金银器物，藏于大英博物馆。",
+      "source_urls": [
+        "https://www.britishmuseum.org/sites/default/files/2024-01/British-Museum-map-January-2024.pdf#page=2"
+      ]
+    },
+    {
+      "candidate_id": "S123",
+      "key": "p(doom)",
+      "headword": "P(doom)",
+      "kind": "internet_expression",
+      "definition_zh": "对AI可能导致人类文明崩溃的主观概率估计",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/collins-word-of-the-year-2026-a-year-of-being-outdone/"
+      ],
+      "context_zh": "AI圈讨论风险时的个人主观量化说法，非实测指标"
+    },
+    {
+      "candidate_id": "P037",
+      "key": "paramount+",
+      "headword": "Paramount+",
+      "kind": "proper_name",
+      "definition_zh": "派拉蒙旗下的流媒体订阅服务。",
+      "source_urls": [
+        "https://www.paramountplus.com/"
+      ]
+    },
+    {
+      "candidate_id": "S015",
+      "key": "parasocial",
+      "headword": "parasocial",
+      "kind": "internet_expression",
+      "definition_zh": "指受众对名人、网红等产生的单向情感联系或熟悉感，对方并不认识自己。",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/parasocial-is-cambridge-dictionary-word-of-the-year-2025"
+      ],
+      "context_zh": "描述粉丝心理、主播观众关系等单向依恋现象。"
+    },
+    {
+      "candidate_id": "P091",
+      "key": "paris agreement",
+      "headword": "Paris Agreement",
+      "kind": "proper_name",
+      "definition_zh": "2015 年通过的国际气候协定，规定各国减排与温控目标的合作框架。",
+      "source_urls": [
+        "https://www.un.org/climatechange/paris-agreement"
+      ]
+    },
+    {
+      "candidate_id": "P079",
+      "key": "parker solar probe",
+      "headword": "Parker Solar Probe",
+      "kind": "proper_name",
+      "definition_zh": "NASA 太阳探测器，研究太阳外层大气及太阳风。",
+      "source_urls": [
+        "https://science.nasa.gov/wp-content/uploads/2024/10/2025-nasa-science-planning-guide-low-resolution-508-compliant.pdf#page=16"
+      ]
+    },
+    {
+      "candidate_id": "P027",
+      "key": "parks associates",
+      "headword": "Parks Associates",
+      "kind": "proper_name",
+      "definition_zh": "市场研究与咨询公司，研究流媒体、消费电子与盗版市场。",
+      "source_urls": [
+        "https://replica.parksassociates.com/products/consumer-electronics-and-entertainment/streaming-piracy-market-2023"
+      ]
+    },
+    {
+      "candidate_id": "P283",
+      "key": "path to the digital decade",
+      "headword": "Path to the Digital Decade",
+      "kind": "proper_name",
+      "definition_zh": "欧盟制定并跟踪数字化目标的政策计划。",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/activities/digital-programme"
+      ]
+    },
+    {
+      "candidate_id": "P204",
+      "key": "phantom ranch",
+      "headword": "Phantom Ranch",
+      "kind": "proper_name",
+      "definition_zh": "美国大峡谷谷底附近的历史旅宿地点。",
+      "source_urls": [
+        "https://www.nps.gov/grca/planyourvisit/trail-distances.htm"
+      ]
+    },
+    {
+      "candidate_id": "P228",
+      "key": "planetary transits and oscillations of stars",
+      "headword": "Planetary Transits and Oscillations of stars",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局寻找类地系外行星并研究宿主恒星的任务。",
+      "source_urls": [
+        "https://www.esa.int/ga/articles/about-us/directorates/science/esa-s-cosmic-vision"
+      ]
+    },
+    {
+      "candidate_id": "P271",
+      "key": "plants of the world online",
+      "headword": "Plants of the World Online",
+      "kind": "proper_name",
+      "definition_zh": "英国邱园提供的在线植物知识库，介绍分类、分布等信息。",
+      "source_urls": [
+        "https://powo.science.kew.org/about"
+      ]
+    },
+    {
+      "candidate_id": "P247",
+      "key": "pointer events working group",
+      "headword": "Pointer Events Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定鼠标、触控笔、多点触屏等指针输入的设备无关接口。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/pointer-events/"
+      ]
+    },
+    {
+      "candidate_id": "P243",
+      "key": "portable network graphics (png) working group",
+      "headword": "Portable Network Graphics (PNG) Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，维护与开发 PNG 图像格式规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/png/"
+      ]
+    },
+    {
+      "candidate_id": "P263",
+      "key": "portland vase",
+      "headword": "Portland Vase",
+      "kind": "proper_name",
+      "definition_zh": "大英博物馆所藏的古罗马浮雕玻璃器，曾为韦奇伍德仿作的原型。",
+      "source_urls": [
+        "https://www.britishmuseum.org/sites/default/files/2024-01/British-Museum-map-January-2024.pdf#page=2"
+      ]
+    },
+    {
+      "candidate_id": "S107",
+      "key": "post flair",
+      "headword": "post flair",
+      "kind": "internet_expression",
+      "definition_zh": "帖子分类标签，标明主题或类型便于识别",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/15484545678996-Post-Flair"
+      ],
+      "context_zh": "社区版面内按主题归类帖子的标签机制"
+    },
+    {
+      "candidate_id": "S076",
+      "key": "post-literate",
+      "headword": "post-literate",
+      "kind": "internet_expression",
+      "definition_zh": "形容文字阅读地位下降、短视频等媒介占主导的时期或社会",
+      "source_urls": [
+        "https://corp.oup.com/news/shortlist-unveiled-for-oxford-word-of-the-year-2026/"
+      ],
+      "context_zh": "评论大众转向视频而非文字时使用"
+    },
+    {
+      "candidate_id": "S221",
+      "key": "predictive shopping",
+      "headword": "predictive shopping",
+      "kind": "internet_expression",
+      "definition_zh": "AI 预判顾客可能想要什么并自动推荐商品的网购形式",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/06/22/new-words-22-june-2026/"
+      ],
+      "context_zh": "电商个性化推荐场景的新兴说法"
+    },
+    {
+      "candidate_id": "P059",
+      "key": "project gutenberg",
+      "headword": "Project Gutenberg",
+      "kind": "proper_name",
+      "definition_zh": "提供免费电子书阅读与分发的数字图书项目。",
+      "source_urls": [
+        "https://www.gutenberg.org/about/"
+      ]
+    },
+    {
+      "candidate_id": "S244",
+      "key": "protected posts",
+      "headword": "protected posts",
+      "kind": "internet_expression",
+      "definition_zh": "仅获准关注者可见的帖子，区别于默认公开",
+      "source_urls": [
+        "https://help.x.com/en/resources/glossary"
+      ],
+      "context_zh": "账号隐私设置下的受保护内容"
+    },
+    {
+      "candidate_id": "P248",
+      "key": "publishing maintenance working group",
+      "headword": "Publishing Maintenance Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，维护数字出版领域的推荐标准与相关说明文档。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/pm/"
+      ]
+    },
+    {
+      "candidate_id": "P129",
+      "key": "qatar digital library",
+      "headword": "Qatar Digital Library",
+      "kind": "proper_name",
+      "definition_zh": "收录海湾及周边地区历史文化数字化手稿的在线资料库。",
+      "source_urls": [
+        "https://www.bl.uk/collection"
+      ]
+    },
+    {
+      "candidate_id": "S141",
+      "key": "quiet quitting",
+      "headword": "quiet quitting",
+      "kind": "internet_expression",
+      "definition_zh": "不离职但只做岗位职责内的事，不再额外付出",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/quiet-quitting"
+      ],
+      "context_zh": "形容按部就班、拒绝无偿加班的职场态度"
+    },
+    {
+      "candidate_id": "S210",
+      "key": "quit-tok",
+      "headword": "Quit-Tok",
+      "kind": "internet_expression",
+      "definition_zh": "在TikTok发布辞职视频、吐槽工作失衡的风潮",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/10/28/new-words-28-october-2024/"
+      ],
+      "context_zh": "指晒离职、评职场不满的短视频潮流"
+    },
+    {
+      "candidate_id": "S242",
+      "key": "quote post",
+      "headword": "quote post",
+      "kind": "internet_expression",
+      "definition_zh": "转发原帖时附上自己文字或媒体内容的帖子",
+      "source_urls": [
+        "https://help.x.com/en/resources/glossary"
+      ],
+      "context_zh": "社交平台上带评论的转发形式"
+    },
+    {
+      "candidate_id": "S158",
+      "key": "rage applying",
+      "headword": "rage applying",
+      "kind": "internet_expression",
+      "definition_zh": "因对现职不满一时冲动，海投多家岗位简历",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/talking-about-work-in-2023"
+      ],
+      "context_zh": "形容气头上疯狂投简历泄愤的行为"
+    },
+    {
+      "candidate_id": "S001",
+      "key": "rage bait",
+      "headword": "rage bait",
+      "kind": "internet_expression",
+      "definition_zh": "为博取互动而故意激怒读者的网络内容",
+      "source_urls": [
+        "https://corp.oup.com/news/the-oxford-word-of-the-year-2025-is-rage-bait/"
+      ],
+      "context_zh": "评论让人越看越气的帖子或短视频时，可指其为rage bait"
+    },
+    {
+      "candidate_id": "S254",
+      "key": "recession brunette",
+      "headword": "recession brunette",
+      "kind": "internet_expression",
+      "definition_zh": "经济吃紧时放弃染发、回归天然发色省钱",
+      "source_urls": [
+        "https://www.dictionary.com/culture/slang/recession-brunette"
+      ],
+      "context_zh": "调侃为省沙龙开销而变回深发色的风潮"
+    },
+    {
+      "candidate_id": "S175",
+      "key": "reddit hug of death",
+      "headword": "Reddit Hug of Death",
+      "kind": "internet_expression",
+      "definition_zh": "戏称网站被 Reddit 大量涌入的访问压垮而暂时瘫痪。",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "context_zh": "论坛链接爆红导致小站宕机时的调侃说法。"
+    },
+    {
+      "candidate_id": "S181",
+      "key": "reply guy",
+      "headword": "reply guy",
+      "kind": "internet_expression",
+      "definition_zh": "常在别人帖下留自来熟评论或不请自来建议的人",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/11/04/the-word-watcher-annoying-people/"
+      ],
+      "context_zh": "形容纠缠博主、刷存在感的评论区常客"
+    },
+    {
+      "candidate_id": "S142",
+      "key": "resenteeism",
+      "headword": "resenteeism",
+      "kind": "internet_expression",
+      "definition_zh": "明知不满却因难以离开而留任，带着怨气出勤",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/resenteeism"
+      ],
+      "context_zh": "形容想走走不了、人在心不在的员工状态"
+    },
+    {
+      "candidate_id": "S004",
+      "key": "rizz",
+      "headword": "rizz",
+      "kind": "internet_expression",
+      "definition_zh": "吸引力、魅力，尤指调情搭讪的能力",
+      "source_urls": [
+        "https://corp.oup.com/word-of-the-year/"
+      ],
+      "context_zh": "夸某人很会撩、自带魅力时使用；勿覆盖原词charisma的常规义"
+    },
+    {
+      "candidate_id": "S152",
+      "key": "romantasy",
+      "headword": "romantasy",
+      "kind": "internet_expression",
+      "definition_zh": "浪漫爱情与奇幻元素结合的文艺作品类型。",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/a-year-when-hedonism-and-anxiety-combine/"
+      ],
+      "context_zh": "网络荐书、书评圈常用分类词。"
+    },
+    {
+      "candidate_id": "P219",
+      "key": "royal music library",
+      "headword": "Royal Music Library",
+      "kind": "proper_name",
+      "definition_zh": "英国王室历史音乐馆藏，含亨德尔手稿，由大英图书馆保存。",
+      "source_urls": [
+        "https://www.bl.uk/collection/explore-the-collection"
+      ]
+    },
+    {
+      "candidate_id": "P010",
+      "key": "royal shakespeare company",
+      "headword": "Royal Shakespeare Company",
+      "kind": "proper_name",
+      "definition_zh": "英国著名莎剧演出团体，总部位于斯特拉特福。",
+      "source_urls": [
+        "https://www.rsc.org.uk/research/current-research/time-to-act",
+        "https://www.birmingham.ac.uk/documents/international/guangzhou/00086-china-institute-annual-report-st5-nocrop.pdf#page=8"
+      ],
+      "display_zh": "皇家莎士比亚剧团"
+    },
+    {
+      "candidate_id": "S134",
+      "key": "sadfishing",
+      "headword": "sadfishing",
+      "kind": "internet_expression",
+      "definition_zh": "在网上发布情绪困扰内容以博取关注或同情",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/tag/neologisms/page/38/"
+      ],
+      "context_zh": "词本身含主观揣测，不能用于判定他人求助真伪"
+    },
+    {
+      "candidate_id": "P208",
+      "key": "santiago network",
+      "headword": "Santiago Network",
+      "kind": "proper_name",
+      "definition_zh": "为应对气候变化损失和损害提供技术援助的国际网络。",
+      "source_urls": [
+        "https://unfccc.int/topics/resilience/resources/decisions-and-conclusions-about-loss-and-damage"
+      ]
+    },
+    {
+      "candidate_id": "P215",
+      "key": "save our sounds",
+      "headword": "Save Our Sounds",
+      "kind": "proper_name",
+      "definition_zh": "大英图书馆保护英国历史录音档案的倡议。",
+      "source_urls": [
+        "https://www.bl.uk/files/v5dwkion/production/678ce151e62de61d1e00a4de0925a2d83036f66d.pdf/knowledge-matters-british-library-strategy-2023-30.pdf?dl=#page=7"
+      ]
+    },
+    {
+      "candidate_id": "P136",
+      "key": "science and technology facilities council",
+      "headword": "Science and Technology Facilities Council",
+      "kind": "proper_name",
+      "definition_zh": "英国研究资助机构，工作涉及天文学、粒子物理与科研设施。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations/science-and-technology-facilities-council/about"
+      ]
+    },
+    {
+      "candidate_id": "P285",
+      "key": "science museum group",
+      "headword": "Science Museum Group",
+      "kind": "proper_name",
+      "definition_zh": "运营科学博物馆、铁路博物馆等馆舍的英国博物馆集团。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations/science-museum-group/about"
+      ]
+    },
+    {
+      "candidate_id": "S125",
+      "key": "scroll fatigue",
+      "headword": "scroll fatigue",
+      "kind": "internet_expression",
+      "definition_zh": "长时间刷社交媒体等在线内容产生的精神疲倦感",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/06/29/new-words-29-june-2026/"
+      ],
+      "context_zh": "形容刷手机后注意力涣散、疲惫的状态，非诊断术语"
+    },
+    {
+      "candidate_id": "P224",
+      "key": "second cyprus treasure",
+      "headword": "Second Cyprus Treasure",
+      "kind": "proper_name",
+      "definition_zh": "塞浦路斯历史银器宝藏，含描绘大卫王的银盘。",
+      "source_urls": [
+        "https://www.metmuseum.org/departments/medieval-art-and-the-cloisters"
+      ]
+    },
+    {
+      "candidate_id": "P250",
+      "key": "second screen working group",
+      "headword": "Second Screen Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定网页向副屏显示内容的规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/secondscreen/"
+      ]
+    },
+    {
+      "candidate_id": "P119",
+      "key": "sentinel-6 michael freilich",
+      "headword": "Sentinel-6 Michael Freilich",
+      "kind": "proper_name",
+      "definition_zh": "测量海面高度的地球观测卫星，用于海平面变化研究。",
+      "source_urls": [
+        "https://science.nasa.gov/wp-content/uploads/2023/05/NASASNWGKickOff.pdf#page=36"
+      ]
+    },
+    {
+      "candidate_id": "S113",
+      "key": "server boosting",
+      "headword": "server boosting",
+      "kind": "internet_expression",
+      "definition_zh": "用户为某服务器贡献加成以解锁或提升社区权益",
+      "source_urls": [
+        "https://support.discord.com/hc/hi-in/articles/360028038352-Server-Boosting"
+      ],
+      "context_zh": "粉丝为社区解锁更清晰语音、更大上传限制时使用"
+    },
+    {
+      "candidate_id": "P304",
+      "key": "servicemen's readjustment act",
+      "headword": "Servicemen's Readjustment Act",
+      "kind": "proper_name",
+      "definition_zh": "美国1944年为二战退伍军人重返平民生活提供教育等支持的法律。",
+      "source_urls": [
+        "https://www.archives.gov/milestone-documents/servicemens-readjustment-act"
+      ]
+    },
+    {
+      "candidate_id": "S216",
+      "key": "shadow ai",
+      "headword": "shadow AI",
+      "kind": "internet_expression",
+      "definition_zh": "员工未经公司IT部门授权而在工作中使用AI工具",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/05/25/new-words-25-may-2026/"
+      ],
+      "context_zh": "指绕过审批私用ChatGPT等工具的职场行为"
+    },
+    {
+      "candidate_id": "S040",
+      "key": "shadow ban",
+      "headword": "shadow ban",
+      "kind": "internet_expression",
+      "definition_zh": "平台悄悄限制内容可见性而不通知用户的处理方式",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/shadow-ban"
+      ],
+      "context_zh": "社媒治理语境，账号看似正常却无人可见"
+    },
+    {
+      "candidate_id": "S035",
+      "key": "shitpost",
+      "headword": "shitpost",
+      "kind": "internet_expression",
+      "definition_zh": "故意发布搞怪、胡闹、低认真度的帖子博眼球",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/shitpost"
+      ],
+      "context_zh": "网络俚语，指刻意不正经的发帖行为；与字面脏物义无关"
+    },
+    {
+      "candidate_id": "S037",
+      "key": "situationship",
+      "headword": "situationship",
+      "kind": "internet_expression",
+      "definition_zh": "介于朋友与恋人之间、关系定位不清的亲密往来",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/situationship"
+      ],
+      "context_zh": "口语中描述未确定名分的暧昧关系状态"
+    },
+    {
+      "candidate_id": "S012",
+      "key": "skibidi",
+      "headword": "skibidi",
+      "kind": "internet_expression",
+      "definition_zh": "网络梗词，无固定词义，随语境可表好、坏或纯搞笑。",
+      "source_urls": [
+        "https://dictionary.cambridge.org/uk/dictionary/english/skibidi/"
+      ],
+      "context_zh": "源于 Skibidi Toilet 系列视频的流行语；仅在玩梗、无实际词义的语境收录。"
+    },
+    {
+      "candidate_id": "S265",
+      "key": "skin streaming",
+      "headword": "skin streaming",
+      "kind": "internet_expression",
+      "definition_zh": "把面部护肤简化到只用少数几件产品的做法",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2024/03/18/new-words-18-march-2024/"
+      ],
+      "context_zh": "社交平台上流行的极简护肤理念"
+    },
+    {
+      "candidate_id": "S111",
+      "key": "slowmode",
+      "headword": "slowmode",
+      "kind": "internet_expression",
+      "definition_zh": "聊天室限制同一用户两条消息之间最短间隔的功能",
+      "source_urls": [
+        "https://support.discord.com/hc/en-us/articles/360016150952-Slowmode-FAQ"
+      ],
+      "context_zh": "社群控速防刷屏时开启"
+    },
+    {
+      "candidate_id": "S256",
+      "key": "smbt",
+      "headword": "SMBT",
+      "kind": "abbreviation",
+      "definition_zh": "吸我大脚趾，表受够了对方的不耐烦粗话。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/smbt"
+      ],
+      "expansion": "suck my big toe",
+      "context_zh": "聊天中拒绝或回怼时用，语气粗俗但常带玩笑。"
+    },
+    {
+      "candidate_id": "P102",
+      "key": "smithsonian american art museum",
+      "headword": "Smithsonian American Art Museum",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会旗下收藏与研究美国艺术的国家级博物馆。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P103",
+      "key": "smithsonian astrophysical observatory",
+      "headword": "Smithsonian Astrophysical Observatory",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会下属的天体物理研究机构，开展天文观测与研究。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "P293",
+      "key": "smithsonian folkways recordings",
+      "headword": "Smithsonian Folkways Recordings",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会的非营利唱片厂牌，保存并出版民间音乐等声音记录。",
+      "source_urls": [
+        "https://folkways.si.edu/about-us"
+      ]
+    },
+    {
+      "candidate_id": "P009",
+      "key": "smithsonian institution",
+      "headword": "Smithsonian Institution",
+      "kind": "proper_name",
+      "definition_zh": "美国史密森学会，国家级博物馆与研究中心体系，2024 考研英语（一）阅读 Part B 提及其归还贝宁青铜器事宜。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/releases/smithsonian-returns-29-benin-bronzes-national-commission-museums-and-monuments",
+        "https://transcription.si.edu/instructions/specialized/chinese-banknotes"
+      ],
+      "display_zh": "史密森学会"
+    },
+    {
+      "candidate_id": "P128",
+      "key": "smithsonian libraries and archives",
+      "headword": "Smithsonian Libraries and Archives",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会的图书馆与档案馆系统，支撑研究与公共查阅。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P291",
+      "key": "smithsonian marine station",
+      "headword": "Smithsonian Marine Station",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会位于佛罗里达的海岸与海洋生态研究站。",
+      "source_urls": [
+        "https://naturalhistory.si.edu/research/smithsonian-marine-station"
+      ]
+    },
+    {
+      "candidate_id": "P294",
+      "key": "smithsonian science education center",
+      "headword": "Smithsonian Science Education Center",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会开发与推广科学教学资源的教育中心。",
+      "source_urls": [
+        "https://dashboard.si.edu/about"
+      ]
+    },
+    {
+      "candidate_id": "P104",
+      "key": "smithsonian tropical research institute",
+      "headword": "Smithsonian Tropical Research Institute",
+      "kind": "proper_name",
+      "definition_zh": "史密森学会机构，研究热带生态与生物多样性。",
+      "source_urls": [
+        "https://www.si.edu/newsdesk/factsheets/facts-about-smithsonian-institution-short"
+      ]
+    },
+    {
+      "candidate_id": "S054",
+      "key": "sock puppet",
+      "headword": "sock puppet",
+      "kind": "internet_expression",
+      "definition_zh": "冒充独立用户、隐藏真实身份的马甲账号",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/sock-puppet"
+      ],
+      "context_zh": "指网上用来替自己站台或捣乱的假身份账号；非字面玩偶"
+    },
+    {
+      "candidate_id": "P184",
+      "key": "soil moisture active/passive",
+      "headword": "Soil Moisture Active/Passive",
+      "kind": "proper_name",
+      "definition_zh": "NASA 观测地球表层土壤湿度的任务。",
+      "source_urls": [
+        "https://science.nasa.gov/earth-science/missions/"
+      ]
+    },
+    {
+      "candidate_id": "P213",
+      "key": "soil moisture and ocean salinity",
+      "headword": "Soil Moisture and Ocean Salinity",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局测量土壤湿度与海表盐度的任务。",
+      "source_urls": [
+        "https://www.esa.int/pl/articles/about-us/directorates/earth-observation-programmes/futureeo/earth-explorers-esa-s-pioneering-science-missions-for-earth"
+      ]
+    },
+    {
+      "candidate_id": "P156",
+      "key": "solar orbiter",
+      "headword": "Solar Orbiter",
+      "kind": "proper_name",
+      "definition_zh": "研究太阳、太阳风及太阳极区的空间探测任务。",
+      "source_urls": [
+        "https://www.esa.int/articles/about-us/directorates/science/mission-navigator"
+      ]
+    },
+    {
+      "candidate_id": "P064",
+      "key": "solar wind magnetosphere ionosphere link explorer",
+      "headword": "Solar wind Magnetosphere Ionosphere Link Explorer",
+      "kind": "proper_name",
+      "definition_zh": "中欧联合卫星任务，研究太阳风与地球磁层、电离层的相互作用。",
+      "source_urls": [
+        "https://www.esa.int/About_Us/Directorates/Science/Smile/Smile_lifts_off_on_quest_to_reveal_Earth_s_invisible_shield_against_the_solar_wind"
+      ]
+    },
+    {
+      "candidate_id": "P201",
+      "key": "south kaibab trail",
+      "headword": "South Kaibab Trail",
+      "kind": "proper_name",
+      "definition_zh": "从大峡谷南缘沿山脊走向谷底的徒步步道。",
+      "source_urls": [
+        "https://www.nps.gov/grca/planyourvisit/trail-distances.htm"
+      ]
+    },
+    {
+      "candidate_id": "P279",
+      "key": "space weather prediction center",
+      "headword": "Space Weather Prediction Center",
+      "kind": "proper_name",
+      "definition_zh": "美国提供太阳活动、地磁变化等空间天气预报服务的机构。",
+      "source_urls": [
+        "https://www.weather.gov/about/nws"
+      ]
+    },
+    {
+      "candidate_id": "P191",
+      "key": "spitzer space telescope",
+      "headword": "Spitzer Space Telescope",
+      "kind": "proper_name",
+      "definition_zh": "NASA 红外太空望远镜，研究宇宙天体并参与系外行星观测。",
+      "source_urls": [
+        "https://science.nasa.gov/exoplanets/missions/"
+      ]
+    },
+    {
+      "candidate_id": "S263",
+      "key": "sponcon",
+      "headword": "sponcon",
+      "kind": "abbreviation",
+      "definition_zh": "商家付费、由社媒创作者发布的推广内容",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2019/06/10/new-words-10-june-2019/"
+      ],
+      "expansion": "sponsored content",
+      "context_zh": "辨别网红帖是否为广告的说法"
+    },
+    {
+      "candidate_id": "P297",
+      "key": "st cuthbert gospel",
+      "headword": "St Cuthbert Gospel",
+      "kind": "proper_name",
+      "definition_zh": "与圣卡斯伯特相关的早期拉丁文福音书，保存有完好的古装帧。",
+      "source_urls": [
+        "https://blogs-archive.bl.uk/"
+      ]
+    },
+    {
+      "candidate_id": "P007",
+      "key": "stable diffusion",
+      "headword": "Stable Diffusion",
+      "kind": "proper_name",
+      "definition_zh": "文生图扩散模型，Stability AI 于 2022 年发布。",
+      "source_urls": [
+        "https://stability.ai/news-updates/stable-diffusion-announcement"
+      ]
+    },
+    {
+      "candidate_id": "S115",
+      "key": "stage channel",
+      "headword": "stage channel",
+      "kind": "internet_expression",
+      "definition_zh": "区分台上发言者与听众的活动频道",
+      "source_urls": [
+        "https://support.discord.com/hc/en-us/articles/33694251638295-Discord-Account-Caps-Server-Caps-and-More"
+      ],
+      "context_zh": "适合 AMA、讲座等少数人发言、多人旁听场合"
+    },
+    {
+      "candidate_id": "P278",
+      "key": "storm prediction center",
+      "headword": "Storm Prediction Center",
+      "kind": "proper_name",
+      "definition_zh": "美国气象机构中关注龙卷风、强雷暴等的预报中心。",
+      "source_urls": [
+        "https://www.weather.gov/media/ict/handouts/Career_Fair.pdf#page=2"
+      ]
+    },
+    {
+      "candidate_id": "S079",
+      "key": "subreddit",
+      "headword": "subreddit",
+      "kind": "internet_expression",
+      "definition_zh": "Reddit上围绕特定主题组建的独立社区",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "context_zh": "指r/开头的各主题讨论区"
+    },
+    {
+      "candidate_id": "S036",
+      "key": "subtweeting",
+      "headword": "subtweeting",
+      "kind": "internet_expression",
+      "definition_zh": "不点名地发帖影射他人，让读者自行对号入座",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/subtweeting"
+      ],
+      "context_zh": "社交平台上的含沙射影式发帖，不@对方、不提名字"
+    },
+    {
+      "candidate_id": "S159",
+      "key": "sunday scaries",
+      "headword": "Sunday scaries",
+      "kind": "internet_expression",
+      "definition_zh": "临近周一上班而于周日晚涌起的焦虑情绪",
+      "source_urls": [
+        "https://www.cambridge.org/news-and-insights/talking-about-work-in-2023"
+      ],
+      "context_zh": "形容周末将尽的预工作焦虑感"
+    },
+    {
+      "candidate_id": "P117",
+      "key": "suomi npp",
+      "headword": "Suomi NPP",
+      "kind": "proper_name",
+      "definition_zh": "面向短期天气预报和长期气候观测的极轨卫星。",
+      "source_urls": [
+        "https://science.nasa.gov/mission/suomi-npp/"
+      ]
+    },
+    {
+      "candidate_id": "S217",
+      "key": "superworker",
+      "headword": "superworker",
+      "kind": "internet_expression",
+      "definition_zh": "借助能代其执行任务的AI工具而大幅提效的人",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2026/05/04/new-words-4-may-2026/"
+      ],
+      "context_zh": "形容让AI代理替自己干活、产出倍增的员工"
+    },
+    {
+      "candidate_id": "P143",
+      "key": "susan prichard",
+      "headword": "Susan Prichard",
+      "kind": "proper_name",
+      "definition_zh": "华盛顿大学森林与野火生态研究人员。",
+      "source_urls": [
+        "https://sefs.uw.edu/2019/12/sefs-scientist-is-lead-author-in-paper-about-smoke-wildfire-predictions/"
+      ]
+    },
+    {
+      "candidate_id": "P264",
+      "key": "sutton hoo helmet",
+      "headword": "Sutton Hoo helmet",
+      "kind": "proper_name",
+      "definition_zh": "大英博物馆所藏出自英国萨顿胡船葬遗址的早期中世纪头盔。",
+      "source_urls": [
+        "https://www.britishmuseum.org/collection/object/H_1939-1010-93"
+      ]
+    },
+    {
+      "candidate_id": "P178",
+      "key": "svg working group",
+      "headword": "SVG Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 内负责开发维护可缩放矢量图形标准的工作组。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "S102",
+      "key": "taskmasking",
+      "headword": "taskmasking",
+      "kind": "internet_expression",
+      "definition_zh": "上班时刻意装出忙碌高效的样子，实际并未推进工作",
+      "source_urls": [
+        "https://www.collinsdictionary.com/us/dictionary/english/taskmasking"
+      ],
+      "context_zh": "形容职场表演式努力、应付监管目光时使用"
+    },
+    {
+      "candidate_id": "S028",
+      "key": "tfw",
+      "headword": "TFW",
+      "kind": "abbreviation",
+      "definition_zh": "当…时的那种感觉",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/tfw"
+      ],
+      "expansion": "that feeling when",
+      "context_zh": "社交媒体表达特定情境下的感受，常用于 meme 配图或独白开头"
+    },
+    {
+      "candidate_id": "P222",
+      "key": "the costume institute",
+      "headword": "The Costume Institute",
+      "kind": "proper_name",
+      "definition_zh": "大都会艺术博物馆负责服饰与时尚收藏及研究的部门。",
+      "source_urls": [
+        "https://www.metmuseum.org/departments/the-costume-institute"
+      ]
+    },
+    {
+      "candidate_id": "P220",
+      "key": "the met cloisters",
+      "headword": "The Met Cloisters",
+      "kind": "proper_name",
+      "definition_zh": "大都会艺术博物馆分馆，展示欧洲中世纪艺术与建筑。",
+      "source_urls": [
+        "https://www.metmuseum.org/departments/medieval-art-and-the-cloisters"
+      ]
+    },
+    {
+      "candidate_id": "P258",
+      "key": "thunder bay national marine sanctuary",
+      "headword": "Thunder Bay National Marine Sanctuary",
+      "kind": "proper_name",
+      "definition_zh": "位于美国密歇根州休伦湖一侧，保护多艘历史沉船的淡水保护区。",
+      "source_urls": [
+        "https://sanctuaries.noaa.gov/education/teachers/shipwreck/background.html"
+      ]
+    },
+    {
+      "candidate_id": "S074",
+      "key": "tifu",
+      "headword": "TIFU",
+      "kind": "abbreviation",
+      "definition_zh": "今天我把事情搞砸了，用于自曝糗事（含粗口）",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean"
+      ],
+      "expansion": "today I fucked up",
+      "context_zh": "Reddit 等论坛讲述自己失误经历的开场白，语气粗俗"
+    },
+    {
+      "candidate_id": "P244",
+      "key": "timed text working group",
+      "headword": "Timed Text Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，维护 TTML 与 WebVTT 等媒体字幕标记语言规范。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/timed-text/"
+      ]
+    },
+    {
+      "candidate_id": "S013",
+      "key": "tradwife",
+      "headword": "tradwife",
+      "kind": "internet_expression",
+      "definition_zh": "社媒语境中的“传统主妇”，倡导或展示传统性别分工家庭生活的人。",
+      "source_urls": [
+        "https://www.cambridge.org/core/blog/2025/08/29/cup-skibidi-delulu-tradwife-are-new-words-in-the-cambridge-dictionary/"
+      ],
+      "context_zh": "指社媒上以此人设分享持家、相夫教子内容的博主；不泛指所有家庭主妇。"
+    },
+    {
+      "candidate_id": "P084",
+      "key": "transiting exoplanet survey satellite",
+      "headword": "Transiting Exoplanet Survey Satellite",
+      "kind": "proper_name",
+      "definition_zh": "NASA 利用凌星法寻找系外行星的空间任务。",
+      "source_urls": [
+        "https://science.nasa.gov/exoplanets/missions/"
+      ]
+    },
+    {
+      "candidate_id": "S154",
+      "key": "trululu",
+      "headword": "trululu",
+      "kind": "internet_expression",
+      "definition_zh": "戏仿 delulu 的押韵说法，指不切实际的想法竟成真。",
+      "source_urls": [
+        "https://blog.collinsdictionary.com/language-lovers/decoding-the-generations-the-language-of-gen-z-and-gen-alpha/"
+      ],
+      "context_zh": "网络调侃中“妄想应验”的玩笑表达。"
+    },
+    {
+      "candidate_id": "P147",
+      "key": "tuolumne wild and scenic river",
+      "headword": "Tuolumne Wild and Scenic River",
+      "kind": "proper_name",
+      "definition_zh": "美国加州图奥勒米河被指定保护的河段，部分位于约塞米蒂国家公园。",
+      "source_urls": [
+        "https://home.nps.gov/yose/getinvolved/planning.htm"
+      ]
+    },
+    {
+      "candidate_id": "P287",
+      "key": "uk hydrographic office",
+      "headword": "UK Hydrographic Office",
+      "kind": "proper_name",
+      "definition_zh": "向航海者提供海图与水文测量信息等服务的英国机构。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations/uk-hydrographic-office/about"
+      ]
+    },
+    {
+      "candidate_id": "P135",
+      "key": "uk research and innovation",
+      "headword": "UK Research and Innovation",
+      "kind": "proper_name",
+      "definition_zh": "英国资助研究与创新的公共机构。",
+      "source_urls": [
+        "https://www.gov.uk/government/organisations"
+      ]
+    },
+    {
+      "candidate_id": "P172",
+      "key": "unesco creative cities network",
+      "headword": "UNESCO Creative Cities Network",
+      "kind": "proper_name",
+      "definition_zh": "鼓励城市以文化与创意推动可持续发展的网络。",
+      "source_urls": [
+        "https://www.unesco.org/en/lists-designations",
+        "https://www.unesco.org/zh/lists-designations"
+      ],
+      "display_zh": "联合国教科文组织创意城市网络"
+    },
+    {
+      "candidate_id": "P061",
+      "key": "united nations environment programme",
+      "headword": "United Nations Environment Programme",
+      "kind": "proper_name",
+      "definition_zh": "联合国系统内负责协调环境事务、推动全球环境治理的机构。",
+      "source_urls": [
+        "https://www.ipcc.ch/languages-2/chinese/",
+        "https://www.unep.org/zh-hans/guanyuwomen/guanyuwomen"
+      ],
+      "display_zh": "联合国环境规划署"
+    },
+    {
+      "candidate_id": "P090",
+      "key": "united nations framework convention on climate change",
+      "headword": "United Nations Framework Convention on Climate Change",
+      "kind": "proper_name",
+      "definition_zh": "应对全球气候变化的国际框架公约，《京都议定书》与《巴黎协定》的母约。",
+      "source_urls": [
+        "https://www.un.org/climatesecuritymechanism/en/climate-dictionary"
+      ]
+    },
+    {
+      "candidate_id": "P070",
+      "key": "united nations industrial development organization",
+      "headword": "United Nations Industrial Development Organization",
+      "kind": "proper_name",
+      "definition_zh": "联合国系统下促进工业发展、减贫与经济包容的专门机构。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system"
+      ]
+    },
+    {
+      "candidate_id": "P072",
+      "key": "united nations institute for training and research",
+      "headword": "United Nations Institute for Training and Research",
+      "kind": "proper_name",
+      "definition_zh": "联合国系统的培训与研究机构，为成员国提供能力建设支持。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system"
+      ]
+    },
+    {
+      "candidate_id": "P195",
+      "key": "united nations office for disaster risk reduction",
+      "headword": "United Nations Office for Disaster Risk Reduction",
+      "kind": "proper_name",
+      "definition_zh": "支持全球减灾协调与风险管理的联合国机构。",
+      "source_urls": [
+        "https://www.undrr.org/about-undrr",
+        "https://www.un.org/zh/about-us/un-system"
+      ],
+      "display_zh": "联合国减少灾害风险办公室"
+    },
+    {
+      "candidate_id": "P196",
+      "key": "united nations office for outer space affairs",
+      "headword": "United Nations Office for Outer Space Affairs",
+      "kind": "proper_name",
+      "definition_zh": "促进和平利用外层空间及相关国际合作的联合国机构。",
+      "source_urls": [
+        "https://www.unoosa.org/oosa/en/aboutus/index.html",
+        "https://www.un.org/zh/about-us/un-system"
+      ],
+      "display_zh": "联合国外层空间事务厅"
+    },
+    {
+      "candidate_id": "P074",
+      "key": "united nations office on drugs and crime",
+      "headword": "United Nations Office on Drugs and Crime",
+      "kind": "proper_name",
+      "definition_zh": "联合国机构，统筹禁毒、打击跨国犯罪及相关国际合作。",
+      "source_urls": [
+        "https://www.un.org/en/about-us/un-system"
+      ]
+    },
+    {
+      "candidate_id": "P113",
+      "key": "united nations permanent forum on indigenous issues",
+      "headword": "United Nations Permanent Forum on Indigenous Issues",
+      "kind": "proper_name",
+      "definition_zh": "联合国经社理事会下属的咨询机构，讨论土著议题。",
+      "source_urls": [
+        "https://www.un.org/en/our-work/protect-human-rights",
+        "https://digitallibrary.un.org/record/4103609/files/E_C.19_2026_2-ZH.pdf#page=2"
+      ],
+      "display_zh": "联合国土著问题常设论坛"
+    },
+    {
+      "candidate_id": "P114",
+      "key": "united nations voluntary fund for indigenous peoples",
+      "headword": "United Nations Voluntary Fund for Indigenous Peoples",
+      "kind": "proper_name",
+      "definition_zh": "支持土著人民代表参与联合国会议的自愿基金。",
+      "source_urls": [
+        "https://www.ohchr.org/en/indigenous-peoples/un-voluntary-fund-indigenous-peoples",
+        "https://www.un.org/calendar/zh/organ"
+      ],
+      "display_zh": "联合国援助土著人民自愿基金"
+    },
+    {
+      "candidate_id": "P111",
+      "key": "universal periodic review",
+      "headword": "Universal Periodic Review",
+      "kind": "proper_name",
+      "definition_zh": "联合国人权理事会框架下各会员国相互审议人权状况的机制。",
+      "source_urls": [
+        "https://uhri.ohchr.org/en/about",
+        "https://www.un.org/calendar/zh/organ"
+      ],
+      "display_zh": "普遍定期审议"
+    },
+    {
+      "candidate_id": "P013",
+      "key": "university of birmingham",
+      "headword": "University of Birmingham",
+      "kind": "proper_name",
+      "definition_zh": "英国伯明翰的公立研究型大学。",
+      "source_urls": [
+        "https://www.rsc.org.uk/learn/universities/the-university-of-birmingham",
+        "https://www.birmingham.ac.uk/documents/international/guangzhou/00086-china-institute-annual-report-st5-nocrop.pdf#page=8"
+      ],
+      "display_zh": "伯明翰大学"
+    },
+    {
+      "candidate_id": "P022",
+      "key": "university of new south wales",
+      "headword": "University of New South Wales",
+      "kind": "proper_name",
+      "definition_zh": "澳大利亚公立研究型大学，太阳能电池研究领域的知名学府。",
+      "source_urls": [
+        "https://millenniumprize.org/winners/passivated-emitter-and-rear-cell-perc/",
+        "https://www.international.unsw.edu.au/sites/default/files/2020_unsw_china_guide_web.pdf#page=65"
+      ],
+      "display_zh": "悉尼新南威尔士大学"
+    },
+    {
+      "candidate_id": "P216",
+      "key": "unlocking our sound heritage",
+      "headword": "Unlocking Our Sound Heritage",
+      "kind": "proper_name",
+      "definition_zh": "大英图书馆与合作机构数字化保存英国历史录音的项目。",
+      "source_urls": [
+        "https://www.bl.uk/files/v5dwkion/production/678ce151e62de61d1e00a4de0925a2d83036f66d.pdf/knowledge-matters-british-library-strategy-2023-30.pdf?dl=#page=7"
+      ]
+    },
+    {
+      "candidate_id": "P099",
+      "key": "user agent accessibility guidelines",
+      "headword": "User Agent Accessibility Guidelines",
+      "kind": "proper_name",
+      "definition_zh": "面向浏览器等用户代理的无障碍指南。",
+      "source_urls": [
+        "https://www.w3.org/WAI/standards-guidelines/"
+      ]
+    },
+    {
+      "candidate_id": "S106",
+      "key": "user flair",
+      "headword": "user flair",
+      "kind": "internet_expression",
+      "definition_zh": "用户名旁显示的个人标记，可为文字或图标",
+      "source_urls": [
+        "https://support.reddithelp.com/hc/en-us/articles/205242695-How-do-I-get-user-flair"
+      ],
+      "context_zh": "Reddit 等社区展示身份归属的小标签"
+    },
+    {
+      "candidate_id": "S230",
+      "key": "vgl",
+      "headword": "VGL",
+      "kind": "abbreviation",
+      "definition_zh": "非常好看、颜值高，多见于交友网站自述。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/vgl"
+      ],
+      "expansion": "very good looking",
+      "context_zh": "线上交友资料里的外貌标签。"
+    },
+    {
+      "candidate_id": "S009",
+      "key": "vibe coding",
+      "headword": "vibe coding",
+      "kind": "internet_expression",
+      "definition_zh": "用自然语言向AI描述需求、让其辅助生成代码的开发方式",
+      "source_urls": [
+        "https://dictionary.cambridge.org/us/dictionary/english/vibe-coding?topic=computer-programming-and-software"
+      ],
+      "context_zh": "描述不细究逐行代码、靠对话迭代出程序的写法时使用"
+    },
+    {
+      "candidate_id": "S207",
+      "key": "vibe working",
+      "headword": "vibe working",
+      "kind": "internet_expression",
+      "definition_zh": "只给AI大概意图而非详细指令来完成办公任务的方式",
+      "source_urls": [
+        "https://dictionaryblog.cambridge.org/2025/12/08/new-words-8-december-2025/"
+      ],
+      "context_zh": "形容靠对话迭代生成文档、表格的工作法"
+    },
+    {
+      "candidate_id": "S059",
+      "key": "vodcast",
+      "headword": "vodcast",
+      "kind": "internet_expression",
+      "definition_zh": "可通过互联网点播或订阅的视频节目",
+      "source_urls": [
+        "https://dictionary.cambridge.org/dictionary/english/vodcast"
+      ],
+      "context_zh": "按需观看的网络视频节目形态"
+    },
+    {
+      "candidate_id": "P078",
+      "key": "voyager 1",
+      "headword": "Voyager 1",
+      "kind": "proper_name",
+      "definition_zh": "NASA 行星际探测器，曾飞掠外行星，后进入星际空间。",
+      "source_urls": [
+        "https://science.nasa.gov/planetary-science/programs/radioisotope-power-systems/missions/"
+      ]
+    },
+    {
+      "candidate_id": "P207",
+      "key": "warsaw international mechanism for loss and damage",
+      "headword": "Warsaw International Mechanism for Loss and Damage",
+      "kind": "proper_name",
+      "definition_zh": "联合国气候框架下促进应对气候变化损失和损害的机制。",
+      "source_urls": [
+        "https://unfccc.int/topics/resilience/resources/decisions-and-conclusions-about-loss-and-damage"
+      ]
+    },
+    {
+      "candidate_id": "S062",
+      "key": "wdym",
+      "headword": "WDYM",
+      "kind": "abbreviation",
+      "definition_zh": "你的意思是？用于要求对方澄清或解释。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/wdym"
+      ],
+      "expansion": "what do you mean",
+      "context_zh": "文本聊天中对含义不清的回复表示疑问时使用。"
+    },
+    {
+      "candidate_id": "P095",
+      "key": "web accessibility initiative",
+      "headword": "Web Accessibility Initiative",
+      "kind": "proper_name",
+      "definition_zh": "W3C 下促进网络无障碍的倡议，发布相关指南与规范。",
+      "source_urls": [
+        "https://www.w3.org/WAI/standards-guidelines/"
+      ]
+    },
+    {
+      "candidate_id": "P177",
+      "key": "web applications working group",
+      "headword": "Web Applications Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 内制定客户端 Web 应用相关技术标准的工作组。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P096",
+      "key": "web content accessibility guidelines",
+      "headword": "Web Content Accessibility Guidelines",
+      "kind": "proper_name",
+      "definition_zh": "W3C 发布的网络内容无障碍指南，覆盖页面内容设计要求。",
+      "source_urls": [
+        "https://www.w3.org/TR/wcag/"
+      ]
+    },
+    {
+      "candidate_id": "P186",
+      "key": "web fonts working group",
+      "headword": "Web Fonts Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，为网页字体的下载与兼容使用制订标准。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P254",
+      "key": "web machine learning working group",
+      "headword": "Web Machine Learning Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，开发浏览器内高效机器学习推理 API。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/webmachinelearning/"
+      ]
+    },
+    {
+      "candidate_id": "P249",
+      "key": "web of things working group",
+      "headword": "Web of Things Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，制定物联网互操作标准，缓解平台碎片化。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/wot/"
+      ]
+    },
+    {
+      "candidate_id": "P187",
+      "key": "web performance working group",
+      "headword": "Web Performance Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，研发衡量网页应用性能的接口与方法。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P253",
+      "key": "web real-time communications working group",
+      "headword": "Web Real-Time Communications Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，定义浏览器内实时通信的客户端 API。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/webrtc/"
+      ]
+    },
+    {
+      "candidate_id": "P188",
+      "key": "webassembly working group",
+      "headword": "WebAssembly Working Group",
+      "kind": "proper_name",
+      "definition_zh": "W3C 工作组，推进 WebAssembly 指令格式与执行环境标准。",
+      "source_urls": [
+        "https://www.w3.org/groups/wg/"
+      ]
+    },
+    {
+      "candidate_id": "P194",
+      "key": "wide-field infrared survey explorer",
+      "headword": "Wide-field Infrared Survey Explorer",
+      "kind": "proper_name",
+      "definition_zh": "对全天进行红外观测的 NASA 太空望远镜任务。",
+      "source_urls": [
+        "https://science.nasa.gov/exoplanets/exoplanet-catalog/"
+      ]
+    },
+    {
+      "candidate_id": "P069",
+      "key": "wikibooks",
+      "headword": "Wikibooks",
+      "kind": "proper_name",
+      "definition_zh": "协作编写开放教材与教科书的维基媒体项目。",
+      "source_urls": [
+        "https://wikimediafoundation.org/what-we-do/wikimedia-projects/"
+      ]
+    },
+    {
+      "candidate_id": "P067",
+      "key": "wikidata",
+      "headword": "Wikidata",
+      "kind": "proper_name",
+      "definition_zh": "维基媒体支持的开放结构化知识库。",
+      "source_urls": [
+        "https://wikimediafoundation.org/what-we-do/wikimedia-projects/"
+      ]
+    },
+    {
+      "candidate_id": "P056",
+      "key": "wikimedia foundation",
+      "headword": "Wikimedia Foundation",
+      "kind": "proper_name",
+      "definition_zh": "支持维基百科等自由知识项目的非营利组织。",
+      "source_urls": [
+        "https://wikimediafoundation.org/what-we-do/wikimedia-projects/"
+      ]
+    },
+    {
+      "candidate_id": "P065",
+      "key": "wikisource",
+      "headword": "Wikisource",
+      "kind": "proper_name",
+      "definition_zh": "协作收集自由或公共领域原始文本的维基媒体数字图书馆。",
+      "source_urls": [
+        "https://wikimediafoundation.org/what-we-do/wikimedia-projects/"
+      ]
+    },
+    {
+      "candidate_id": "P068",
+      "key": "wikivoyage",
+      "headword": "Wikivoyage",
+      "kind": "proper_name",
+      "definition_zh": "由志愿者协作编写旅行指南的维基媒体项目。",
+      "source_urls": [
+        "https://wikimediafoundation.org/what-we-do/wikimedia-projects/"
+      ]
+    },
+    {
+      "candidate_id": "S232",
+      "key": "wiw",
+      "headword": "WIW",
+      "kind": "abbreviation",
+      "definition_zh": "我今天穿了什么，记录日常穿搭的社媒标签。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/wiw"
+      ],
+      "expansion": "what I wore",
+      "context_zh": "时尚博主展示每日造型时用。"
+    },
+    {
+      "candidate_id": "P235",
+      "key": "world heritage centre",
+      "headword": "World Heritage Centre",
+      "kind": "proper_name",
+      "definition_zh": "联合国教科文组织执行世界遗产公约日常管理的中心。",
+      "source_urls": [
+        "https://whc.unesco.org/en/convention"
+      ]
+    },
+    {
+      "candidate_id": "P236",
+      "key": "world heritage committee",
+      "headword": "World Heritage Committee",
+      "kind": "proper_name",
+      "definition_zh": "负责实施世界遗产公约、决定是否将项目纳入世界遗产名录的委员会。",
+      "source_urls": [
+        "https://whc.unesco.org/en/committee"
+      ]
+    },
+    {
+      "candidate_id": "P237",
+      "key": "world heritage fund",
+      "headword": "World Heritage Fund",
+      "kind": "proper_name",
+      "definition_zh": "根据世界遗产公约设立、支持重大文化与自然遗产保护的基金。",
+      "source_urls": [
+        "https://whc.unesco.org/en/world-heritage-fund"
+      ]
+    },
+    {
+      "candidate_id": "S196",
+      "key": "wtm",
+      "headword": "WTM",
+      "kind": "abbreviation",
+      "definition_zh": "有什么安排？接下来去干嘛？用于问计划或征求建议。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/wtm"
+      ],
+      "expansion": "what's the move",
+      "context_zh": "聊天中约人出门、定下一步行动时用。"
+    },
+    {
+      "candidate_id": "S186",
+      "key": "wya",
+      "headword": "WYA",
+      "kind": "abbreviation",
+      "definition_zh": "你在哪儿？口语化问对方位置。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/wya"
+      ],
+      "expansion": "where you at",
+      "context_zh": "短信约见面时问地点；本身即不规范语法。"
+    },
+    {
+      "candidate_id": "S197",
+      "key": "wyll",
+      "headword": "WYLL",
+      "kind": "abbreviation",
+      "definition_zh": "你长什么样？社媒上问对方外貌，有时即想索要照片。",
+      "source_urls": [
+        "https://www.dictionary.com/culture/acronyms/wyll"
+      ],
+      "expansion": "what you look like",
+      "context_zh": "社交软件初次搭讪时常见提问。"
+    },
+    {
+      "candidate_id": "P159",
+      "key": "xmm-newton",
+      "headword": "XMM-Newton",
+      "kind": "proper_name",
+      "definition_zh": "欧洲空间局的 X 射线空间天文台，用于观测高能天体。",
+      "source_urls": [
+        "https://www.esa.int/articles/about-us/directorates/science/mission-navigator"
+      ]
+    },
+    {
+      "candidate_id": "P149",
+      "key": "yosemite conservancy",
+      "headword": "Yosemite Conservancy",
+      "kind": "proper_name",
+      "definition_zh": "支持约塞米蒂国家公园保护和公众项目的非营利机构。",
+      "source_urls": [
+        "https://www.nps.gov/yose/getinvolved/yosemite-conservancy.htm"
+      ]
+    },
+    {
+      "candidate_id": "P145",
+      "key": "yosemite wilderness",
+      "headword": "Yosemite Wilderness",
+      "kind": "proper_name",
+      "definition_zh": "约塞米蒂国家公园内划定的荒野保护区。",
+      "source_urls": [
+        "https://www.nps.gov/yose/planyourvisit/wilderness.htm"
+      ]
+    },
+    {
+      "candidate_id": "S252",
+      "key": "zombieing",
+      "headword": "zombieing",
+      "kind": "internet_expression",
+      "definition_zh": "曾玩消失的对象突然重新冒出来联系你",
+      "source_urls": [
+        "https://www.dictionary.com/culture/slang/zombieing"
+      ],
+      "context_zh": "指ghosting之后又复活的约会行为"
+    }
+  ]
+}

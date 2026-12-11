@@ -1,0 +1,331 @@
+{
+  "schema_version": 1,
+  "status": "verified_data_only_not_wired_into_app",
+  "reviewed_on": "2026-12-03",
+  "review_scope": "对初校有疑点和首批暂缓的词条作来源复查。重审的 ID 以本文件为当前结论，既有批次留作历史记录。",
+  "advisor_model": "gemini-4-neon-high",
+  "advisor_effort_requested": "high",
+  "entries": [
+    {
+      "candidate_id": "P089",
+      "headword": "Apache License 2.0",
+      "kind": "proper_name",
+      "definition_zh": "Apache 软件基金会批准的宽松型开源软件许可证第 2.0 版。",
+      "source_url": "https://www.apache.org/licenses/LICENSE-2.0",
+      "source_basis": "Apache 软件基金会官方页面和许可证正文确认版本、批准机构和允许使用复制分发等宽松条款。",
+      "key": "apache license 2.0"
+    },
+    {
+      "candidate_id": "S179",
+      "headword": "bubble-wrapping",
+      "kind": "workplace_slang",
+      "definition_zh": "（职场新用法）为避免冲突而在沟通中过度谨慎，例如不敢直说意见、不敢设限或一味迎合。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 编辑观察频繁道歉、不表达意见等；The Week 使用案例（https://theweek.com/business/jobs/bubble-wrapping-at-work-could-be-limiting-career-development）举逃避批评及表达边界。",
+      "key": "bubble-wrapping"
+    },
+    {
+      "candidate_id": "S218",
+      "headword": "BYOAI",
+      "kind": "abbreviation",
+      "definition_zh": "（职场政策）bring your own artificial intelligence 的缩写；在这种政策下，员工可在工作中使用自己选择的人工智能工具。",
+      "source_url": "https://dictionaryblog.cambridge.org/2024/09/02/new-words-2-september-2024/",
+      "source_basis": "Cambridge 原文明确为企业允许员工自带工具的做法。本条专指职场政策，不否认非授权自用可能也是另一用法。",
+      "key": "byoai"
+    },
+    {
+      "candidate_id": "P157",
+      "headword": "Comet Interceptor",
+      "kind": "proper_name",
+      "definition_zh": "欧洲航天局的飞掠探测任务，计划近距离观测一颗几乎没进入过内太阳系的原始彗星。",
+      "source_url": "https://www.esa.int/articles/about-us/directorates/science/comet-interceptor/comet-interceptor-factsheet",
+      "source_basis": "ESA 事实页写的是飞掠一颗原始彗星，并允许选择星际天体作备选目标；中文只陈述主要目标。",
+      "key": "comet interceptor"
+    },
+    {
+      "candidate_id": "S245",
+      "headword": "Community Notes",
+      "kind": "platform_term",
+      "definition_zh": "（X）由贡献者协作撰写和评价的帖子背景说明功能；获不同观点的贡献者充分认可后，注释才会公开显示。",
+      "source_url": "https://help.x.com/en/using-x/community-notes",
+      "source_basis": "X 帮助中心说明补充背景与跨观点评价门槛；不是由平台编辑发布的新闻事实核查服务。",
+      "key": "community notes"
+    },
+    {
+      "candidate_id": "S169",
+      "headword": "Custom Feeds",
+      "kind": "platform_term",
+      "definition_zh": "（Reddit）自定义动态流，可把多个社区的内容归到同一个动态流中浏览。",
+      "source_url": "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean",
+      "source_basis": "Reddit 官方定义曾称 Multis／Multireddits，把子版块组合成同一动态流；仅作产品义项。",
+      "key": "custom feeds"
+    },
+    {
+      "candidate_id": "S078",
+      "headword": "downvote",
+      "kind": "internet_expression",
+      "definition_zh": "在有投票机制的网站给帖子或评论投反对票；也指这样投出的一票。",
+      "source_url": "https://support.reddithelp.com/hc/en-us/articles/7419626610708-What-are-upvotes-and-downvotes",
+      "source_basis": "Reddit 官方说明针对帖子和评论有正负投票，区分这一动作和得到的负票。",
+      "key": "downvote"
+    },
+    {
+      "candidate_id": "P212",
+      "headword": "Gravity field and steady-state Ocean Circulation Explorer",
+      "kind": "proper_name",
+      "definition_zh": "欧洲航天局的 GOCE 地球观测任务，通过精密测绘地球重力场和大地水准面，为研究海洋环流提供依据。",
+      "source_url": "https://www.esa.int/missions/about-us/directorates/earth-observation-programmes/futureeo/goce",
+      "source_basis": "ESA 说明重力和大地水准面数据用于推导全球海洋环流，不写成直接拍摄或测量海流。",
+      "key": "gravity field and steady-state ocean circulation explorer"
+    },
+    {
+      "candidate_id": "P192",
+      "headword": "Habitable Worlds Observatory",
+      "kind": "proper_name",
+      "definition_zh": "NASA 规划中的空间天文台，拟直接观测类地系外行星，并寻找其大气中可能与生命有关的化学迹象。",
+      "source_url": "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/",
+      "source_basis": "NASA 说明项目仍在规划，重点包括直接探测类地系外行星，并用光谱寻找大气生物特征。",
+      "key": "habitable worlds observatory"
+    },
+    {
+      "candidate_id": "S118",
+      "headword": "Hype Train",
+      "kind": "platform_term",
+      "definition_zh": "（Twitch）主播收到一定支持后触发的限时社区活动，观众可通过订阅或使用 Bits 等方式合力推进进度。",
+      "source_url": "https://help.twitch.tv/s/article/hype-train-guide",
+      "source_basis": "官方说明这是区别于普通单次订阅／欢呼的限时集体活动；不是通用“期待热潮”的唯一解释。",
+      "key": "hype train"
+    },
+    {
+      "candidate_id": "S225",
+      "headword": "intention economy",
+      "kind": "term",
+      "definition_zh": "（人工智能研究语境）以识别、预测甚至影响用户意图，并将这些意图作为商品出售或变现为特点的经济模式。",
+      "source_url": "https://www.cam.ac.uk/research/news/coming-ai-driven-economy-will-sell-your-decisions-before-you-take-them-researchers-warn",
+      "source_basis": "研究者所在大学的论文解读说明提取、预测、引导和商品化人类意图；限此语境，不混同其他传统义。",
+      "key": "intention economy"
+    },
+    {
+      "candidate_id": "S089",
+      "headword": "it's giving",
+      "kind": "network_slang",
+      "definition_zh": "（网络口语）给人一种……的感觉、很有……的气质；单独说时，也可以表示“很有范儿”。",
+      "source_url": "https://www.dictionary.com/culture/slang/its-giving",
+      "source_basis": "Dictionary.com 给出带宾语和不带宾语的两种用法，语境可赞可贬；单独举的是称赞穿搭的例子。",
+      "key": "it's giving"
+    },
+    {
+      "candidate_id": "S178",
+      "headword": "job-dropping",
+      "kind": "workplace_slang",
+      "definition_zh": "（职场新用法）为了身心健康或生活平衡，拒绝待遇更好的工作机会，如加薪升职。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 定义并举拒绝升职；Stylist 原文章独立说明（https://www.stylist.co.uk/life/careers/job-dropping-trend/1092344）；不是辞职。",
+      "key": "job-dropping"
+    },
+    {
+      "candidate_id": "S220",
+      "headword": "litRPG",
+      "kind": "term",
+      "definition_zh": "融入角色扮演游戏机制的小说或故事，人物会像在游戏中一样升级、获取点数。",
+      "source_url": "https://dictionaryblog.cambridge.org/2025/06/02/new-words-2-june-2025/",
+      "source_basis": "Cambridge 的新词观察将其用作游戏机制文学类型，升级与得点是例子。",
+      "key": "litrpg"
+    },
+    {
+      "candidate_id": "P230",
+      "headword": "Lunar Discovery and Exploration Program",
+      "kind": "proper_name",
+      "definition_zh": "NASA 推进月球科学研究与探测的计划，其中一项是委托商业机构把科学载荷送上月球。",
+      "source_url": "https://science.nasa.gov/lunar-science/",
+      "source_basis": "该 NASA 计划含多个部分，商业月球载荷服务为其中之一；中文只描述，不把描述当作固定译名。",
+      "key": "lunar discovery and exploration program"
+    },
+    {
+      "candidate_id": "P109",
+      "headword": "Mars Atmosphere and Volatile Evolution",
+      "kind": "proper_name",
+      "definition_zh": "NASA 的火星轨道探测任务（MAVEN），用于研究火星高层大气及其演化。",
+      "source_url": "https://science.nasa.gov/mission/maven/",
+      "source_basis": "NASA 的 MAVEN 页面说明项目全名、轨道任务类别及观测火星高层大气的目的；不造中文译名。",
+      "key": "mars atmosphere and volatile evolution"
+    },
+    {
+      "candidate_id": "S209",
+      "headword": "meta face",
+      "kind": "network_slang",
+      "definition_zh": "（社交媒体）用人工智能美化照片后，许多人看起来同样精致、完美得不真实的现象。",
+      "source_url": "https://dictionaryblog.cambridge.org/2025/05/26/new-words-26-may-2025/",
+      "source_basis": "Cambridge 观察描述 AI 修图后趋同的不真实样貌，不关联或限定 Meta 平台。采纳较中性的“现象”。",
+      "key": "meta face"
+    },
+    {
+      "candidate_id": "P086",
+      "headword": "Mozilla Public License",
+      "kind": "proper_name",
+      "definition_zh": "Mozilla 负责维护的一套开源软件许可协议。该协议并不限于 Mozilla 自行开发的软件。",
+      "source_url": "https://www.mozilla.org/en-US/MPL/",
+      "source_basis": "Mozilla 官网说明它是 MPL 的维护方，且 MPL 是开源／自由软件许可证。本版删掉了循环解释。",
+      "key": "mozilla public license"
+    },
+    {
+      "candidate_id": "P161",
+      "headword": "National Digital Newspaper Program",
+      "kind": "proper_name",
+      "definition_zh": "美国国会图书馆和美国国家人文基金会共同开展的美国历史报纸数字化与公共访问项目。",
+      "source_url": "https://www.loc.gov/ndnp/about.html",
+      "source_basis": "美国国会图书馆官网明确合作机构及项目目的。",
+      "key": "national digital newspaper program"
+    },
+    {
+      "candidate_id": "P164",
+      "headword": "National Film Registry",
+      "kind": "proper_name",
+      "definition_zh": "美国国会图书馆收录具有文化、历史或美学价值的影片、供长期保存的名录。",
+      "source_url": "https://www.loc.gov/programs/national-film-preservation-board/film-registry/frequently-asked-questions/",
+      "source_basis": "官方问答明确是名录、三个评选维度；不把它写成仅用于存放胶片的档案库。",
+      "key": "national film registry"
+    },
+    {
+      "candidate_id": "P163",
+      "headword": "National Jukebox",
+      "kind": "proper_name",
+      "definition_zh": "美国国会图书馆免费向公众开放的历史录音在线馆藏，包括音乐和口述录音。",
+      "source_url": "https://www.loc.gov/collections/national-jukebox/about-this-collection/",
+      "source_basis": "馆藏说明明确提供历史声音录音；采纳前轮“历史录音”“在线馆藏”的措辞建议。",
+      "key": "national jukebox"
+    },
+    {
+      "candidate_id": "P300",
+      "headword": "Pendleton Act",
+      "kind": "proper_name",
+      "definition_zh": "美国于 1883 年通过的联邦文官制度改革法，确立择优录用原则，对相关职位实行竞争考试。",
+      "source_url": "https://www.archives.gov/milestone-documents/pendleton-act",
+      "source_basis": "美国国家档案馆原文和释义确认年代及择优录用、竞争性考试；不泛指当时所有职位。",
+      "key": "pendleton act"
+    },
+    {
+      "candidate_id": "S080",
+      "headword": "permalink",
+      "kind": "internet_expression",
+      "definition_zh": "永久链接；在 Reddit 等网站上可用来直接打开某条评论，方便引用或分享。",
+      "source_url": "https://support.reddithelp.com/hc/en-us/articles/205313845-What-do-these-expressions-mean",
+      "source_basis": "Reddit 官方术语表写的是指向特定评论的永久链接；避免释义被网站语境误写为唯一可能对象。",
+      "key": "permalink"
+    },
+    {
+      "candidate_id": "P006",
+      "headword": "Sackett v. EPA",
+      "kind": "proper_name",
+      "definition_zh": "美国联邦最高法院审理的“萨克特诉环保署案”。同名判决有两份：2012 年涉及能否就环保署命令申请司法审查；2023 年涉及联邦《清洁水法》对湿地的管辖范围。",
+      "source_url": "https://www.supremecourt.gov/opinions/22pdf/21-454_4g15.pdf",
+      "source_basis": "2023年最高法院正式判决引述2012年同名案（566 U.S. 120）；两案分别为命令可诉性与湿地管辖，不把年份合并。史事释义不提供法律建议。",
+      "key": "sackett v. epa"
+    },
+    {
+      "candidate_id": "P301",
+      "headword": "Sherman Anti-Trust Act",
+      "kind": "proper_name",
+      "definition_zh": "美国 1890 年《谢尔曼反托拉斯法》，禁止限制贸易的联合行为以及垄断和企图垄断等做法。",
+      "source_url": "https://www.archives.gov/milestone-documents/sherman-anti-trust-act",
+      "source_basis": "国家档案馆所载法令禁止限制州际或对外贸易的联合，以及垄断和企图垄断；释义只作历史识别，不是法律建议。",
+      "key": "sherman anti-trust act"
+    },
+    {
+      "candidate_id": "S180",
+      "headword": "soft off day",
+      "kind": "workplace_slang",
+      "definition_zh": "（远程办公新用法）名义上在家办公，实际只做少量工作，腾出时间办私事的一天。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/11/11/the-word-watcher-work/",
+      "source_basis": "Cambridge 博客明确定义，并举 Fast Company 原始使用报道（https://www.fastcompany.com/video/91542774/should-you-take-a-soft-off-day）；标明新用法，不称正式词典已收录。",
+      "key": "soft off day"
+    },
+    {
+      "candidate_id": "P080",
+      "headword": "SPHEREx",
+      "kind": "proper_name",
+      "definition_zh": "NASA 的红外空间望远镜任务，利用多波段红外观测绘制全天光谱图。",
+      "source_url": "https://www.nasa.gov/image-article/first-sky-map-from-nasas-spherex-observatory/",
+      "source_basis": "NASA 第一天图的说明明确是全天、102个红外波段，修正原译“大片天区”。",
+      "key": "spherex"
+    },
+    {
+      "candidate_id": "S031",
+      "headword": "touch grass",
+      "kind": "network_slang",
+      "definition_zh": "（网络，常带调侃）少上会儿网，出去走走或回到现实生活；也用来劝人别太沉迷网络。",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/touch-grass",
+      "source_basis": "Cambridge 不限于叫别人出门，既可指亲近自然，也可指做现实活动来代替上网。",
+      "key": "touch grass"
+    },
+    {
+      "candidate_id": "S120",
+      "headword": "Twitch Drops",
+      "kind": "platform_term",
+      "definition_zh": "Twitch 的活动奖励功能；观众按活动规则在参与频道观看直播或完成指定条件后，可领取游戏内物品等奖励。",
+      "source_url": "https://help.twitch.tv/s/article/mission-based-drops",
+      "source_basis": "官方说明含多种领取条件与活动，主要为游戏内奖励，不写成只按时长或必为免费。",
+      "key": "twitch drops"
+    },
+    {
+      "candidate_id": "P162",
+      "headword": "Veterans History Project",
+      "kind": "proper_name",
+      "definition_zh": "美国国会图书馆美国民俗中心征集、保存美国退伍军人亲历叙述和访谈资料的项目。",
+      "source_url": "https://www.loc.gov/programs/veterans-history-project/vhp-history-timeline/",
+      "source_basis": "美国国会图书馆说明这是面向美国退伍军人的口述史及原始材料征集保全项目。",
+      "key": "veterans history project"
+    },
+    {
+      "candidate_id": "P066",
+      "headword": "Wiktionary",
+      "kind": "proper_name",
+      "definition_zh": "维基词典；维基媒体基金会支持的多语言自由词典项目，由志愿者协作编辑。",
+      "source_url": "https://wikimediafoundation.org/what-we-do/wikimedia-projects/",
+      "source_basis": "基金会把 Wiktionary 列为免费开放的多语言协作词典项目。",
+      "key": "wiktionary"
+    },
+    {
+      "candidate_id": "S258",
+      "headword": "WWTD",
+      "kind": "abbreviation",
+      "definition_zh": "what would T… do? 的网络缩写，意思是“换作某个名字以 T 开头的人，他会怎么做？”如换作 Tim Tebow 会怎么做。",
+      "source_url": "https://www.dictionary.com/culture/acronyms/wwtd",
+      "source_basis": "专题把 Tim Tebow 举作一种用法，不限这一位，也不限名人，但 T 对应人名首字母。",
+      "key": "wwtd"
+    },
+    {
+      "candidate_id": "S251",
+      "headword": "zucked",
+      "kind": "network_slang",
+      "definition_zh": "（网络）在 Facebook、Instagram 等 Meta 平台被删帖、锁定账号或封禁；有时也用来形容在与 Meta 有关的事情上吃亏。",
+      "source_url": "https://www.dictionary.com/culture/slang/zucked",
+      "source_basis": "词汇专题列了删除、标记、账号锁定等用例，以及 Meta 几种衍生用法；不说一定永久封禁。",
+      "key": "zucked"
+    }
+  ],
+  "deferred": [
+    {
+      "candidate_id": "S023",
+      "headword": "NGL",
+      "kind": "abbreviation",
+      "definition_zh": "not gonna lie 的缩写；聊天中引出坦白的话或缓和批评，类似“说实话”“不瞒你说”。",
+      "source_url": "https://dictionary.cambridge.org/dictionary/english/ngl",
+      "source_basis": "Cambridge 收录展开和坦白、缓和批评的用法；只写网络聊天义，保留旧库同形缩写。",
+      "advisor_decision": "PASS",
+      "decision": "existing_key_or_form_keep_original",
+      "advisor_comment": "展开与聊天语境明确，释义自然准确，归类恰当。"
+    },
+    {
+      "candidate_id": "S204",
+      "headword": "analogue bag",
+      "kind": "internet_expression",
+      "definition_zh": "装着书、针织用品等物品的包，用来安排一些不用手机的休闲活动。",
+      "source_url": "https://dictionaryblog.cambridge.org/2026/01/19/new-words-19-january-2026/",
+      "source_basis": "Cambridge 编辑的新词观察，目的为减少休闲时间使用手机，包里装物品而不是“活动”。",
+      "advisor_decision": "REVISE",
+      "decision": "advisor_requests_further_review",
+      "advisor_comment": "“用来安排活动”搭配生硬，宜改“供离线消遣、减少刷手机”。"
+    }
+  ]
+}
