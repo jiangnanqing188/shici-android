@@ -51,17 +51,30 @@ object LearningRules {
         return true
     }
 
-    fun summarize(words: List<LearnedWord>, events: List<QueryEvent>, date: LocalDate, zone: ZoneId): LearningStats {
-        val active = events.filterNot { it.revoked }
+    fun summarize(words: List<LearnedWord>, events: List<QueryEvent>, date: LocalDate, zone: ZoneId): LearningStats =
+        summarize(words, date, zone) { start, end ->
+            var total = 0
+            var today = 0
+            for (event in events) {
+                if (event.revoked) continue
+                total++
+                if (event.time >= start && event.time < end) today++
+            }
+            total to today
+        }
+
+    internal fun summarize(words: List<LearnedWord>, date: LocalDate, zone: ZoneId,
+                           queryCounts: (Long, Long) -> Pair<Int, Int>): LearningStats {
         val start = date.atStartOfDay(zone).toInstant().toEpochMilli()
         val end = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-        return LearningStats(
-            totalQueries = active.size,
-            todayQueries = active.count { it.time >= start && it.time < end },
-            todayNew = words.count { it.firstAt >= start && it.firstAt < end },
-            learning = words.count { !it.mastered },
-            mastered = words.count { it.mastered }
-        )
+        val (totalQueries, todayQueries) = queryCounts(start, end)
+        var todayNew = 0
+        var mastered = 0
+        for (word in words) {
+            if (word.firstAt >= start && word.firstAt < end) todayNew++
+            if (word.mastered) mastered++
+        }
+        return LearningStats(totalQueries, todayQueries, todayNew, words.size - mastered, mastered)
     }
 
     fun localDate(time: Long, zone: ZoneId): LocalDate = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()

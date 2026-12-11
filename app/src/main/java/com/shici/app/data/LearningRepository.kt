@@ -917,7 +917,13 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
     }
 
     /** The personal book's members: the real active query set, in the vocabulary's recent-first order. */
-    fun personalMembers(): List<String> = words().map { it.entry.key }
+    fun personalMembers(): List<String> = buildList {
+        readableDatabase.rawQuery("""SELECT w.entry_key
+            FROM words w JOIN events e ON e.entry_key=w.entry_key AND e.revoked=0
+            GROUP BY w.entry_key ORDER BY MAX(e.time) DESC, w.headword""", null).use { c ->
+            while (c.moveToNext()) add(c.getString(0))
+        }
+    }
 
     /**
      * Read-only study statistic: the entry keys that already have a persisted study state. It is used
@@ -1359,7 +1365,14 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
         db.beginTransactionNonExclusive()
         try {
             val words = words()
-            val stats = LearningRules.summarize(words, events(), date, zone)
+            val stats = LearningRules.summarize(words, date, zone) { start, end ->
+                // Mirror readEvent: only the stored value 1 marks an event as revoked.
+                db.rawQuery("""SELECT COUNT(*), COUNT(CASE WHEN time >= ? AND time < ? THEN 1 END)
+                    FROM events WHERE revoked != 1""", arrayOf(start.toString(), end.toString())).use { c ->
+                    check(c.moveToFirst())
+                    c.getInt(0) to c.getInt(1)
+                }
+            }
             db.setTransactionSuccessful()
             return LearningSnapshot(words, stats, changes.version, credential)
         } finally { db.endTransaction() }
