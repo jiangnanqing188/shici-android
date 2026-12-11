@@ -154,6 +154,49 @@ class LearningRepositoryTest {
         assertEquals(LearningStats(0, 0, 0, 0, 0), repository.snapshot(day, zone).stats)
     }
 
+    @Test fun snapshotCountsTheWholeLocalDayButNotTheNextMidnight() {
+        val zone = ZoneId.of("America/Los_Angeles")
+        val other = DemoDictionary.entries[1]
+        for ((i, day) in listOf(LocalDate.of(2026, 3, 8), LocalDate.of(2026, 11, 1)).withIndex()) {
+            val start = day.atStartOfDay(zone).toInstant().toEpochMilli()
+            val end = day.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
+            repository.record(event("$i-before", start - 1), entry)
+            repository.record(QueryEvent("$i-first", other.key, other.key, other.key, start), other)
+            repository.record(event("$i-last", end - 1), entry)
+            repository.record(event("$i-after", end), entry)
+            repository.record(event("$i-revoked", start), entry)
+            repository.revoke("$i-revoked")
+            repository.updateWord(entry.key, true, "")
+
+            val snapshot = repository.snapshot(day, zone)
+            assertEquals(LearningStats(4, 2, 1, 1, 1), snapshot.stats)
+            assertEquals(LearningRules.summarize(snapshot.words, repository.events(), day, zone), snapshot.stats)
+            for (suffix in listOf("before", "first", "last", "after")) repository.revoke("$i-$suffix")
+            assertEquals(LearningStats(0, 0, 0, 0, 0), repository.snapshot(day, zone).stats)
+        }
+    }
+
+    @Test fun personalMembersUseLatestActiveTimeThenHeadword() {
+        val other = DemoDictionary.entries[1]
+        assertTrue(repository.saveUserEntry("unqueried", "n.", "只补词", newHeadword = true).saved)
+        repository.record(QueryEvent("other", other.key, other.key, other.key, 100), other)
+        repository.record(event("one", 100), entry)
+        repository.record(QueryEvent("latest", other.key, other.key, other.key, 200), other)
+        assertTrue(repository.saveUserEntry(entry.key, "v.", "补充释义").saved)
+        fun checkMembers(vararg expected: String) {
+            val actual = repository.personalMembers()
+            assertEquals(expected.toList(), actual)
+            assertEquals(repository.words().map { it.entry.key }, actual)
+        }
+        checkMembers(other.key, entry.key)
+        repository.revoke("latest")
+        checkMembers(entry.key, other.key)
+        repository.revoke("one")
+        checkMembers(other.key)
+        repository.revoke("other")
+        checkMembers()
+    }
+
     @Test fun retriesNeverDoubleCountAndRevokedRetryDoesNotResurrect() {
         repository.record(event("one"), entry)
         repository.record(event("one"), entry)

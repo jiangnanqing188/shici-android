@@ -55,16 +55,23 @@ object LearningRules {
         return true
     }
 
-    fun summarize(words: List<LearnedWord>, events: List<QueryEvent>, date: LocalDate, zone: ZoneId): LearningStats {
+    fun summarize(words: List<LearnedWord>, events: List<QueryEvent>, date: LocalDate, zone: ZoneId): LearningStats =
+        summarize(words, date, zone) { start, end ->
+            var total = 0
+            var today = 0
+            for (event in events) {
+                if (event.revoked) continue
+                total++
+                if (event.time >= start && event.time < end) today++
+            }
+            total to today
+        }
+
+    internal fun summarize(words: List<LearnedWord>, date: LocalDate, zone: ZoneId,
+                           queryCounts: (Long, Long) -> Pair<Int, Int>): LearningStats {
         val start = date.atStartOfDay(zone).toInstant().toEpochMilli()
         val end = date.plusDays(1).atStartOfDay(zone).toInstant().toEpochMilli()
-        var totalQueries = 0
-        var todayQueries = 0
-        for (event in events) {
-            if (event.revoked) continue
-            totalQueries++
-            if (event.time >= start && event.time < end) todayQueries++
-        }
+        val (totalQueries, todayQueries) = queryCounts(start, end)
         var todayNew = 0
         var mastered = 0
         for (word in words) {
