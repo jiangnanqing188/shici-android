@@ -21,8 +21,8 @@ class EcdictDictionary private constructor(private val db: SQLiteDatabase,
                 val english = rows.getString(1).replace("\\n", "\n")
                 bodies += when {
                     chinese.isNotBlank() -> chinese
-                    english.isNotBlank() -> "中文释义未提供；原英文释义：\n$english"
-                    else -> "原词库未提供释义；可在本机补充。"
+                    english.isNotBlank() -> "${EcdictInfo.NO_CHINESE}；原英文释义：\n$english"
+                    else -> "${EcdictInfo.NO_MEANING}；可在本机补充。"
                 }
             }
         }

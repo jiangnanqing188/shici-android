@@ -71,6 +71,27 @@ object AccessibleTextLimits {
     const val REQUEST_TIMEOUT_MS = 5_000L
 }
 
+// Carry only source continuity and sentence boundary flags alongside the original word boxes.
+// The existing word geometry, displayed raw selection, and snapshot type stay unchanged.
+private typealias DirectWordKey = Pair<String, FloatBox>
+private fun HighlighterWord.directKey(): DirectWordKey = text to bounds
+
+internal class DirectSelectionWords(
+    words: List<HighlighterWord>,
+    private val adjacent: Set<Pair<DirectWordKey, DirectWordKey>>,
+    private val sentenceStops: Set<DirectWordKey>,
+    private val sentenceStarts: Set<DirectWordKey>
+) : List<HighlighterWord> by words {
+    fun isContinuous(selected: List<HighlighterWord>): Boolean =
+        selected.zipWithNext().all { (a, b) -> (a.directKey() to b.directKey()) in adjacent }
+
+    fun startsSentence(selected: List<HighlighterWord>): Boolean =
+        selected.firstOrNull()?.directKey() in sentenceStarts
+
+    fun endsSentence(selected: List<HighlighterWord>): Boolean =
+        selected.lastOrNull()?.directKey() in sentenceStops
+}
+
 /**
  * Optional, user-authorised direct text reader.
  *
@@ -87,7 +108,7 @@ object AccessibleTextLimits {
  */
 class AccessibleTextService : AccessibilityService() {
     companion object {
-        private val SINGLE_WORD = Regex("[A-Za-z\\u00C0-\\u024F]+(?:['’-][A-Za-z\\u00C0-\\u024F]+)*")
+        private val SINGLE_WORD = Regex("[A-Za-z\\u00C0-\\u024F]+(?:['’$SELECTION_HYPHENS][A-Za-z\\u00C0-\\u024F]+)*")
 
         @Volatile private var instanceRef: AccessibleTextService? = null
         internal fun connectedInstance(): AccessibleTextService? = instanceRef
@@ -344,7 +365,8 @@ class AccessibleTextService : AccessibilityService() {
             generation = job.startSequence,
             fetchedAtMillis = System.currentTimeMillis(),
             viewport = job.viewport,
-            words = ordered
+            words = DirectSelectionWords(ordered, job.adjacent.toSet(), job.sentenceStops.toSet(),
+                job.sentenceStarts.filterValues { it }.keys)
         )
         finish(job, AccessibleTextResult.Available(snapshot))
     }
@@ -469,6 +491,7 @@ class AccessibleTextService : AccessibilityService() {
         var emitted = 0
         var candidates = 0
         var incomplete = false
+        var previous: Pair<DirectWordKey, Int>? = null
         var start = 0
         while (start < text.length) {
             val end = chunkEnd(text, start)
@@ -477,7 +500,25 @@ class AccessibleTextService : AccessibilityService() {
                 incomplete = true
                 candidates += countWordCandidates(text, start, end)
             } else {
-                val result = extractWords(text, start, end, rects, job.words)
+                val result = extractWords(text, start, end, rects) { word, wordStart, wordEnd ->
+                    job.words += word
+                    val key = word.directKey()
+                    previous?.let { (before, endBefore) ->
+                        if (endBefore < wordStart && (endBefore until wordStart).all {
+                                text[it] == ' ' || Character.getType(text[it]) == Character.SPACE_SEPARATOR.toInt() ||
+                                    text[it] == '\t'
+                            }) job.adjacent += before to key
+                    }
+                    if (text.getOrNull(wordEnd) in listOf('.', '!', '?')) job.sentenceStops += key
+                    var before = wordStart
+                    while (before > 0 && text[before - 1].isWhitespace()) before--
+                    val beginsSentence = before == 0 || (before < wordStart &&
+                        SelectionTextRoute.isClearPriorStop(text[before - 1]))
+                    // Deduplicated child/container word boxes may share a key. A visible prefix
+                    // from either source wins over the other node's apparent first offset.
+                    job.sentenceStarts[key] = beginsSentence && job.sentenceStarts[key] != false
+                    previous = key to wordEnd
+                }
                 emitted += result.emitted
                 candidates += result.candidates
                 if (result.incomplete > 0) incomplete = true
@@ -511,7 +552,8 @@ class AccessibleTextService : AccessibilityService() {
         if (limit >= text.length) return text.length
         var end = limit
         // Never split a word across two location requests.
-        while (end > start && isWordLetter(text[end - 1]) && isWordLetter(text[end])) end -= 1
+        while (end > start && (isWordLetter(text[end - 1]) || isWordJoiner(text[end - 1])) &&
+            (isWordLetter(text[end]) || isWordJoiner(text[end]))) end -= 1
         return if (end > start) end else limit
     }
 
@@ -542,7 +584,7 @@ class AccessibleTextService : AccessibilityService() {
         start: Int,
         end: Int,
         rects: List<RectF?>,
-        out: MutableList<HighlighterWord>
+        emit: (HighlighterWord, Int, Int) -> Unit
     ): WordScan {
         var candidates = 0
         var emitted = 0
@@ -560,7 +602,7 @@ class AccessibleTextService : AccessibilityService() {
                 box = box?.let { union(it, next) } ?: next
             }
             if (complete && box != null) {
-                out += HighlighterWord(text.substring(wordStart, wordEnd), box, 0, box)
+                emit(HighlighterWord(text.substring(wordStart, wordEnd), box, 0, box), wordStart, wordEnd)
                 emitted += 1
             } else {
                 // Do not silently drop just this word and return the rest: one incomplete box
@@ -607,7 +649,7 @@ class AccessibleTextService : AccessibilityService() {
         character.isLetter() && character.code <= 0x024F
 
     private fun isWordJoiner(character: Char): Boolean =
-        character == '\'' || character == '’' || character == '-'
+        character == '\'' || character == '’' || isSelectionHyphen(character)
 
     private fun singleWord(text: String): String? {
         val trimmed = text.trim()
@@ -709,6 +751,9 @@ class AccessibleTextService : AccessibilityService() {
     ) {
         val stack = ArrayDeque<AccessibilityNodeInfo>()
         val words = ArrayList<HighlighterWord>()
+        val adjacent = mutableSetOf<Pair<DirectWordKey, DirectWordKey>>()
+        val sentenceStops = mutableSetOf<DirectWordKey>()
+        val sentenceStarts = mutableMapOf<DirectWordKey, Boolean>()
         var textChars = 0
         var nodesSeen = 0
         var delivered = false

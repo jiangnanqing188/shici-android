@@ -25,7 +25,8 @@ object DictionaryResolver {
 
     private fun lookupWithForms(dictionary: DictionaryStore, raw: String, includeForms: Boolean,
                                 userFor: (String) -> UserDictionaryEntry?): LookupResult {
-        val form = DictionaryKeys.normalize(raw) ?: return LookupResult.Invalid
+        val keys = DictionaryKeys.lookupKeys(raw)
+        if (keys.isEmpty()) return LookupResult.Invalid
         fun candidates(key: String): LookupResult.Match? {
             val entries = linkedMapOf<String, DictionaryEntry>()
             exact(key, dictionary, userFor)?.entries?.forEach { entries[it.key] = it }
@@ -34,11 +35,8 @@ object DictionaryResolver {
             }
             return entries.values.toList().takeIf { it.isNotEmpty() }?.let { LookupResult.Match(key, it) }
         }
-        candidates(form)?.let { return it }
-        val unquoted = form.trim { it in " \"'“”()[]{}<>,;:!?«»" }
-        if (unquoted != form && unquoted.isNotEmpty()) candidates(unquoted)?.let { return it }
-        if (unquoted.endsWith('.')) candidates(unquoted.dropLast(1).trimEnd())?.let { return it }
-        return LookupResult.Missing(form)
+        for (key in keys) candidates(key)?.let { return it }
+        return LookupResult.Missing(keys.first())
     }
 
     /**

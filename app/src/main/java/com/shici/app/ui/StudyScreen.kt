@@ -40,7 +40,8 @@ import java.time.format.DateTimeFormatter
  * four options in the same order, so rotation, a redraw or a process restart cannot reshuffle the
  * answer; a newly dealt card has a new token and therefore a new correct position. When three clean
  * distractors are unavailable the card says the question is temporarily unavailable; it never pads
- * the question with a wrong or repeated meaning, never skips the card and never writes progress.
+ * the question with a wrong or repeated meaning. An explicit skip only releases this pending card
+ * and excludes its key for this round; no feedback or learning progress is written.
  *
  * The four labels are bound to the repository revision observed immediately before they were
  * resolved. A committed change from another surface between that read and the tap (for example a
@@ -116,7 +117,23 @@ class StudyScreen(
         load(content)
     }
 
-    private fun load(content: LinearLayout) {
+    // Worker-only, for this Activity and study day. A restore must not inherit an old exclusion.
+    private val deferredKeys = mutableSetOf<String>()
+    private var deferredDay: String? = null
+    private var deferredCredential = 0L
+
+    private fun refreshDeferred(now: Long) {
+        val today = StudyRules.dayKey(now, zone)
+        if (today != deferredDay || app.repository.deletions.isStale("", deferredCredential)) {
+            deferredKeys.clear()
+            deferredDay = today
+        } else {
+            deferredKeys.removeAll { app.repository.deletions.isStale(it, deferredCredential) }
+        }
+        deferredCredential = app.repository.deletions.capture()
+    }
+
+    private fun load(content: LinearLayout, retryDeferred: Boolean = false) {
         val token = ++generation
         app.worker.execute {
             // A queued load of a screen whose activity is already gone must not even deal a card.
@@ -130,7 +147,9 @@ class StudyScreen(
                 // crossing midnight cannot plan for one day and count/deal for another.
                 val now = System.currentTimeMillis()
                 val plan = planFor(now)
-                val view = app.repository.studyView(plan.membership, now, zone, admission)
+                refreshDeferred(now)
+                if (retryDeferred) deferredKeys.clear()
+                val view = app.repository.studyView(plan.membership, now, zone, admission, deferredKeys)
                 val overview = StudyOverview.from(view, plan.scope, plan.personalKeys,
                     app.repository.studiedKeys())
                 // The revision immediately before the option world is resolved. A later committed
@@ -139,7 +158,7 @@ class StudyScreen(
                 // that these four labels no longer describe the current data.
                 val questionVersion = app.repository.changes.version
                 StudyLoad(view, overview, view.card?.let { buildQuestion(it, plan.personalKeys) },
-                    questionVersion)
+                    questionVersion, deferredKeys.size)
             }
             main.post {
                 if (context.isDestroyed) return@post
@@ -147,23 +166,18 @@ class StudyScreen(
                 // A committed answer already owns the page; a late read must not replace its result.
                 if (pendingResult != null) return@post
                 result.onSuccess { loaded ->
-                    // Close the read-to-render window: if the world changed while the options were
-                    // being resolved, do not paint them (and do not let them become a question);
-                    // re-read instead. Only Ready options carry an answer, but the same guard also
-                    // keeps the displayed snapshot consistent with them.
-                    if (loaded.question is ReviewQuestion.Ready &&
-                        loaded.questionVersion != app.repository.changes.version
-                    ) {
+                    // Neither an answer nor a skip may be offered for a stale snapshot.
+                    if (loaded.questionVersion != app.repository.changes.version) {
                         load(content)
                         return@post
                     }
                     bind(content, loaded.view, loaded.overview, loaded.question,
-                        loaded.questionVersion)
+                        loaded.questionVersion, loaded.deferredCount)
                 }
                     .onFailure {
                         content.removeAllViews()
                         content.addView(context.text("复习暂时不可用：${it.message}", 18f, Paper.error))
-                        content.addView(context.text("请返回上一页后重新进入复习再试。", 16f, Paper.secondary))
+                        content.addView(context.button("重新读取", primary = true) { if (!busy) load(content) })
                     }
             }
         }
@@ -174,7 +188,8 @@ class StudyScreen(
         val overview: StudyOverview,
         val question: ReviewQuestion?,
         /** Committed revision observed immediately before the option world was resolved. */
-        val questionVersion: Long
+        val questionVersion: Long,
+        val deferredCount: Int
     )
 
     private data class UnifiedPlan(
@@ -242,25 +257,20 @@ class StudyScreen(
      * text is involved; when the generator cannot find three clean distractors it reports why.
      */
     private fun buildQuestion(card: StudyCard, personalKeys: List<String>): ReviewQuestion {
-        val primary = runCatching {
-            candidateEntries(card.entryKey, card.token, personalKeys, BOOK_CANDIDATES, MAX_CANDIDATES)
-        }.getOrElse { emptyList() }
-        if (primary.isEmpty() && app.lookupDictionary.isFailure && app.dictionary.isFailure) {
+        if (app.lookupDictionary.isFailure && app.dictionary.isFailure) {
             return ReviewQuestion.Unavailable(ReviewUnavailableReason.NO_READABLE_DICTIONARY)
         }
-        val first = runCatching { ReviewChoices.build(card.entry, primary, card.token) }
-            .getOrElse { ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) }
+        // Read failures go to load's retry state, not to the skippable insufficient-options state.
+        val primary = candidateEntries(card.entryKey, card.token, personalKeys, BOOK_CANDIDATES, MAX_CANDIDATES)
+        val first = ReviewChoices.build(card.entry, primary, card.token)
         if (first !is ReviewQuestion.Unavailable ||
             first.reason != ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) return first
         // One deterministic widening pass: the same card token always picks the same larger window,
         // so a retry/redraw still shows identical options, but a very common meaning is less likely
         // to get stuck with too few clean distractors in the small window.
-        val wide = runCatching {
-            candidateEntries(card.entryKey, card.token, personalKeys, WIDE_BOOK_CANDIDATES,
-                WIDE_MAX_CANDIDATES)
-        }.getOrElse { emptyList() }
-        return runCatching { ReviewChoices.build(card.entry, wide, card.token) }
-            .getOrElse { ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) }
+        val wide = candidateEntries(card.entryKey, card.token, personalKeys, WIDE_BOOK_CANDIDATES,
+            WIDE_MAX_CANDIDATES)
+        return ReviewChoices.build(card.entry, wide, card.token)
     }
 
     /**
@@ -302,14 +312,22 @@ class StudyScreen(
     // ---- Rendering ------------------------------------------------------------------------------
 
     private fun bind(content: LinearLayout, view: StudyView, overview: StudyOverview,
-                     question: ReviewQuestion?, questionVersion: Long) {
+                     question: ReviewQuestion?, questionVersion: Long, deferredCount: Int) {
         content.removeAllViews()
         optionButtons = mutableListOf()
         content.addView(context.text("复习", 26f, Paper.ink, true))
         content.addView(context.badge(summaryLine(overview)))
         content.space(12)
         val card = view.card
-        if (card == null) {
+        if (deferredCount > 0) {
+            content.addView(context.text("本轮已暂跳 $deferredCount 个词，不计进度。", 15f, Paper.secondary))
+        }
+        if (card == null && deferredCount > 0 && overview.canStudyNow) {
+            content.addView(context.text("暂时没有其他可复习的词。", 18f, Paper.ink))
+            content.addView(context.button("重试暂跳词", primary = true) {
+                if (!busy && mountedContent === content) load(content, retryDeferred = true)
+            })
+        } else if (card == null) {
             content.addView(context.text(emptyMessage(overview), 18f, Paper.ink))
             content.addView(context.button(overview.entryLabel, primary = true) { if (!busy) load(content) })
         } else {
@@ -327,7 +345,7 @@ class StudyScreen(
      * The single question: headword, part of speech and exactly four meaning options. Options are
      * ordinary tappable rows (48dp minimum), not a second action bar; the green primary colour stays
      * for the page's real actions. A card that cannot be asked shows a clear reason and a reload
-     * button; it is never answered, skipped or written by this screen.
+     * button. Only a genuine lack of meanings or options also permits an explicit skip.
      */
     private fun questionCard(content: LinearLayout, card: StudyCard, credential: Long,
                              question: ReviewQuestion?, questionVersion: Long): LinearLayout = context.column().apply {
@@ -364,7 +382,14 @@ class StudyScreen(
                 addView(context.text("本题暂不可用：${unavailableText(reason)}", 17f, Paper.warning))
                 addView(context.text("不会用错误或重复释义凑选项，也不会记为学习进度。", 15f,
                     Paper.secondary))
-                addView(context.button("重新读取", primary = true) { if (!busy) load(content) })
+                val canDefer = reason == ReviewUnavailableReason.NO_TARGET_MEANING ||
+                    reason == ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES
+                if (canDefer) addView(context.button("暂时跳过，继续下一词", primary = true) {
+                    if (mountedContent === content && content.isAttachedToWindow) {
+                        defer(card, credential, questionVersion)
+                    }
+                })
+                addView(context.button("重新读取", primary = !canDefer) { if (!busy) load(content) })
             }
         }
     }
@@ -494,6 +519,28 @@ class StudyScreen(
     }
 
     // ---- Writes ---------------------------------------------------------------------------------
+
+    private fun defer(card: StudyCard, credential: Long, questionVersion: Long) {
+        if (busy) return
+        busy = true
+        app.worker.execute {
+            if (context.isDestroyed) return@execute
+            val result = runCatching {
+                val now = System.currentTimeMillis()
+                refreshDeferred(now)
+                val released = app.repository.deferStudyCard(card, questionVersion, credential, now, zone, admission)
+                if (released) deferredKeys += card.entryKey
+                released
+            }
+            main.post {
+                if (context.isDestroyed) return@post
+                busy = false
+                result.onFailure { onToast("暂跳失败：${it.message}") }
+                    .onSuccess { if (!it) onToast("复习卡已变化，已重新读取。") }
+                onRerender()
+            }
+        }
+    }
 
     private fun setGoal(goal: Int) {
         if (busy) return
