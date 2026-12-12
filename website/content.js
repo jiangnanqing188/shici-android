@@ -2,19 +2,19 @@ window.SHICI_SITE = {
   name: '拾词',
   tagline: '阅读不停，生词随手拾起',
   description: '拾词是一款面向安卓手机和平板的阅读查词工具：开启悬浮查词后，在屏幕上划一笔，抬起即可查询；把生词、笔记和复习进度留在本机。本站不提供账号、云同步或上传功能。',
-  internalVersion: '2.9.3',
-  internalVersionCode: 59,
+  internalVersion: '2.9.4',
+  internalVersionCode: 60,
   publicRelease: {
     phone: {
-      version: '2.9.2',
-      versionCode: 58,
-      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.2-phone-test'
+      version: '2.9.4',
+      versionCode: 60,
+      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.4-phone-test'
     },
     tablet: {
-      version: '2.9.3',
-      versionCode: 59,
-      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.3-tablet-test',
-      apkPath: '/downloads/shici-tablet-2.9.3-59.apk'
+      version: '2.9.4',
+      versionCode: 60,
+      url: 'https://github.com/jiangnanqing188/shici-android/releases/tag/v2.9.4-tablet-test',
+      apkPath: '/downloads/shici-tablet-2.9.4-60.apk'
     },
     channel: 'test'
   },
