@@ -1,12 +1,15 @@
 package com.shici.app.ui
 
 import android.app.Activity
+import android.graphics.Typeface
+import android.graphics.drawable.ClipDrawable
 import android.os.Handler
 import android.os.Looper
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import com.shici.app.ShiciApplication
 import com.shici.app.core.DictionaryEntry
 import com.shici.app.core.FeedbackKind
@@ -75,7 +78,8 @@ class StudyScreen(
     private val app: ShiciApplication,
     private val context: Activity,
     private val onRerender: () -> Unit,
-    private val onToast: (String) -> Unit
+    private val onToast: (String) -> Unit,
+    private val split: Boolean
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val zone = ZoneId.systemDefault()
@@ -315,8 +319,8 @@ class StudyScreen(
                      question: ReviewQuestion?, questionVersion: Long, deferredCount: Int) {
         content.removeAllViews()
         optionButtons = mutableListOf()
-        content.addView(context.text("复习", 28f, Paper.ink, true))
-        content.addView(context.text(summaryLine(overview), 15f, Paper.secondary))
+        (content.parent as? ScrollView)?.scrollTo(0, 0)
+        content.addView(studyHeader(overview))
         content.space(12)
         val card = view.card
         if (deferredCount > 0) {
@@ -337,96 +341,167 @@ class StudyScreen(
         content.addView(rulesDisclosure(overview))
     }
 
-    /** A few persisted counts only; the long plan prose lives collapsed under 学习规则与目标. */
-    private fun summaryLine(overview: StudyOverview): String =
-        "今日新学 ${overview.introducedToday}/${overview.dailyNewGoal} · 到期复习 ${overview.dueNow}"
+    /** The bar measures new words only. Keep the real count visible if the goal was lowered. */
+    private fun studyHeader(overview: StudyOverview): View {
+        val title = context.text("复习", 28f, Paper.ink, true)
+        val learned = context.text("今日新学  ${overview.introducedToday} / ${overview.dailyNewGoal}",
+            15f, Paper.green, true)
+        val due = context.text("到期复习  ${overview.dueNow}", 15f, Paper.secondary)
+        val goal = overview.dailyNewGoal
+        val track = View(context).apply {
+            background = context.shape(Paper.line, 3)
+            val progress = ClipDrawable(context.shape(Paper.green, 3), Gravity.START, ClipDrawable.HORIZONTAL)
+            foreground = progress
+            progress.level = if (goal > 0) overview.introducedToday.coerceIn(0, goal) * 10000 / goal else 0
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        return if (split) context.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(title, LinearLayout.LayoutParams(0, -2, 1f))
+            addView(learned)
+            addView(track, LinearLayout.LayoutParams(context.dp(100), context.dp(5)).apply {
+                marginStart = context.dp(16); marginEnd = context.dp(24)
+            })
+            addView(due)
+        } else context.column().apply {
+            addView(title)
+            val config = context.resources.configuration
+            if (config.screenWidthDp < 330 || config.fontScale >= 1.3f) {
+                addView(learned); addView(due)
+            } else {
+                addView(context.row().apply {
+                    addView(learned, LinearLayout.LayoutParams(0, -2, 1f))
+                    addView(due)
+                })
+            }
+            space(6)
+            addView(track, LinearLayout.LayoutParams(-1, context.dp(5)))
+        }
+    }
 
-    /**
-     * The single question: headword, part of speech and exactly four meaning options. Options are
-     * ordinary tappable rows (48dp minimum), not a second action bar; the green primary colour stays
-     * for the page's real actions. A card that cannot be asked shows a clear reason and a reload
-     * button. Only a genuine lack of meanings or options also permits an explicit skip.
-     */
     private fun questionCard(content: LinearLayout, card: StudyCard, credential: Long,
-                             question: ReviewQuestion?, questionVersion: Long): LinearLayout = context.column().apply {
-        setPadding(context.dp(20), context.dp(20), context.dp(20), context.dp(20))
-        background = context.shape(Paper.surface, 16, true)
-        addView(context.badge(caption(card)), LinearLayout.LayoutParams(-2, -2))
-        addView(context.text(card.entry.headword, 32f, Paper.ink, true))
-        addView(context.text(card.entry.partOfSpeech.ifBlank { "—" }, 15f, Paper.secondary))
-        space(8)
+                             question: ReviewQuestion?, questionVersion: Long): LinearLayout {
+        val sideBySide = split && question is ReviewQuestion.Ready
+        val face = context.column().apply {
+            if (sideBySide) {
+                background = context.shape(Paper.lightGreen, 14)
+                setPadding(context.dp(20), context.dp(20), context.dp(20), context.dp(20))
+            }
+            addView(context.badge(caption(card)).apply {
+                if (sideBySide) background = context.shape(Paper.surface, 8)
+            }, LinearLayout.LayoutParams(-2, -2))
+            space(10)
+            val word = context.column().apply {
+                if (sideBySide) gravity = Gravity.CENTER
+                addView(context.headword(card.entry.headword, if (sideBySide) 38f else 32f).apply {
+                    if (sideBySide) gravity = Gravity.CENTER
+                })
+                if (card.entry.partOfSpeech.isNotBlank()) {
+                    addView(context.text(card.entry.partOfSpeech, 16f, Paper.secondary).apply {
+                        setTypeface(Typeface.SERIF, Typeface.ITALIC)
+                        if (sideBySide) gravity = Gravity.CENTER
+                    })
+                }
+            }
+            addView(word, LinearLayout.LayoutParams(-1, -2, 1f))
+        }
+        val choices = context.column()
         when (question) {
             is ReviewQuestion.Ready -> {
-                addView(context.text("选出正确的中文释义", 16f, Paper.secondary))
+                choices.addView(context.text("选出正确的中文释义", 16f, Paper.ink, true))
                 question.options.forEachIndexed { index, option ->
+                    val letter = 'A' + index
                     val button = context.button(option.label) {
                         answer(card, option.correct, option.label, credential, questionVersion)
+                    }.apply {
+                        setSingleLine(false)
+                        textSize = if (sideBySide) 18f else 16f
+                        gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                        minHeight = context.dp(if (sideBySide) 64 else 52)
+                        setTextColor(Paper.ink)
+                        setCompoundDrawablesRelative(OptionLetter(letter, textSize), null, null, null)
+                        compoundDrawablePadding = context.dp(12)
+                        contentDescription = "选项 $letter：${option.label}"
+                        isEnabled = !busy
                     }
-                    button.textSize = 18f
-                    button.gravity = Gravity.START or Gravity.CENTER_VERTICAL
-                    button.setTextColor(Paper.ink)
-                    button.background = context.shape(Paper.surface, 10, true)
-                    button.setPadding(context.dp(16), context.dp(12), context.dp(16), context.dp(12))
-                    button.contentDescription = "选项 ${index + 1}：${option.label}"
-                    // A rebuild that happens while one answer is still in flight must not present a
-                    // tappable second option; [busy] rejects it anyway, this only makes that visible.
-                    button.isEnabled = !busy
                     optionButtons += button
-                    addView(button, LinearLayout.LayoutParams(-1, -2).apply {
-                        topMargin = context.dp(8)
+                    choices.addView(button, LinearLayout.LayoutParams(-1, -2).apply {
+                        topMargin = context.dp(if (sideBySide) 12 else 8)
                     })
                 }
             }
             else -> {
                 val reason = (question as? ReviewQuestion.Unavailable)?.reason
-                addView(context.text("本题暂不可用：${unavailableText(reason)}", 17f, Paper.warning))
-                addView(context.text("不会用错误或重复释义凑选项，也不会记为学习进度。", 15f,
-                    Paper.secondary))
                 val canDefer = reason == ReviewUnavailableReason.NO_TARGET_MEANING ||
                     reason == ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES
-                if (canDefer) addView(context.button("暂时跳过，继续下一词", primary = true) {
-                    if (mountedContent === content && content.isAttachedToWindow) {
-                        defer(card, credential, questionVersion)
-                    }
+                choices.addView(context.column().apply {
+                    background = context.shape(Paper.warningSurface, 12)
+                    setPadding(context.dp(14), context.dp(12), context.dp(14), context.dp(12))
+                    addView(context.text("本题暂不可用", 17f, Paper.warning, true))
+                    addView(context.text(unavailableText(reason), 15f, Paper.warning))
+                    if (canDefer) addView(context.text("暂跳不计入学习进度。", 15f, Paper.warning))
                 })
-                addView(context.button("重新读取", primary = !canDefer) { if (!busy) load(content) })
+                if (canDefer) {
+                    choices.space(12)
+                    choices.addView(context.button("暂时跳过，继续下一词", primary = true) {
+                        if (mountedContent === content && content.isAttachedToWindow) {
+                            defer(card, credential, questionVersion)
+                        }
+                    })
+                }
+                choices.space(8)
+                choices.addView(context.button("重新读取", primary = !canDefer) { if (!busy) load(content) })
+            }
+        }
+        return (if (sideBySide) context.row() else context.column()).apply {
+            val inset = context.dp(if (sideBySide) 20 else 16)
+            setPadding(inset, inset, inset, inset)
+            background = context.shape(Paper.surface, 16, true)
+            if (sideBySide) {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(face, LinearLayout.LayoutParams(0, -1, 0.43f).apply { marginEnd = context.dp(24) })
+                // Both columns contribute to the row height, even with a very long headword.
+                addView(choices, LinearLayout.LayoutParams(0, -1, 0.57f))
+            } else {
+                addView(face); space(8); addView(choices)
             }
         }
     }
 
-    /** The outcome of a real committed answer, shown until “下一词” reads the next real card. */
+    /** Only a committed answer reaches this panel. Do not repeat a pre-commit progress count. */
     private fun showResult(content: LinearLayout, result: AnswerResult) {
         content.removeAllViews()
+        (content.parent as? ScrollView)?.scrollTo(0, 0)
         optionButtons = mutableListOf()
         content.addView(context.text("复习", 28f, Paper.ink, true))
-        content.addView(context.text(
-            if (result.correct) "回答正确" else "回答错误",
-            22f, if (result.correct) Paper.green else Paper.error, true
-        ))
         content.space(12)
         val panel = context.column().apply {
-            setPadding(context.dp(20), context.dp(20), context.dp(20), context.dp(20))
+            val inset = context.dp(if (split) 20 else 16)
+            setPadding(inset, inset, inset, inset)
             background = context.shape(Paper.surface, 16, true)
-            addView(context.text(result.headword, 30f, Paper.ink, true))
-            addView(context.text(
-                if (result.correct) "回答正确，下次到期时间已更新。"
-                else "回答错误，约 10 分钟后会再出现。",
-                15f, Paper.secondary
-            ))
+            val message = if (result.correct) "回答正确　下次到期时间已更新。" else "回答错误　约 10 分钟后会再出现。"
+            addView(context.text(message, 16f, if (result.correct) Paper.green else Paper.error, true).apply {
+                background = context.shape(if (result.correct) Paper.lightGreen else Paper.errorSurface, 10)
+                setPadding(context.dp(14), context.dp(12), context.dp(14), context.dp(12))
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            })
+            space(12)
+            addView(context.headword(result.headword, if (split) 38f else 32f))
+            space(8)
+            addView(context.text("正确释义", 15f, Paper.green, true))
+            addView(context.text(result.meaning, 19f, Paper.ink, true))
             if (!result.correct) addView(context.text("你选了：${result.chosenLabel}", 15f, Paper.secondary))
-            divider()
-            addView(context.text("正确释义", 15f, Paper.secondary))
-            addView(context.text(result.meaning, 18f, Paper.ink))
-            addView(context.text(result.provenance, 15f, Paper.secondary))
             if (result.note.isNotBlank()) {
-                space(8)
-                addView(context.text("我的笔记", 15f, Paper.secondary))
+                divider()
+                addView(context.text("我的笔记", 15f, Paper.secondary, true))
                 addView(context.text(result.note, 17f, Paper.ink))
             }
+            space(12)
+            addView(context.text(result.provenance, 14f, Paper.secondary))
         }
         content.addView(panel)
         content.space(12)
-        content.addView(context.button("下一词", primary = true) {
+        val next = context.button("下一词", primary = true) {
             if (!busy) {
                 pendingResult = null
                 resultVersion = -1L
@@ -441,6 +516,9 @@ class StudyScreen(
                     onRerender()
                 }
             }
+        }
+        content.addView(next, LinearLayout.LayoutParams(if (split) context.dp(192) else -1, -2).apply {
+            gravity = Gravity.END
         })
     }
 
@@ -472,14 +550,23 @@ class StudyScreen(
         }
     }
 
-    private fun goalRow(goal: Int): LinearLayout = context.row().apply {
-        gravity = Gravity.CENTER_VERTICAL
-        addView(context.text("每日新词目标", 18f), LinearLayout.LayoutParams(0, -2, 1f))
-        addView(context.button("−5", primary = false) { setGoal(goal - 5) })
-        addView(context.text("$goal", 22f, Paper.ink, true).apply {
-            gravity = Gravity.CENTER; setPadding(context.dp(16), 0, context.dp(16), 0)
-        })
-        addView(context.button("+5", primary = false) { setGoal(goal + 5) })
+    private fun goalRow(goal: Int): LinearLayout {
+        val label = context.text("每日新词目标", 18f)
+        val controls = context.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(context.button("−5") { setGoal(goal - 5) })
+            addView(context.text("$goal", 22f, Paper.ink, true).apply {
+                gravity = Gravity.CENTER; setPadding(context.dp(16), 0, context.dp(16), 0)
+            })
+            addView(context.button("+5") { setGoal(goal + 5) })
+        }
+        val config = context.resources.configuration
+        val inline = config.screenWidthDp >= 400 * config.fontScale
+        return (if (inline) context.row() else context.column()).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            addView(label, if (inline) LinearLayout.LayoutParams(0, -2, 1f) else LinearLayout.LayoutParams(-1, -2))
+            addView(controls)
+        }
     }
 
     private fun emptyMessage(overview: StudyOverview): String {
@@ -559,7 +646,7 @@ class StudyScreen(
         if (busy) return
         busy = true
         // A second physical tap cannot submit again; the guard above is the real protection.
-        optionButtons.forEach { it.isEnabled = false }
+        optionButtons.forEach { it.isEnabled = false; it.alpha = 0.6f }
         app.worker.execute {
             if (context.isDestroyed) return@execute
             val result = runCatching {
@@ -688,7 +775,7 @@ class StudyScreen(
     private fun unavailableText(reason: ReviewUnavailableReason?): String = when (reason) {
         ReviewUnavailableReason.NO_READABLE_DICTIONARY -> "本机词库暂时不可用，无法准备四个释义选项。"
         ReviewUnavailableReason.NO_TARGET_MEANING -> "这张卡没有可用的中文释义。"
-        ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES -> "本机现有词义不足以凑出三个不同且不重复的干扰项。"
+        ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES -> "可用释义不足，无法凑齐四个不同的选项。"
         else -> "暂时无法准备这道题。"
     }
 

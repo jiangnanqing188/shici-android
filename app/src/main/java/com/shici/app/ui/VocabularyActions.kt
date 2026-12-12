@@ -2,7 +2,6 @@ package com.shici.app.ui
 
 import android.content.Context
 import android.widget.Button
-import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
@@ -13,17 +12,8 @@ import android.widget.TextView
  * ownership of the existing [DeleteScopeDialog]/`openDeleteScope` flow (including its per-detail
  * busy/stale/admission checks and the second dangerous confirmation).
  *
- * Wiring guidance (final integrator):
- * * Detail: build [detailSection] with `{ openDeleteScope(binding, word, close) }`, insert
- *   `section.view` where the old "移除学习记录…" button + scope hint were, and pass
- *   `section.removeButton` as the `delete` control of `WordDetailBinding` so the existing
- *   busy/confirming/invalidated/stale gating still disables it. Keep the old dangerous callback
- *   refusal checks in `createScopeDialog`/`createDeleteAllConfirmDialog`.
- * * List: add [listRemoveButton] to a row and route it through the same exact flow as the row/detail
- *   (for example select/open that word's detail first). Never call the repository delete directly,
- *   never synthesize a credential, and never reuse a binding whose key/credential is stale.
- * * Optional: place one [listScopeHint] under the list header so both remove scopes stay visible
- *   without repeating the hint in every row.
+ * The detail keeps [DetailSection.removeButton] visible and its full [DetailSection.scopeHint]
+ * in the disclosure. The row menu goes through the same exact-key scope chooser.
  *
  * The remove entry deliberately does not offer "clear all vocabulary" or batch deletion.
  */
@@ -73,13 +63,8 @@ object VocabularyActions {
     fun listScopeHint(context: Context): TextView =
         context.text(LIST_SCOPE_HINT, 14f, Paper.secondary)
 
-    /**
-     * Detail-panel entry: the primary remove button followed by the scope explanation. The caller
-     * inserts [view] and passes [removeButton] into the existing binding so its enabled state stays
-     * under the same busy/confirming/stale/invalidated rules as the other detail controls.
-     */
+    /** The host places the active control and its reference text separately. */
     class DetailSection internal constructor(
-        val view: LinearLayout,
         val removeButton: Button,
         val scopeHint: TextView
     )
@@ -90,10 +75,6 @@ object VocabularyActions {
             contentDescription = "从生词本移除 $headword 的学习记录。$SCOPE_HINT"
         }
         val scopeHint = context.text(SCOPE_HINT, 13f, Paper.secondary)
-        val view = context.column().apply {
-            addView(removeButton, LinearLayout.LayoutParams(-1, -2))
-            addView(scopeHint, LinearLayout.LayoutParams(-1, -2))
-        }
-        return DetailSection(view, removeButton, scopeHint)
+        return DetailSection(removeButton, scopeHint)
     }
 }

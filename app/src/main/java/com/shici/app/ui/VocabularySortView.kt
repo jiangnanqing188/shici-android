@@ -47,7 +47,7 @@ class VocabularySortView(
     private val orderButton = context.button("") { }.apply {
         textSize = 14f
         gravity = Gravity.START or Gravity.CENTER_VERTICAL
-        background = context.shape(Paper.surface, 8)
+        background = context.pressable()
         setOnClickListener { anchor ->
             retireSortMenu()
             if (!anchor.isAttachedToWindow || !this@VocabularySortView.isAttachedToWindow) return@setOnClickListener
@@ -112,9 +112,12 @@ class VocabularySortView(
     private fun choose(value: VocabularySort) = setSort(value, notify = true)
 
     private fun render() {
-        orderButton.text = "${description(sort)} ▾"
+        orderButton.text = "${sort.label}优先"
+        orderButton.setPadding(context.dp(4), context.dp(6), context.dp(4), context.dp(6))
+        orderButton.setCompoundDrawablesRelative(null, null, context.paperIcon("DOWN", 16), null)
+        orderButton.compoundDrawablePadding = context.dp(4)
+        orderButton.setTextColor(Paper.secondary)
         orderButton.contentDescription = "排序：${description(sort)}，点按选择排序方式"
-        orderButton.setTextColor(Paper.green)
     }
 
     private fun description(sort: VocabularySort): String = when (sort) {

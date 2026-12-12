@@ -1,13 +1,7 @@
 package com.shici.app.ui
 
 import android.content.Context
-import android.graphics.Canvas
-import android.graphics.ColorFilter
-import android.graphics.Paint
-import android.graphics.Path
-import android.graphics.PixelFormat
 import android.graphics.Typeface
-import android.graphics.drawable.Drawable
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
@@ -43,7 +37,7 @@ class MainNavigation(
         buttons.forEach { (buttonId, button) ->
             val selected = buttonId == id ||
                 (buttonId == moreId && buttons[id] == null && secondary.any { it.id == id })
-            button.background = context.shape(if (selected) Paper.lightGreen else Paper.background, 10)
+            button.background = context.pressable(if (selected) Paper.lightGreen else Paper.navigation, 10)
             button.setTextColor(if (selected) Paper.green else Paper.secondary)
             button.setTypeface(Typeface.DEFAULT, if (selected) Typeface.BOLD else Typeface.NORMAL)
             button.isSelected = selected
@@ -57,7 +51,7 @@ class MainNavigation(
     private fun wideView(): View {
         val sidebar = context.column().apply {
             setPadding(context.dp(12), context.dp(20), context.dp(12), context.dp(12))
-            setBackgroundColor(Paper.background)
+            setBackgroundColor(Paper.navigation)
             layoutParams = LinearLayout.LayoutParams(context.dp(184), -1)
         }
         val brand = context.row().apply { gravity = Gravity.CENTER_VERTICAL }
@@ -76,7 +70,7 @@ class MainNavigation(
             main.space(8)
             main.addView(navButton(it), LinearLayout.LayoutParams(-1, -2))
         }
-        main.space(12)
+        main.divider()
         main.addView(context.text("工具", 13f, Paper.secondary))
         items.filter { it.id !in primaryIds && it.id != "TRANSLATION" && it.id != "GUIDE" }.forEach {
             main.addView(navButton(it), LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = context.dp(4) })
@@ -94,7 +88,7 @@ class MainNavigation(
     private fun compactView(): View = context.row().apply {
         gravity = Gravity.CENTER_VERTICAL
         setPadding(context.dp(4), context.dp(6), context.dp(4), context.dp(6))
-        setBackgroundColor(Paper.background)
+        setBackgroundColor(Paper.navigation)
         primaryIds.mapNotNull { id -> items.firstOrNull { it.id == id } }.forEach {
             val compactItem = if (it.id == "LOOKUP") it.copy(label = "划词") else it
             addView(navButton(compactItem), LinearLayout.LayoutParams(0, -2, 1f))
@@ -146,49 +140,9 @@ class MainNavigation(
         minHeight = context.dp(52)
         gravity = if (wide) Gravity.START or Gravity.CENTER_VERTICAL else Gravity.CENTER
         setPadding(context.dp(if (wide) 10 else 2), context.dp(8), context.dp(if (wide) 10 else 2), context.dp(8))
-        val icon = NavigationIcon(item.id).apply { setBounds(0, 0, context.dp(22), context.dp(22)) }
-        compoundDrawablePadding = context.dp(8)
+        val icon = context.paperIcon(item.id, 22)
+        compoundDrawablePadding = context.dp(if (wide) 10 else 4)
         if (wide) setCompoundDrawables(icon, null, null, null) else setCompoundDrawables(null, icon, null, null)
         buttons[item.id] = this
-    }
-
-    /** Small native line icons; no font glyph dependency, asset download or new UI framework. */
-    private class NavigationIcon(private val id: String) : Drawable() {
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Paper.secondary; style = Paint.Style.STROKE; strokeWidth = 1.8f
-            strokeCap = Paint.Cap.ROUND; strokeJoin = Paint.Join.ROUND
-        }
-        override fun draw(canvas: Canvas) {
-            val saved = canvas.save()
-            canvas.translate(bounds.left.toFloat(), bounds.top.toFloat())
-            canvas.scale(bounds.width() / 24f, bounds.height() / 24f)
-            when (id) {
-                "LOOKUP" -> { canvas.drawCircle(10f, 10f, 6.5f, paint); canvas.drawLine(15f, 15f, 21f, 21f, paint) }
-                "VOCABULARY" -> {
-                    val path = Path().apply {
-                        moveTo(12f, 5f); cubicTo(8f, 2f, 4f, 3f, 2f, 4f); lineTo(2f, 20f)
-                        cubicTo(6f, 18f, 9f, 19f, 12f, 21f); cubicTo(15f, 19f, 18f, 18f, 22f, 20f)
-                        lineTo(22f, 4f); cubicTo(18f, 2f, 15f, 3f, 12f, 5f); lineTo(12f, 21f)
-                    }
-                    canvas.drawPath(path, paint)
-                }
-                "STUDY" -> {
-                    canvas.drawRoundRect(3f, 4f, 21f, 22f, 2f, 2f, paint)
-                    canvas.drawLine(7f, 2f, 7f, 7f, paint); canvas.drawLine(17f, 2f, 17f, 7f, paint)
-                    val path = Path().apply { moveTo(7f, 14f); lineTo(11f, 18f); lineTo(17f, 11f) }
-                    canvas.drawPath(path, paint)
-                }
-                "SETTINGS" -> { canvas.drawCircle(12f, 12f, 7f, paint); canvas.drawCircle(12f, 12f, 2.5f, paint)
-                    for (i in 0..7) { canvas.save(); canvas.rotate(i * 45f, 12f, 12f); canvas.drawLine(12f, 2f, 12f, 5f, paint); canvas.restore() } }
-                "GUIDE" -> { canvas.drawCircle(12f, 12f, 9f, paint); canvas.drawLine(12f, 11f, 12f, 17f, paint); canvas.drawPoint(12f, 7f, paint) }
-                "TRANSLATION" -> { canvas.drawRoundRect(2f, 2f, 16f, 16f, 2f, 2f, paint); canvas.drawRoundRect(9f, 9f, 22f, 22f, 2f, 2f, paint) }
-                else -> for (x in listOf(3f, 14f)) for (y in listOf(3f, 14f)) canvas.drawRoundRect(x, y, x + 7f, y + 7f, 1f, 1f, paint)
-            }
-            canvas.restoreToCount(saved)
-        }
-        override fun setTint(tintColor: Int) { paint.color = tintColor; invalidateSelf() }
-        override fun setAlpha(alpha: Int) { paint.alpha = alpha; invalidateSelf() }
-        override fun setColorFilter(colorFilter: ColorFilter?) { paint.colorFilter = colorFilter; invalidateSelf() }
-        @Suppress("DEPRECATION") override fun getOpacity(): Int = PixelFormat.TRANSLUCENT
     }
 }

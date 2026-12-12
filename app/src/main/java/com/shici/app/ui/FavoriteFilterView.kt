@@ -1,7 +1,8 @@
 package com.shici.app.ui
 
 import android.content.Context
-import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.LayerDrawable
 import android.os.Parcel
 import android.os.Parcelable
 import android.util.AttributeSet
@@ -42,12 +43,11 @@ class FavoriteFilterView @JvmOverloads constructor(
     init {
         orientation = HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
-        setPadding(context.dp(4), context.dp(4), context.dp(4), context.dp(4))
         contentDescription = "生词筛选：全部或仅收藏"
-        addView(allButton, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f).apply {
-            marginEnd = context.dp(8)
+        addView(allButton, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT).apply {
+            marginEnd = context.dp(12)
         })
-        addView(favoritesButton, LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f))
+        addView(favoritesButton, LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT))
         render()
     }
 
@@ -72,8 +72,16 @@ class FavoriteFilterView @JvmOverloads constructor(
     }
 
     private fun style(button: Button, selected: Boolean) {
-        button.setTextColor(if (selected) Color.WHITE else Paper.green)
-        button.background = context.shape(if (selected) Paper.green else Paper.lightGreen, 8)
+        button.setTextColor(if (selected) Paper.green else Paper.secondary)
+        button.setTypeface(Typeface.DEFAULT, if (selected) Typeface.BOLD else Typeface.NORMAL)
+        button.setPadding(context.dp(6), context.dp(6), context.dp(6), context.dp(6))
+        val touch = context.pressable()
+        button.background = if (selected) {
+            LayerDrawable(arrayOf(touch, context.shape(Paper.green, 2))).apply {
+                setLayerHeight(1, context.dp(3))
+                setLayerGravity(1, Gravity.BOTTOM or Gravity.FILL_HORIZONTAL)
+            }
+        } else touch
         button.isSelected = selected
     }
 

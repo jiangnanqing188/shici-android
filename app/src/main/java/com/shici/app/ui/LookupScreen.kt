@@ -3,6 +3,7 @@ package com.shici.app.ui
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -76,7 +77,7 @@ class LookupScreen(
         card.addView(context.text("手动查词", 20f, bold = true))
         card.space(4)
 
-        input = context.inputField("例如 evidence、quantum", true)
+        input = context.inputField("输入英文单词", true)
         input.isSaveEnabled = false // The Activity owns exact draft persistence, not view state.
         // Restore the draft before the watcher is attached so restoring never looks like a user edit
         // and can never be mistaken for a query.
@@ -96,39 +97,55 @@ class LookupScreen(
                 false
             }
         }
+        val editor = context.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setAddStatesFromChildren(true)
+            background = context.fieldBackground()
+        }
+        input.background = null
+        input.typeface = android.graphics.Typeface.SERIF
+        input.textSize = 19f
+        input.setCompoundDrawablesRelative(context.paperIcon("LOOKUP"), null, null, null)
+        input.compoundDrawablePadding = context.dp(8)
+        editor.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
+        val clear = context.button("清空") {
+            input.setText("")
+            input.setSelection(0)
+        }.apply {
+            background = context.pressable()
+            textSize = 14f
+            contentDescription = "清空输入，不查询"
+            visibility = if (initialText.isEmpty()) View.GONE else View.VISIBLE
+        }
+        editor.addView(clear, LinearLayout.LayoutParams(-2, -2))
         input.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                clear.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
                 onTextChanged(s?.toString() ?: "")
             }
 
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        val editorRow = context.row().apply { gravity = android.view.Gravity.CENTER_VERTICAL }
-        editorRow.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
-        val clear = context.button("清空") {
-            // Clearing only empties the field. The text watcher forwards the empty draft, and no
-            // lookup, record or query count is created here.
-            input.setText("")
-            input.setSelection(0)
-        }.apply {
-            textSize = 14f
-            contentDescription = "清空输入，不查询"
+        val query = context.button("查询") { submit() }.apply {
+            background = context.pressable(Paper.lightGreen)
+            setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD)
         }
-        editorRow.addView(clear, LinearLayout.LayoutParams(-2, -2).apply { marginStart = context.dp(6) })
-        val query = context.button("查询") { submit() }
         if (inlineActions) {
-            editorRow.addView(query, LinearLayout.LayoutParams(-2, -2).apply { marginStart = context.dp(6) })
-        }
-        card.addView(editorRow, LinearLayout.LayoutParams(-1, -2))
-        if (!inlineActions) {
+            val controls = context.row().apply { gravity = Gravity.CENTER_VERTICAL }
+            controls.addView(editor, LinearLayout.LayoutParams(0, -2, 1f))
+            controls.addView(query, LinearLayout.LayoutParams(context.dp(112), -1).apply {
+                marginStart = context.dp(12)
+            })
+            card.addView(controls)
+        } else {
+            card.addView(editor)
             card.space(8)
-            card.addView(query, LinearLayout.LayoutParams(-1, -2))
+            card.addView(query)
         }
-        card.space(4)
-        // Kept visible next to the primary action: a query is a real recording action.
-        card.addView(context.text("查询会收录到生词本。", 15f, Paper.secondary))
+        card.space(10)
+        card.addView(context.text("查到的词会收入生词本。有多个候选时，选定后才收录。", 15f, Paper.secondary))
         card.addView(dictionaryStatusHost)
         content.addView(card)
         content.space(12)
@@ -142,34 +159,9 @@ class LookupScreen(
         content.addView(
             context.helpDisclosure("查词说明与补词") {
                 addView(context.button("添加/补词") { onOpenPersonalEntry() })
-                addView(
-                    context.text(
-                        "未知词或未收录词形不生成释义，也不新增记录。词形按本机词库已有词条解释；没有对应词条时按未知词处理。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "需要补充词义时，可从结果卡在本机新增词义，或到“添加/补词”页补充个人词性和释义；保存词义不产生查询次数、生词或复习反馈，只有明确的“查询”才收录。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "查词结果中的“补充/编辑词义”仍可原地使用；需要完整页面时，结果卡也提供“在补词页编辑/新增”。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "查词无需悬浮窗或屏幕捕获权限；只在点击“查询”或键盘搜索时发生。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
+                addView(context.text("手动查词不需要悬浮窗或屏幕捕获权限。点“查询”或按键盘搜索键才会查词。", 15f, Paper.secondary))
+                addView(context.text("原词条与词形原型分别显示。未查到的词不生成释义，也不新增记录。", 15f, Paper.secondary))
+                addView(context.text("可在结果卡补充或编辑词义，也可到“添加/补词”页修改。保存词义不增加查询次数，不加入生词本，也不计复习反馈。", 15f, Paper.secondary))
             }
         )
 
