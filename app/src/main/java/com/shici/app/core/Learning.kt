@@ -31,7 +31,11 @@ data class LearnedWord(
      * queries were all revoked is retained in `words` but is not an active favourite.
      */
     val favorite: Boolean = false
-)
+) {
+    /** UI filtering and export reads search the same four displayed fields. The caller trims once. */
+    fun matchesSearch(query: String): Boolean = query.isEmpty() || entry.headword.contains(query, true) ||
+        entry.meaning.contains(query, true) || lastForm.contains(query, true) || note.contains(query, true)
+}
 
 data class LearningStats(
     val totalQueries: Int,
