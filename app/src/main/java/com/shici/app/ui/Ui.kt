@@ -1,9 +1,12 @@
 package com.shici.app.ui
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.RippleDrawable
+import android.graphics.drawable.StateListDrawable
 import android.view.Gravity
 import android.view.View
 import android.widget.*
@@ -11,8 +14,12 @@ import android.widget.*
 object Paper {
     val background = Color.rgb(246, 245, 240)
     val surface = Color.WHITE
+    val navigation = Color.rgb(250, 250, 246)
+    val field = Color.rgb(249, 251, 248)
+    val warningSurface = Color.rgb(252, 246, 232)
+    val errorSurface = Color.rgb(253, 241, 237)
     val ink = Color.rgb(36, 47, 44)
-    val secondary = Color.rgb(104, 115, 109)
+    val secondary = Color.rgb(88, 105, 97)
     val green = Color.rgb(39, 101, 82)
     val lightGreen = Color.rgb(231, 240, 235)
     val line = Color.rgb(223, 228, 220)
@@ -33,17 +40,37 @@ fun Context.shape(color: Int, radius: Int = 16, border: Boolean = false) = Gradi
     setColor(color); cornerRadius = dp(radius).toFloat()
     if (border) setStroke(dp(1), Paper.line)
 }
+
+internal fun Context.pressable(color: Int = Color.TRANSPARENT, radius: Int = 10, border: Boolean = false) =
+    RippleDrawable(ColorStateList.valueOf(if (color == Paper.green) 0x40FFFFFF else 0x30276552),
+        shape(color, radius, border), shape(Color.WHITE, radius))
+
+internal fun Context.fieldBackground() = StateListDrawable().apply {
+    addState(intArrayOf(android.R.attr.state_focused), shape(Paper.surface, 10).apply {
+        setStroke(dp(2), Paper.green)
+    })
+    addState(intArrayOf(), shape(Paper.field, 10, true))
+}
+
+internal fun Context.headword(value: String, size: Float) = text(value, size, Paper.ink).apply {
+    setTypeface(Typeface.SERIF, Typeface.BOLD)
+}
+
 fun Context.button(label: String, primary: Boolean = false, action: () -> Unit): Button = Button(this).apply {
     text = label; textSize = 16f; isAllCaps = false; minHeight = dp(48)
-    minWidth = 0; minimumWidth = 0
-    setTextColor(if (primary) Color.WHITE else Paper.green)
-    background = shape(if (primary) Paper.green else Paper.surface, 12, border = !primary)
+    minWidth = dp(48); minimumWidth = dp(48)
+    stateListAnimator = null; elevation = 0f; backgroundTintList = null
+    setTextColor(ColorStateList(
+        arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
+        intArrayOf(if (primary) 0x99FFFFFF.toInt() else 0x99276552.toInt(), if (primary) Color.WHITE else Paper.green)
+    ))
+    background = pressable(if (primary) Paper.green else Paper.surface, border = !primary)
     setPadding(dp(12), dp(8), dp(12), dp(8))
     setOnClickListener { action() }
 }
 fun LinearLayout.space(height: Int = 16) { addView(View(context), LinearLayout.LayoutParams(1, context.dp(height))) }
-fun LinearLayout.divider() { addView(View(context).apply { setBackgroundColor(Paper.line) },
-    LinearLayout.LayoutParams(-1, context.dp(1)).apply { topMargin = context.dp(12); bottomMargin = context.dp(12) }) }
+fun LinearLayout.divider(spacing: Int = 12) { addView(View(context).apply { setBackgroundColor(Paper.line) },
+    LinearLayout.LayoutParams(-1, context.dp(1)).apply { topMargin = context.dp(spacing); bottomMargin = context.dp(spacing) }) }
 
 fun Context.badge(label: String): TextView = text(label, 16f, Paper.green).apply {
     setPadding(dp(12), dp(4), dp(12), dp(4)); background = shape(Paper.lightGreen, 8)
@@ -51,7 +78,8 @@ fun Context.badge(label: String): TextView = text(label, 16f, Paper.green).apply
 fun Context.inputField(hintText: String, singleLine: Boolean = false): EditText = EditText(this).apply {
     hint = hintText; textSize = 16f; setTextColor(Paper.ink); setHintTextColor(Paper.secondary)
     setSingleLine(singleLine); minHeight = dp(48)
-    setPadding(dp(12), dp(12), dp(12), dp(12)); background = shape(Paper.surface, 8, true)
+    background = fieldBackground()
+    setPadding(dp(12), dp(12), dp(12), dp(12))
 }
 fun Context.pair(first: View, second: View, horizontal: Boolean, gap: Int = 16): LinearLayout =
     (if (horizontal) row() else column()).apply {
@@ -99,26 +127,27 @@ fun Context.stackedActions(widthDp: Int = resources.configuration.screenWidthDp)
  * only add static views; it must not depend on an Activity or start asynchronous work.
  */
 fun Context.helpDisclosure(title: String, buildContent: LinearLayout.() -> Unit): View {
-    val container = column()
-    val body = column().apply { visibility = View.GONE }
+    val container = column().apply { background = shape(Paper.surface, 12, true) }
+    val body = column().apply {
+        visibility = View.GONE
+        setPadding(dp(16), 0, dp(16), dp(12))
+    }
     body.buildContent()
-
-    val toggle = Button(this).apply {
-        isAllCaps = false
-        textSize = 16f
-        minHeight = dp(48)
+    val toggle = button(title) {}.apply {
         gravity = Gravity.START or Gravity.CENTER_VERTICAL
-        setTextColor(Paper.green)
-        background = shape(Paper.background, 12, true)
-        setPadding(dp(12), dp(8), dp(12), dp(8))
-        text = "$title ▾"
-        contentDescription = "$title，当前已收起，点按展开"
-        setOnClickListener {
-            val expand = body.visibility != View.VISIBLE
-            body.visibility = if (expand) View.VISIBLE else View.GONE
-            text = "$title ${if (expand) "▴" else "▾"}"
-            contentDescription = "$title，当前${if (expand) "已展开，点按收起" else "已收起，点按展开"}"
+        setTextColor(Paper.ink)
+        setTypeface(Typeface.DEFAULT, Typeface.BOLD)
+        background = pressable(radius = 12)
+        setPadding(dp(14), dp(10), dp(14), dp(10))
+        compoundDrawablePadding = dp(8)
+        fun showExpanded(expanded: Boolean) {
+            body.visibility = if (expanded) View.VISIBLE else View.GONE
+            setCompoundDrawablesRelative(paperIcon("GUIDE", 18, Paper.green), null,
+                paperIcon(if (expanded) "UP" else "DOWN", 18), null)
+            contentDescription = "$title，当前${if (expanded) "已展开，点按收起" else "已收起，点按展开"}"
         }
+        showExpanded(false)
+        setOnClickListener { showExpanded(body.visibility != View.VISIBLE) }
     }
 
     container.addView(toggle, LinearLayout.LayoutParams(-1, -2))

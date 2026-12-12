@@ -3,6 +3,7 @@ package com.shici.app.ui
 import android.content.Context
 import android.text.Editable
 import android.text.TextWatcher
+import android.view.Gravity
 import android.view.KeyEvent
 import android.view.View
 import android.view.inputmethod.EditorInfo
@@ -57,8 +58,7 @@ class LookupScreen(
         content.addView(context.text("查词", 28f, bold = true))
         content.space(12)
 
-        // Order is deliberate: title, input, the two main actions, then only the two short boundary
-        // lines a user needs before acting. Everything explanatory is folded below.
+        // Order is deliberate: title, editor, primary query, then the recording rule. Everything explanatory is folded below.
         val card = context.column().apply {
             setPadding(context.dp(16), context.dp(16), context.dp(16), context.dp(16))
             background = context.shape(Paper.surface, border = true)
@@ -86,70 +86,69 @@ class LookupScreen(
                 false
             }
         }
+        val editor = context.row().apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setAddStatesFromChildren(true)
+            background = context.fieldBackground()
+        }
+        input.background = null
+        input.typeface = android.graphics.Typeface.SERIF
+        input.textSize = 19f
+        input.setCompoundDrawablesRelative(context.paperIcon("LOOKUP"), null, null, null)
+        input.compoundDrawablePadding = context.dp(8)
+        editor.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
+        val clear = context.button("清空") {
+            input.setText("")
+            input.setSelection(0)
+        }.apply {
+            background = context.pressable()
+            textSize = 14f
+            contentDescription = "清空输入，不查询"
+            visibility = if (initialText.isEmpty()) View.GONE else View.VISIBLE
+        }
+        editor.addView(clear, LinearLayout.LayoutParams(-2, -2))
         input.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                clear.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
                 onTextChanged(s?.toString() ?: "")
             }
 
             override fun afterTextChanged(s: Editable?) {}
         })
 
-        card.addView(input)
-        card.space(8)
-        val query = context.button("查询", true) { submit() }
-        val clear = context.button("清空") {
-            // Clear only changes the draft; it does not query or create a record.
-            input.setText("")
-            input.setSelection(0)
-        }
-        val stack = context.resources.configuration.fontScale >= PaperLayout.LARGE_FONT_SCALE ||
-            context.resources.configuration.screenWidthDp < 360
-        card.addView(context.pair(query, clear, horizontal = !stack, gap = 8),
-            LinearLayout.LayoutParams(-1, -2))
-        card.space(4)
-        // Kept visible next to the primary action: a query is a real recording action.
-        card.addView(context.text("查询会收录到生词本。", 15f, Paper.secondary))
+        card.addView(editor, LinearLayout.LayoutParams(-1, -2))
+        card.space(10)
+        card.addView(context.button("查询", true) { submit() }, LinearLayout.LayoutParams(-1, -2))
+        card.space(10)
+        card.addView(context.text("查到的词会收入生词本。有多个候选时，选定后才收录。", 15f, Paper.secondary))
         card.addView(dictionaryStatusHost)
         content.addView(card)
         content.space(12)
 
         // Secondary maintenance stays a quiet entry, not another equally prominent form card.
-        content.addView(context.button("添加 / 补充词义") { onOpenPersonalEntry() })
-        content.addView(context.text("仅保存词义，不加入生词本。", 14f, Paper.secondary))
+        content.addView(context.column().apply {
+            background = context.pressable(Paper.surface, 12, true)
+            setPadding(context.dp(16), context.dp(10), context.dp(16), context.dp(10))
+            addView(context.text("添加 / 补充词义", 16f, bold = true).apply {
+                setCompoundDrawablesRelative(context.paperIcon("PERSONAL_ENTRY", 18, Paper.green), null,
+                    context.paperIcon("NEXT", 18), null)
+                compoundDrawablePadding = context.dp(8)
+            })
+            addView(context.text("只保存词义，不加入生词本。", 14f, Paper.secondary).apply {
+                setPaddingRelative(context.dp(26), 0, 0, context.dp(4))
+            })
+            isFocusable = true
+            setOnClickListener { onOpenPersonalEntry() }
+        })
         content.space(12)
 
         // Full unknown-word / inflection / provenance / recording rules stay available but folded.
         content.addView(
             context.helpDisclosure("查词说明") {
-                addView(
-                    context.text(
-                        "原词条与词形原型分别显示；存在多个候选时先选择词义，选择前不收录。未知词或未收录词形不生成释义，也不新增记录。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "需要补充词义时，可从结果卡在本机新增词义，或到“添加/补词”页补充个人词性和释义；保存词义不产生查询次数、生词或复习反馈，只有明确的“查询”才收录。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "查词结果中的“补充/编辑词义”仍可原地使用；需要完整页面时，结果卡也提供“在补词页编辑/新增”。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
-                addView(
-                    context.text(
-                        "查词无需悬浮窗或屏幕捕获权限；只在点击“查询”或键盘搜索时发生。",
-                        15f,
-                        Paper.secondary
-                    )
-                )
+                addView(context.text("手动查词不需要悬浮窗或屏幕捕获权限。点“查询”或按键盘搜索键才会查词。", 15f, Paper.secondary))
+                addView(context.text("原词条与词形原型分别显示。未查到的词不生成释义，也不新增记录。", 15f, Paper.secondary))
+                addView(context.text("可在结果卡补充或编辑词义，也可到“添加/补词”页修改。保存词义不增加查询次数，不加入生词本，也不计复习反馈。", 15f, Paper.secondary))
             }
         )
 

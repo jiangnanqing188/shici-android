@@ -72,9 +72,13 @@ class VocabularySortView(
     private fun choose(value: VocabularySort) = setSort(value, notify = true)
 
     private fun render() {
-        sortButton.text = "${description(sort)} ▾"
+        sortButton.text = "${sort.label}优先"
+        sortButton.setPadding(context.dp(4), context.dp(6), context.dp(4), context.dp(6))
+        sortButton.setCompoundDrawablesRelative(null, null, context.paperIcon("DOWN", 16), null)
+        sortButton.compoundDrawablePadding = context.dp(4)
+        sortButton.setTextColor(Paper.secondary)
         sortButton.contentDescription = "排序：${description(sort)}，点按选择"
-        sortButton.background = context.shape(Paper.background, 10)
+        sortButton.background = context.pressable()
     }
 
     private fun description(sort: VocabularySort): String = when (sort) {

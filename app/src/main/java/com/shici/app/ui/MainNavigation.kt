@@ -45,8 +45,9 @@ class MainNavigation(
         val visibleId = if (compact && id !in primaryIds) moreId else id
         buttons.forEach { (buttonId, button) ->
             val selected = buttonId == visibleId
-            button.background = context.shape(if (selected) Paper.lightGreen else Paper.background, 12)
-            button.setTypeface(button.typeface, if (selected) Typeface.BOLD else Typeface.NORMAL)
+            button.background = context.pressable(if (selected) Paper.lightGreen else Paper.navigation, 10)
+            button.setTypeface(Typeface.DEFAULT, if (selected) Typeface.BOLD else Typeface.NORMAL)
+            button.compoundDrawables.filterNotNull().forEach { it.setTint(if (selected) Paper.green else Paper.secondary) }
             button.setTextColor(if (selected) Paper.green else Paper.secondary)
             button.isSelected = selected
         }
@@ -55,7 +56,7 @@ class MainNavigation(
     private fun compactView(items: List<Item>, settings: Item): View {
         val destinations = items + settings
         val secondary = destinations.filter { it.id !in primaryIds }
-        val wrapper = context.column().apply { setBackgroundColor(Paper.background) }
+        val wrapper = context.column().apply { setBackgroundColor(Paper.navigation) }
         wrapper.addView(separator(), LinearLayout.LayoutParams(-1, context.dp(1)))
         val row = context.row().apply {
             gravity = Gravity.CENTER_VERTICAL
@@ -103,7 +104,7 @@ class MainNavigation(
 
     private fun wideView(items: List<Item>, settings: Item): View {
         val sidebar = context.column().apply {
-            setBackgroundColor(Paper.background)
+            setBackgroundColor(Paper.navigation)
             setPadding(context.dp(16), context.dp(20), context.dp(16), context.dp(16))
             layoutParams = LinearLayout.LayoutParams(context.dp(216), ViewGroup.LayoutParams.MATCH_PARENT)
         }
@@ -133,20 +134,10 @@ class MainNavigation(
         minHeight = context.dp(52)
         setPadding(context.dp(4), context.dp(8), context.dp(4), context.dp(8))
         contentDescription = "打开${item.label}页"
-        if (compact) {
-            val icon = when (item.id) {
-                "LOOKUP" -> android.R.drawable.ic_menu_search
-                "VOCABULARY" -> android.R.drawable.ic_menu_agenda
-                "STUDY" -> android.R.drawable.ic_menu_today
-                else -> android.R.drawable.ic_menu_more
-            }
-            val drawable = context.getDrawable(icon)?.mutate()?.apply {
-                setTint(Paper.green)
-                setBounds(0, 0, context.dp(22), context.dp(22))
-            }
-            setCompoundDrawables(null, drawable, null, null)
-            compoundDrawablePadding = context.dp(4)
-        }
+        gravity = if (compact) Gravity.CENTER else Gravity.START or Gravity.CENTER_VERTICAL
+        val icon = context.paperIcon(item.id, 22)
+        compoundDrawablePadding = context.dp(if (compact) 4 else 10)
+        if (compact) setCompoundDrawables(null, icon, null, null) else setCompoundDrawables(icon, null, null, null)
         buttons[item.id] = this
     }
 

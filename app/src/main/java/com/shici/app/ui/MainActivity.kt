@@ -266,7 +266,7 @@ class MainActivity : Activity() {
     private val backupExportSession = LearningBackupExportSession()
     private val restoreSession = LearningRestoreSession()
     // One persistent study surface so an in-flight feedback commit is not orphaned by a tab switch.
-    private val studyScreenDelegate = lazy { StudyScreen(app, this, { render() }, { toast(it) }) }
+    private val studyScreenDelegate = lazy { StudyScreen(app, this, { render() }, { toast(it) }, splitContent) }
     private val studyScreen by studyScreenDelegate
     private enum class BackupPicker(val stateKey: String) {
         IMPORT("backup_import_requests"), EXPORT("backup_create_requests"),
@@ -1212,8 +1212,8 @@ class MainActivity : Activity() {
         val header = row().apply { gravity = Gravity.CENTER_VERTICAL }
         header.addView(text("生词本", 28f, bold = true),
             LinearLayout.LayoutParams(-2, -2).apply { marginEnd = dp(12) })
-        val countView = text(vocabularyCountText(), 15f, Paper.secondary).apply {
-            gravity = Gravity.CENTER_VERTICAL
+        val countView = text(vocabularyCountText(), 14f, Paper.secondary).apply {
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
         }
         vocabularyCountView = countView
         header.addView(countView, LinearLayout.LayoutParams(0, -2, 1f))
@@ -1239,7 +1239,12 @@ class MainActivity : Activity() {
         val selectionCard = vocabularySelectionPanel()
         selectionCard.visibility = if (vocabularyManaging) View.VISIBLE else View.GONE
         selectionPanel = selectionCard
-        val input = inputField("搜索单词、释义或笔记", true).apply { setText(search) }
+        val input = inputField("搜索单词、释义或笔记", true).apply {
+            setText(search)
+            textSize = 15f
+            setCompoundDrawablesRelative(paperIcon("LOOKUP", 18), null, null, null)
+            compoundDrawablePadding = dp(8)
+        }
         // Fixed top: the title/count line, then the one search line — those are the key operations,
         // so they never scroll away at any width or font scale. Everything below — the
         // filter/sort/manage strip, the manage panel and the word list — shares one scroll, so a
@@ -1248,7 +1253,6 @@ class MainActivity : Activity() {
         searchList = rowList
         val scrolledList = column()
         scrolledList.addView(toolbar)
-        scrolledList.space(8)
         scrolledList.addView(selectionCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(8) })
         scrolledList.addView(rowList)
         body.addView(header); body.space(8)
@@ -1496,14 +1500,26 @@ class MainActivity : Activity() {
             ).apply { setPadding(0, dp(16), 0, dp(8)) }
         )
         if (pageCount > 1) addVocabularyPager(pageIndex, pageCount, list.size, start, end)
+        // Resolve the highlighted row and the detail together, including the very first render.
+        // A preserved editor owns its original key; an explicit removal must never fall back.
+        val keptDetail = inlineDetail.takeIf { preserveDetail && explicitSelection == null }
+        val selected = when {
+            detailPanel == null || keptDetail != null -> null
+            explicitSelection != null -> list.firstOrNull { it.entry.key == explicitSelection.entry.key }
+            else -> list.firstOrNull { it.entry.key == selectedKey } ?: list.getOrNull(start)
+        }
+        val highlightedKey = keptDetail?.key ?: selected?.entry?.key
         for (index in start until end) {
             val word = list[index]
             searchList?.addView(vocabularyRow(word) {
                 openVocabularySnapshot(word.entry.key)
             }.apply {
-                if (splitContent && selectedKey == word.entry.key) background = shape(Paper.lightGreen, 8)
+                if (highlightedKey == word.entry.key) {
+                    isSelected = true
+                    background = shape(Paper.lightGreen, 10)
+                }
             })
-            searchList?.divider()
+            if (index + 1 < end) searchList?.divider(2)
         }
         if (pageCount > 1) addVocabularyPager(pageIndex, pageCount, list.size, start, end)
         if (hasLearningSnapshot) restoredVocabularyScroll?.let { position ->
@@ -1512,22 +1528,16 @@ class MainActivity : Activity() {
             scroll?.post { if (vocabularyScroll === scroll && vocabularyPage == pageIndex) scroll.scrollTo(0, position) }
         }
         detailPanel?.let { detail ->
-            if (preserveDetail && explicitSelection == null && inlineDetail != null) {
-                inlineDetail?.update(words.firstOrNull { it.entry.key == inlineDetail?.key })
+            if (keptDetail != null) {
+                keptDetail.update(words.firstOrNull { it.entry.key == keptDetail.key })
                 return@let
             }
             inlineDetail?.let { closeDeleteFlowFor(it) }
             inlineDetail = null
             detail.removeAllViews()
-            // An explicit action resolves only its own exact key; it never falls back to the
-            // current/global selection, so the remove flow cannot bind a different word.
-            val selected = if (explicitSelection != null)
-                list.firstOrNull { it.entry.key == explicitSelection.entry.key }
-            else list.firstOrNull { it.entry.key == selectedKey } ?: list.firstOrNull()
             if (selected == null) detail.addView(text("选择一个生词，查看释义和记录", 18f, Paper.secondary))
             else {
                 selectedKey = selected.entry.key
-                detail.addView(text("生词详情", 18f, bold = true)); detail.space(12)
                 val card = panel(); detail.addView(card); inlineDetail = wordDetail(card, selected, wordsCredential, wordsVersion)
             }
         }
@@ -1569,23 +1579,20 @@ class MainActivity : Activity() {
         vocabularyCountView?.text = vocabularyCountText()
     }
     /**
-     * One compact vocabulary row: the word, a one-line meaning, a light query/time line and the
+     * One compact vocabulary row: the word, a short meaning, a light query/time line and the
      * favorite state; the whole row opens the detail. In the explicit "管理与导出" state a leading
      * checkbox edits only the in-memory export allow-list (never the database). Every destructive or
      * favorite action stays in the row menu, which only invokes the existing exact-key flows
      * ([toggleListFavorite] and [openListRemoval] → scope chooser + second confirmation).
      */
     private fun vocabularyRow(word: LearnedWord, action: () -> Unit): View {
-        // Layout only: in a phone-width window (or with enlarged text) the word text keeps the full
-        // row width and the checkbox/overflow actions move to a second line, so a long headword or
-        // a long meaning line is never squeezed into a narrow middle column. The wide row is
-        // unchanged. Every control keeps its original binding, closed-over snapshot and menu flow.
         val stacked = resources.configuration.fontScale >= PaperLayout.LARGE_FONT_SCALE || contentWidthDp < 300
         val container = (if (stacked) column() else row()).apply {
             if (!stacked) gravity = Gravity.CENTER_VERTICAL
             minimumHeight = dp(64)
         }
         val check = if (vocabularyManaging) CheckBox(this).apply {
+            minWidth = dp(48); minHeight = dp(48)
             // The default scope is "all current results", so under that intent every visible
             // row really is in scope and is shown checked. Nothing is written by rendering it.
             isChecked = !exportSelectionExplicit || word.entry.key in exportSelection
@@ -1606,77 +1613,60 @@ class MainActivity : Activity() {
                 updateExportButton()
             }
         } else null
-        // Light, glanceable metadata only: how often and how recently it was looked up, plus a star
-        // when it is favorited. An unstarred word says nothing rather than adding a second marker;
-        // mastery, full timestamps and provenance stay in the detail.
-        val meta = buildList {
-            add("${word.queryCount} 次")
-            add(compactTime(word.lastAt))
-            if (word.favorite) add("已收藏")
-        }.joinToString(" · ")
+        val meta = "${word.queryCount} 次查询 · ${compactTime(word.lastAt)}"
         val body = column().apply {
-            setPadding(dp(4), dp(8), dp(4), dp(8)); isClickable = true; isFocusable = true
-            addView(text(word.entry.headword, 21f, bold = true).apply {
-                typeface = Typeface.create("serif", Typeface.BOLD)
+            background = pressable()
+            setPadding(dp(8), dp(8), dp(4), dp(8))
+            isFocusable = true
+            addView(headword(word.entry.headword, 21f).apply {
+                setPadding(0, 0, 0, dp(2))
+                if (word.favorite) append(android.text.SpannableString("  ★").apply {
+                    val flags = android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    setSpan(android.text.style.ForegroundColorSpan(Paper.warning), 0, length, flags)
+                    setSpan(android.text.style.RelativeSizeSpan(0.72f), 0, length, flags)
+                })
             })
-            addView(text("${word.entry.partOfSpeech} ${word.entry.meaning.lineSequence().firstOrNull().orEmpty()}", 15f, Paper.secondary).apply {
-                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+            addView(text("${word.entry.partOfSpeech} ${word.entry.meaning.lineSequence().firstOrNull().orEmpty()}", 15f).apply {
+                setPadding(0, 0, 0, dp(2))
+                maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
             })
-            addView(text(meta, 13f, if (word.favorite) Paper.warning else Paper.secondary))
+            addView(text(meta, 13f, Paper.secondary).apply { setPadding(0, 0, 0, 0) })
             setOnClickListener { action() }
             contentDescription = "${word.entry.headword}，${word.entry.partOfSpeech} ${word.entry.meaning}，" +
                 "$meta，${if (word.favorite) "已收藏" else "未收藏"}，点按查看详情"
         }
-        // One 48dp overflow entry per row; removal and favorite stay discoverable without a row of
-        // large buttons or a repeated explanation.
-        val more = Button(this).apply {
-            text = "⋮"
-            textSize = 20f
-            isAllCaps = false
-            minWidth = dp(48); minHeight = dp(48)
-            setTextColor(Paper.secondary)
-            background = shape(Paper.surface, 8)
-            setPadding(0, dp(8), 0, dp(8))
-            minimumWidth = dp(48)
-            contentDescription = "更多操作 ${word.entry.headword}"
+        val more = ImageButton(this).apply {
+            setImageDrawable(paperIcon("ACTIONS"))
+            background = pressable()
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+            contentDescription = "更多操作 ${word.entry.headword}，收藏或移除"
             setOnClickListener { showVocabularyRowMenu(this, word) }
         }
-        val favorite = button(if (word.favorite) "★" else "☆") { toggleListFavorite(word) }.apply {
-            textSize = 23f
-            setPadding(0, dp(8), 0, dp(8))
-            minWidth = dp(48); minimumWidth = dp(48)
-            setTextColor(if (word.favorite) Paper.green else Paper.secondary)
-            background = shape(Paper.surface, 8)
-            contentDescription = "${if (word.favorite) "取消收藏" else "收藏"} ${word.entry.headword}"
-        }
         if (stacked) {
-            // Text first with the whole width, then one action line: the checkbox keeps its
-            // explicit export-selection semantics and the overflow menu keeps its exact flows.
             container.addView(body, LinearLayout.LayoutParams(-1, -2))
-            val actions = row().apply { gravity = Gravity.CENTER_VERTICAL }
-            if (check != null) {
-                actions.addView(check, LinearLayout.LayoutParams(0, -2, 1f))
-            } else {
-                actions.addView(View(this), LinearLayout.LayoutParams(0, -2, 1f))
-            }
-            actions.addView(favorite, LinearLayout.LayoutParams(dp(48), -2))
-            actions.addView(more, LinearLayout.LayoutParams(dp(48), -2))
-            container.addView(actions, LinearLayout.LayoutParams(-1, -2))
+            container.addView(row().apply {
+                gravity = Gravity.END or Gravity.CENTER_VERTICAL
+                if (check != null) addView(check, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(more, LinearLayout.LayoutParams(dp(48), dp(48)))
+            })
         } else {
             if (check != null) container.addView(check)
             container.addView(body, LinearLayout.LayoutParams(0, -2, 1f))
-            container.addView(favorite, LinearLayout.LayoutParams(dp(48), -2))
-            container.addView(more, LinearLayout.LayoutParams(dp(48), -2))
+            container.addView(more, LinearLayout.LayoutParams(dp(48), dp(48)))
         }
         return container
     }
     /** Row menu: only the existing exact flows, chosen per row; it never deletes or edits by itself. */
     private fun showVocabularyRowMenu(anchor: View, word: LearnedWord) {
         if (page != MainPage.VOCABULARY || !foreground || isFinishing || isDestroyed) return
+        if (!anchor.isAttachedToWindow) return
         val menu = PopupMenu(this, anchor)
         menu.menu.add(0, MENU_FAVORITE, 0, if (word.favorite) "取消收藏" else "收藏")
         menu.menu.add(0, MENU_REMOVE, 1, "从生词本移除…")
         menu.setOnMenuItemClickListener { item ->
+            if (!anchor.isAttachedToWindow || page != MainPage.VOCABULARY || !foreground) {
+                return@setOnMenuItemClickListener false
+            }
             when (item.itemId) {
                 MENU_FAVORITE -> toggleListFavorite(word)
                 MENU_REMOVE -> openListRemoval(word.entry.key)
@@ -2326,7 +2316,7 @@ class MainActivity : Activity() {
         }
 
         private fun renderStar() {
-            star.text = if (savedFavorite) "★ 已收藏（点击取消）" else "☆ 收藏"
+            star.text = if (savedFavorite) "★ 已收藏" else "☆ 收藏"
             star.contentDescription =
                 if (savedFavorite) "取消收藏 $key" else "收藏 $key"
             star.setTextColor(if (savedFavorite) Paper.warning else Paper.green)
@@ -2358,11 +2348,27 @@ class MainActivity : Activity() {
     private fun wordDetail(content: LinearLayout, word: LearnedWord, deletionCredential: Long, snapshotVersion: Long, close: (() -> Unit)? = null): WordDetailBinding {
         val detailWidth = if (close != null) minOf(resources.configuration.screenWidthDp - 32, 640)
             else (contentWidthDp * 0.56f).toInt() - 24
-        content.addView(text(word.entry.headword, 30f, bold = true).apply { typeface = Typeface.create("serif", Typeface.BOLD) })
+        val inline = inlineAt(detailWidth - 48)
+        val star = button(if (word.favorite) "★ 已收藏" else "☆ 收藏") {}.apply {
+            background = pressable()
+            setTextColor(if (word.favorite) Paper.warning else Paper.green)
+            contentDescription = if (word.favorite) "取消收藏 ${word.entry.headword}" else "收藏 ${word.entry.headword}"
+            textSize = 15f
+        }
+        val title = headword(word.entry.headword, if (close == null) 34f else 30f)
+        if (inline) {
+            content.addView(row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(title, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(star, LinearLayout.LayoutParams(-2, -2))
+            })
+        } else {
+            content.addView(title)
+            content.addView(star, LinearLayout.LayoutParams(-2, -2))
+        }
         val definition = text("${word.entry.partOfSpeech} ${word.entry.meaning}", 18f)
         content.addView(definition); content.space(8)
         val sourceBadge = badge(PersonalDictionary.label(word.source, word.version))
-        content.addView(sourceBadge, LinearLayout.LayoutParams(-2, -2))
         // The primary "从生词本移除…" entry is deliberately in the top section, so opening a detail
         // from the list's remove entry shows it immediately instead of hiding it below long text.
         // The callback enters the original scope/exact/owner flow through this binding only.
@@ -2370,8 +2376,22 @@ class MainActivity : Activity() {
         val removeSection = VocabularyActions.detailSection(this, word.entry.headword) {
             removeBinding?.let { openDeleteScope(it, word, close) }
         }
-        content.addView(removeSection.view)
-        content.space(8)
+        val remove = removeSection.removeButton.apply {
+            textSize = 15f
+            background = pressable()
+            setPadding(dp(4), dp(8), dp(4), dp(8))
+        }
+        if (inline) {
+            content.addView(row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(column().apply { addView(sourceBadge, LinearLayout.LayoutParams(-2, -2)) },
+                    LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
+                addView(remove, LinearLayout.LayoutParams(-2, -2))
+            })
+        } else {
+            content.addView(sourceBadge, LinearLayout.LayoutParams(-2, -2))
+            content.addView(remove, LinearLayout.LayoutParams(-2, -2))
+        }
         content.divider()
         val form = text("原词形：${word.lastForm}", 16f, Paper.secondary)
         content.addView(form)
@@ -2389,9 +2409,9 @@ class MainActivity : Activity() {
             setOnCheckedChangeListener { _, checked -> text = if (checked) "已掌握" else "待复习" }
         }
         val mastery = column().apply {
-            addView(text("掌握状态", 16f, Paper.secondary)); addView(mastered)
+            addView(text("掌握状态 · 保存后生效", 15f, Paper.secondary)); addView(mastered)
         }
-        content.addView(pair(queries, mastery, inlineAt(detailWidth - 48)))
+        content.addView(pair(queries, mastery, inline))
         content.space(12)
         val dates = text("首次查询：${date(word.firstAt)}\n最近查询：${date(word.lastAt)}", 16f, Paper.secondary)
         content.addView(dates)
@@ -2403,13 +2423,12 @@ class MainActivity : Activity() {
         content.addView(note); content.space(16)
         val save = button("保存笔记与状态", true) {}
         val undo = button("撤销最近一次查询") {}
-        content.addView(pair(save, undo, inlineAt(detailWidth - 48), 8)); content.space(8)
-        val star = button(if (word.favorite) "★ 已收藏（点击取消）" else "☆ 收藏") {}
-        content.addView(star); content.space(8)
+        content.addView(pair(save, undo, inline, 8)); content.space(8)
         // Reference text only; the controls themselves stay visible and unchanged. All original
         // safety/scope wording is preserved verbatim inside the disclosure.
-        content.addView(helpDisclosure("来源、统计与收藏说明") {
+        content.addView(helpDisclosure("来源、统计与移除说明") {
             addView(source)
+            addView(removeSection.scopeHint)
             addView(text("保存后生效；已掌握的词不计入待复习。", 16f, Paper.secondary))
             addView(text("撤销只影响最近一次成功查询；之前的查询与已保存的笔记保留。", 16f, Paper.secondary))
             addView(text("星标只是个人收藏标记；取消星标不会删除任何学习记录，也不改掌握状态、查询次数或复习进度。", 16f, Paper.secondary))
