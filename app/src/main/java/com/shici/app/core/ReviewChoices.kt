@@ -409,8 +409,12 @@ object ReviewChoices {
     private fun displayedLabel(display: DisplayedMeaning): String {
         val clause = stripKnownPosPrefix(firstClause(display.meaning))
             .trimEnd('，', ',', '：', ':', ' ')
-        if (clause.length <= MAX_LABEL_CHARS) return clause
-        return clause.take(MAX_LABEL_CHARS - 1).trimEnd() + "…"
+        // Old persisted cards also contain these lookup notices. Check the actual display
+        // clause after selecting any user supplement, not the underlying dictionary snapshot.
+        if (clause == EcdictInfo.NO_CHINESE || clause == EcdictInfo.NO_MEANING) return ""
+        val label = if (clause.length <= MAX_LABEL_CHARS) clause
+            else clause.take(MAX_LABEL_CHARS - 1).trimEnd() + "…"
+        return label.takeIf { it.codePoints().anyMatch(Character::isIdeographic) }.orEmpty()
     }
 
     /** Removes up to three consecutive known POS labels from the start of a clause. */

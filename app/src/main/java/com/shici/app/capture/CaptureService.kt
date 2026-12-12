@@ -2328,42 +2328,47 @@ class CaptureService : Service() {
         val credential: Long
     )
 
-    private fun selectionLookupIsCurrent(selection: SelectionLookup, keys: Iterable<String>): Boolean =
+    private fun ownsSelection(selection: SelectionLookup): Boolean =
         sessionIsActive() && panelOwner == selection.owner && lookupEpoch == selection.epoch &&
-            currentPageGuard() === selection.page && selection.page.isValid &&
-            app.repository.changes.version == selection.revision &&
-            !app.repository.deletions.isStale("", selection.credential) &&
-            keys.none { app.repository.deletions.isStale(it, selection.credential) }
+            currentPageGuard() === selection.page && selection.page.isValid
 
-    // A terminal path retires the accepted page before opening a page-independent UI. Claim that
-    // transition under the same lock as frame-thread invalidation; don't hold it while mounting UI.
-    private fun finishSelectionPage(selection: SelectionLookup, keys: List<String>): Boolean = synchronized(pageLock) {
-        if (!selectionLookupIsCurrent(selection, keys)) false else {
-            endPageGuard()
-            true
+    // Main thread only. A retired request is inert. A live candidate with stale data must instead
+    // leave the chooser and explain how to retry. Claim terminal transitions under the page lock,
+    // but never mount a card while holding it.
+    private fun acceptSelection(selection: SelectionLookup, keys: List<String>, raw: String,
+                                finish: Boolean = false): Boolean {
+        val stale = synchronized(pageLock) {
+            if (!ownsSelection(selection)) return false
+            val changed = app.repository.changes.version != selection.revision ||
+                app.repository.deletions.isStale("", selection.credential) ||
+                keys.any { app.repository.deletions.isStale(it, selection.credential) }
+            if (changed || finish) endPageGuard()
+            changed
         }
+        if (stale) showMessage("学习数据已变化，原候选已失效。请重新划词。", raw)
+        return !stale
     }
 
     private fun showSelectedText(raw: String, words: List<String>, manual: Boolean = false,
                                  selection: SelectionLookup? = null, selectionKeys: List<String> = emptyList()) {
-        if (selection != null && !selectionLookupIsCurrent(selection, selectionKeys)) return
+        if (selection != null && !acceptSelection(selection, selectionKeys, raw)) return
         val token = gate.next()
         perf.snapshot("multi_word")
         val card = compactCard("选中原文")
         var mountedSelection: SelectionLookup? = null
-        fun acceptsAction(): Boolean = gate.accepts(token) && panel === card && sessionIsActive() &&
-            (selection == null || mountedSelection?.let { selectionLookupIsCurrent(it, selectionKeys) } == true)
+        fun acceptsAction(finish: Boolean = false): Boolean = gate.accepts(token) && panel === card && sessionIsActive() &&
+            (selection == null || mountedSelection?.let { acceptSelection(it, selectionKeys, raw, finish) } == true)
         card.headerLine("识别到多个候选词 · 尚未查询或收录")
         val content = card.body
         content.addView(text(raw, 17f)); content.space(8)
         content.addView(text("不会批量自动加入生词本：可翻译整句，或选择一个词查词。", 14f, Paper.warning)); content.space(8)
         content.actionPair(
             compactButton("翻译整句（离线英译中）") {
-                if (acceptsAction() && mountedSelection?.let { finishSelectionPage(it, selectionKeys) } != false)
+                if (acceptsAction(finish = true))
                     openTranslation(raw)
             },
             compactButton("编辑原文后翻译") {
-                if (acceptsAction() && mountedSelection?.let { finishSelectionPage(it, selectionKeys) } != false)
+                if (acceptsAction(finish = true))
                     openTranslation(raw, focusInput = true)
             })
         content.space(8)
@@ -2390,22 +2395,21 @@ class CaptureService : Service() {
         if (selected.isEmpty() || !sessionIsActive()) return
         val page = currentPageGuard() ?: return
         val selection = SelectionLookup(page, panelOwner, lookupEpoch, app.repository.changes.version, credential)
-        if (!selectionLookupIsCurrent(selection, emptyList())) return
         val raw = HighlighterGeometry.selectedText(selected)
+        if (!acceptSelection(selection, emptyList(), raw)) return
         val candidates = SelectionTextRoute.classify(selected, ocrOrder,
             directWords?.isContinuous(selected) == true, directWords?.endsSentence(selected) == true,
             ocrSentenceStart || directWords?.startsSentence(selected) == true)
 
         fun showRemainder(keys: List<String>) {
-            if (!selectionLookupIsCurrent(selection, keys)) return
             when {
                 candidates.sentence -> {
-                    if (!finishSelectionPage(selection, keys)) return
+                    if (!acceptSelection(selection, keys, raw, finish = true)) return
                     perf.stage("selection_sentence", source)
                     openTranslation(raw, autoTranslate = true, selectionWords = candidates.choices)
                 }
                 candidates.choices.isEmpty() -> {
-                    if (!finishSelectionPage(selection, keys)) return
+                    if (!acceptSelection(selection, keys, raw, finish = true)) return
                     perf.stage("selection_no_english", source)
                     showNoEnglish(raw)
                 }
@@ -2882,14 +2886,16 @@ class CaptureService : Service() {
     private fun lookup(form: String, raw: String, replaces: String? = null,
                        credentialOverride: Long? = null, manual: Boolean = false,
                        selection: SelectionLookup? = null, onExactMiss: ((List<String>) -> Unit)? = null) {
-        val keys = if (selection == null) emptyList() else SelectionTextRoute.lookupKeys(form)
-        if (selection != null && !selectionLookupIsCurrent(selection, keys)) return
+        val keys = if (selection == null) emptyList() else DictionaryKeys.lookupKeys(form)
+        if (selection != null && !acceptSelection(selection, keys, raw)) return
         val token = gate.next()
         val credential = selection?.credential ?: credentialOverride ?: deletionCredential
-        fun acceptsResult(keys: List<String>): Boolean = sessionIsActive() && gate.accepts(token) &&
-            (selection == null || selectionLookupIsCurrent(selection, keys))
+        fun ownsRequest(): Boolean = sessionIsActive() && gate.accepts(token) &&
+            (selection == null || ownsSelection(selection))
         app.worker.execute {
-            if (!acceptsResult(keys)) return@execute
+            // The worker only reads. Even if the data changed while queued, let the main thread
+            // distinguish a stale live chooser from an already replaced request.
+            if (!ownsRequest()) return@execute
             // One unified resolution for the pinned asset plus the local supplement dictionary.
             val lookup = runCatching {
                 // Capture the committed revision immediately before and after the actual read. A
@@ -2904,14 +2910,17 @@ class CaptureService : Service() {
                 LookupRead(result, user, after, before == after, users)
             }
             main.post {
-                if (!acceptsResult(keys)) return@post
+                if (!ownsRequest()) return@post
+                if (selection != null && !acceptSelection(selection, keys, raw)) return@post
                 lookup.onSuccess { read ->
                     val result = read.result
-                    if (selection != null && (!read.isCurrent(selection.revision) ||
-                            (result is LookupResult.Missing && !acceptsResult(keys + result.form)))) return@onSuccess
+                    if (selection != null && !read.isCurrent(selection.revision)) {
+                        showMessage("词义已更新，请重新划词；本次未收录。", raw, replaces)
+                        return@onSuccess
+                    }
                     when (result) {
                         LookupResult.Invalid -> {
-                            if (selection != null && !finishSelectionPage(selection, keys)) return@onSuccess
+                            if (selection != null && !acceptSelection(selection, keys, raw, finish = true)) return@onSuccess
                             perf.stage("dictionary", "invalid")
                             showMessage("请输入一个有效词头，不自动拼接多个词。本次未查询、未收录。", raw, replaces)
                         }
@@ -2930,15 +2939,15 @@ class CaptureService : Service() {
                                 // the old result would hide the current user meaning, so no card is made.
                                 perf.stage("dictionary", "stale")
                                 showMessage("查询已失效（词条或本机补充已更新），本次未查询、未收录，请重新查询。", raw, replaces)
-                            } else if (selection == null || finishSelectionPage(selection, keys + result.form))
+                            } else if (selection == null || acceptSelection(selection, keys + result.form, raw, finish = true))
                                 showMissing(result.form, raw, replaces, credential)
                         }
                         is LookupResult.Match -> {
                             var choiceOwner: Long? = null
                             fun deliver(entry: DictionaryEntry) {
                                 if (!sessionIsActive() || !gate.accepts(token)) return
-                                if (selection != null && !selectionLookupIsCurrent(
-                                        choiceOwner?.let { selection.copy(owner = it) } ?: selection, keys + entry.key)) return
+                                if (selection != null && !acceptSelection(
+                                        choiceOwner?.let { selection.copy(owner = it) } ?: selection, keys + entry.key, raw)) return
                                 if (app.repository.deletions.isStale(entry.key, credential))
                                     showMessage("查询已失效（词条已删除或数据已恢复），本次未查询、未收录，请重新查询。", raw, replaces)
                                 else if (!read.isCurrent(app.repository.changes.version))
@@ -2951,11 +2960,11 @@ class CaptureService : Service() {
                             else {
                                 val card = compactCard("「${result.form}」请选择词义")
                                 card.body.addView(text("原词条与原型分别保留；选择前不收录。", 15f, Paper.secondary))
-                                var chosen = false
                                 for (entry in result.entries) card.body.addView(compactButton(
                                     (if (entry.key == result.form) "原词条：" else "词形原型：") + entry.headword +
                                         "\n" + entry.meaning.lineSequence().first().take(64)) {
-                                    if (!chosen && panel === card) { chosen = true; deliver(entry) }
+                                    // Both showDefinition and showMessage advance the request gate.
+                                    if (panel === card) deliver(entry)
                                 })
                                 mountCompactCard(card)
                                 if (panel === card) choiceOwner = panelOwner
@@ -2963,7 +2972,7 @@ class CaptureService : Service() {
                         }
                     }
                 }.onFailure {
-                    if (selection != null && !finishSelectionPage(selection, keys)) return@onFailure
+                    if (selection != null && !acceptSelection(selection, keys, raw, finish = true)) return@onFailure
                     perf.stage("dictionary", "failed")
                     showMessage("本地词库不可用：${it.message}。没有生成释义，本次未查询、未收录。请点「重试取词」。", raw, replaces)
                 }

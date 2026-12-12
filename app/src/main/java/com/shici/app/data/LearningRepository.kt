@@ -949,14 +949,15 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
     /**
      * Reads the current study round for [plan] and, when no card is pending for today and this book,
      * deals exactly one card (persisted with its immutable snapshot). Dealing is not a committed
-     * user-data change, so it publishes nothing; only a real feedback commit publishes. Due words come
-     * first (stable by due time then key), then new words in the order the caller's [plan] supplies,
+     * user-data change, so it publishes nothing. [deferredKeys] only filters the next deal, not
+     * progress or a persisted card. Due words come first (stable by due time then key), then new words
+     * in the order the caller's [plan] supplies,
      * capped by the remaining daily new-word quota. The UI passes the daily mixed order, so this method
      * itself never chooses between the personal and original-book streams. A card only due in ten
      * minutes is not dealt now and does not block new words.
      */
     fun studyView(plan: StudyMembership, now: Long, zone: ZoneId,
-                  admission: StudyAdmission? = null): StudyView {
+                  admission: StudyAdmission? = null, deferredKeys: Set<String> = emptySet()): StudyView {
         check(!readableDatabase.inTransaction()) { "只能读取已提交的学习视图" }
         val db = writableDatabase
         val today = StudyRules.dayKey(now, zone)
@@ -1000,10 +1001,12 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
         val quota = maxOf(0, reads.settings.dailyNewGoal - reads.introducedToday)
         val newCandidates = plan.orderedKeys.filter { it !in reads.states }
         if (card == null) {
-            val candidate = due.minWithOrNull(compareBy<StudyState> { it.dueAt }.thenBy { it.entryKey })?.entryKey
+            // A temporary skip only affects the next deal, never membership, pending cards or counts.
+            val candidate = due.asSequence().filterNot { it.entryKey in deferredKeys }
+                .minWithOrNull(compareBy<StudyState> { it.dueAt }.thenBy { it.entryKey })?.entryKey
                 // A new word is dealt only while today's new-word quota is not exhausted; an exhausted
                 // quota must not silently hand out one more new card.
-                ?: if (quota > 0) newCandidates.firstOrNull() else null
+                ?: if (quota > 0) newCandidates.firstOrNull { it !in deferredKeys } else null
             if (candidate != null) {
                 val state = reads.states[candidate]
                 val entry = displayEntry(db, candidate, plan)
@@ -1044,6 +1047,18 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
             todayAnswers = reads.todayAnswers,
             nextDueAt = nextDueAt,
             totalIntroduced = reads.states.size), deletions.capture())
+    }
+
+    /** Release exactly the displayed pending card, without revealing it or writing feedback. */
+    fun deferStudyCard(card: StudyCard, expectedVersion: Long, credential: Long, now: Long,
+                       zone: ZoneId, admission: StudyAdmission): Boolean {
+        if (card.dayKey != StudyRules.dayKey(now, zone)) return false
+        return change(admission) { db ->
+            if (changes.version != expectedVersion || deletions.isStale(card.entryKey, credential)) return@change 0
+            db.delete("study_session",
+                "id=0 AND token=? AND entry_key=? AND day_key=? AND book=? AND answer_revealed=?",
+                arrayOf(card.token, card.entryKey, card.dayKey, card.book.id, if (card.answerRevealed) "1" else "0"))
+        } == 1
     }
 
     /** Persists the answer-revealed phase of the current card so rotation/restart keeps the same card. */

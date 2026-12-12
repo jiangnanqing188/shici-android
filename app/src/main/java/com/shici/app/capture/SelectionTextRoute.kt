@@ -32,14 +32,6 @@ internal object SelectionTextRoute {
     fun explicitWordForm(raw: String): String? = RawKajwebDictionary.normalize(lookupText(raw))
         ?.takeIf { key -> key.none(Char::isWhitespace) && RecognitionFeedback.hasLatinLetter(key) }
 
-    // These are the exact lookup's normalized and punctuation fallback keys. A deletion that
-    // has already landed before the worker starts must still invalidate a miss/translation.
-    fun lookupKeys(text: String): List<String> {
-        val form = DictionaryKeys.normalize(text) ?: return emptyList()
-        val bare = form.trim { it in " \"'“”()[]{}<>,;:!?«»" }
-        return listOf(form, bare, bare.removeSuffix(".").trimEnd()).filter(String::isNotEmpty).distinct()
-    }
-
     // A preceding period alone could belong to an abbreviation. Don't guess that it starts a
     // new sentence; question/exclamation marks are stronger boundary evidence.
     fun isClearPriorStop(char: Char?): Boolean = char == '!' || char == '?'
@@ -59,7 +51,9 @@ internal object SelectionTextRoute {
             // element containing spaces evade the full-phrase probe. Keep a compound's miss key
             // clean so that the existing single-headword supplement editor can still accept it.
             if ('-' in withoutStop && word.matches(withoutStop)) withoutStop
-            else trimmed.takeIf { value -> RawKajwebDictionary.normalize(value)?.none(Char::isWhitespace) == true }
+            else trimmed.takeIf { value ->
+                DictionaryKeys.lookupKeys(value).any { RawKajwebDictionary.normalize(it)?.none(Char::isWhitespace) == true }
+            }
         } else null
         val continuous = if (ocrOrder == null) directContinuous else
             selected.zipWithNext().all { (a, b) -> a.lineIndex != b.lineIndex || consecutive(a, b, ocrOrder) }

@@ -1,0 +1,77 @@
+package com.shici.app.core
+
+import org.junit.Assert.*
+import org.junit.Test
+
+class StudyLookupTest {
+    private fun noun(key: String, meaning: String) = DictionaryEntry(key, "n.", meaning)
+    private val apple = noun("apple", "n. 苹果")
+    private val others = listOf(noun("book", "书籍"), noun("lake", "湖泊"), noun("cup", "杯子"))
+    private val notices = listOf("中文释义未提供；原英文释义：\nexample", "原词库未提供释义；可在本机补充。")
+    private val dictionary = object : DictionaryStore {
+        val rows = listOf(apple, noun("u.s.", "美国"), noun("u.s", "其他"), noun("study", "研究")).associateBy { it.key }
+        override val entryCount = rows.size
+        override val aliasCount = 1
+        override fun entry(normalizedKey: String) = rows[normalizedKey]
+        override fun lemmas(normalizedForm: String) = if (normalizedForm == "studies") listOf("study") else emptyList()
+    }
+
+    @Test fun noticesAndNonChineseLabelsCannotBecomeAnswersOrDistractors() {
+        for (meaning in notices + listOf("n. unavailable", "---")) {
+            val invalid = noun("empty", meaning)
+            assertEquals(ReviewQuestion.Unavailable(ReviewUnavailableReason.NO_TARGET_MEANING),
+                ReviewChoices.build(invalid, others, "card"))
+            assertEquals(ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES),
+                ReviewChoices.build(apple, others.take(2) + invalid, "card"))
+        }
+    }
+
+    @Test fun localMeaningCanRepairAPersistedPlaceholder() {
+        val original = noun("air", notices.first())
+        val merged = PersonalDictionary.merge(original, UserDictionaryEntry("air", "n.", "空气", 1))!!
+        val question = ReviewChoices.build(merged, others, "card") as ReviewQuestion.Ready
+        assertEquals("空气", question.options.single { it.correct }.label)
+        assertEquals(4, question.options.map { it.label }.distinct().size)
+        assertEquals(question, ReviewChoices.build(merged, others, "card"))
+        assertEquals(original, PersonalDictionary.storedEntry(merged))
+    }
+
+    @Test fun insufficientCompatiblePosIsNotPadded() {
+        val article = DictionaryEntry("the", "art.", "art. 那")
+        assertEquals(ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES),
+            ReviewChoices.build(article, others + apple, "card"))
+    }
+
+    @Test fun outerPunctuationAndOneSentenceStopUseTheGuardedKeys() {
+        for (raw in listOf("(Apple).", "“APPLE”.", "[apple.]", "«(apple).»", " ( apple ) . ")) {
+            val probes = mutableListOf<String>()
+            val result = DictionaryResolver.lookup(dictionary, raw) { probes += it; null } as LookupResult.Match
+            assertEquals(raw, "apple", result.form)
+            assertEquals(listOf(apple), result.entries)
+            assertEquals(DictionaryKeys.lookupKeys(raw), probes)
+        }
+        assertEquals(LookupResult.Missing("apple.."), DictionaryResolver.lookup(dictionary, "apple..") { null })
+        assertEquals(LookupResult.Invalid, DictionaryResolver.lookup(dictionary, "()") { error("invalid probe") })
+    }
+
+    @Test fun punctuationDoesNotIntroduceHalfUnwrappedKeys() {
+        assertEquals(listOf("(apple).", "(apple)", "apple"), DictionaryKeys.lookupKeys("(Apple)."))
+        assertEquals(listOf("(u.s.)", "u.s.", "u.s"), DictionaryKeys.lookupKeys("(U.S.)"))
+        val partial = UserDictionaryEntry("apple).", "n.", "其他词条", 1)
+        val result = DictionaryResolver.lookup(dictionary, "(Apple).") { if (it == partial.entryKey) partial else null }
+        assertEquals(listOf(apple), (result as LookupResult.Match).entries)
+    }
+
+    @Test fun exactAndDottedKeysHavePriorityAndFormsStayOptional() {
+        for (raw in listOf("U.S.", "(U.S.).", "“U.S.”")) {
+            val result = DictionaryResolver.lookup(dictionary, raw) { null } as LookupResult.Match
+            assertEquals("u.s.", result.form)
+        }
+        val local = UserDictionaryEntry("(apple).", "n.", "自定义", 1)
+        val result = DictionaryResolver.lookup(dictionary, "(Apple).") { if (it == local.entryKey) local else null }
+        assertEquals(local.entryKey, (result as LookupResult.Match).form)
+        val inflected = DictionaryResolver.lookup(dictionary, "(studies).") { null } as LookupResult.Match
+        assertEquals("study", inflected.entries.single().key)
+        assertEquals(LookupResult.Missing("(studies)."), DictionaryResolver.lookupExact(dictionary, "(studies).") { null })
+    }
+}
