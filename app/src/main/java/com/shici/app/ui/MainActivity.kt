@@ -169,6 +169,11 @@ class MainActivity : Activity() {
     private var vocabularyManaging = false
     private var vocabularyPage = 0
     private var vocabularyPageAnchor: String? = null
+    private var vocabularyRows = emptyList<LearnedWord>()
+    // A second tap can reopen a saved word before the worker returns the next snapshot. Keep
+    // only acknowledged fields for that gap, without modifying the search/export snapshot.
+    private data class SavedDetail(val mastered: Boolean, val note: String)
+    private val savedBeforeRefresh = mutableMapOf<String, SavedDetail>()
     private var restoredVocabularyScroll: Int? = null
     private var hasLearningSnapshot = false
     private var vocabularyFilter: VocabularyFilter? = null
@@ -595,6 +600,7 @@ class MainActivity : Activity() {
         // Refuse every favorite mutation that was queued by a surface that is no longer in front.
         foreground = false
         interactionEpoch++
+        inlineDetail?.cancelNavigation()
         // Cancel the guide's single bounded animator; nothing keeps drawing in background. The
         // instance stays for a later onStart resume, and is closed on leave/rebuild/destroy.
         guideScreen?.onHostPause()
@@ -643,6 +649,7 @@ class MainActivity : Activity() {
         documentOperations.values.toList().forEach(::cancelDocument)
         personalGate.next(); personalOpenGate.next()
         closeDeleteFlow()
+        inlineDetail?.invalidate()
         cancelPendingPersonalHandoff()
         // Close an already-queued supplement save even if this page never received onStop.
         closeSupplementEditors()
@@ -784,15 +791,22 @@ class MainActivity : Activity() {
     }
 
     private fun selectPage(target: MainPage) {
-        if (target != page) {
-            practiceStep = when {
-                practiceStep == PracticeStep.VOCABULARY && target == MainPage.VOCABULARY -> PracticeStep.STUDY
-                practiceStep == PracticeStep.STUDY && target == MainPage.STUDY -> PracticeStep.COMPLETE
-                else -> null
-            }
-            closePracticeCoach()
+        if (target == page) {
+            inlineDetail?.cancelNavigation()
+            renderNavState()
+            return
         }
-        if (target == page) { renderNavState(); return }
+        if (page == MainPage.VOCABULARY) leaveVocabularyDetail { navigateTo(target) }
+        else navigateTo(target)
+    }
+
+    private fun navigateTo(target: MainPage) {
+        practiceStep = when {
+            practiceStep == PracticeStep.VOCABULARY && target == MainPage.VOCABULARY -> PracticeStep.STUDY
+            practiceStep == PracticeStep.STUDY && target == MainPage.STUDY -> PracticeStep.COMPLETE
+            else -> null
+        }
+        closePracticeCoach()
         // A new page retires mutations (for example a favorite write) queued by the old page.
         interactionEpoch++
         closeDeleteFlow()
@@ -830,11 +844,14 @@ class MainActivity : Activity() {
                         refresh(); return@onSuccess
                     }
                     words = snapshot.words; stats = snapshot.stats
+                    savedBeforeRefresh.clear()
                     wordsCredential = snapshot.deletionCredential; wordsVersion = snapshot.version
                     hasLearningSnapshot = true
                     dialogDetail?.update(words.firstOrNull { it.entry.key == dialogDetail?.key })
                     when (page) {
                         MainPage.VOCABULARY -> {
+                            // Only merge an actual snapshot, never the old list cache on a filter change.
+                            inlineDetail?.let { detail -> detail.update(words.firstOrNull { it.entry.key == detail.key }) }
                             vocabularyCountView?.text = vocabularyCountText()
                             renderWords(preserveDetail = true)
                             refreshVocabularyScope()
@@ -923,6 +940,8 @@ class MainActivity : Activity() {
         if (hasLearningSnapshot && restoredVocabularyScroll == null) restoredVocabularyScroll = vocabularyScroll?.scrollY
         floatingAction = null; floatingText = null; stopCaptureButton = null; searchList = null; detailPanel = null
         wordListHeader = null; vocabularyCountView = null
+        vocabularyRows = emptyList()
+        inlineDetail?.invalidate()
         exportButton = null; inlineDetail = null
         dictionaryStatusView = null; dictionaryDetailView = null
         dictionaryRetryButton = null; lookupDictionaryHost = null
@@ -1172,6 +1191,7 @@ class MainActivity : Activity() {
         }
         toolbar.onSortChanged = { value ->
             vocabularySort = value
+            resetVocabularyPage()
             renderWords(preserveDetail = true)
         }
         toolbar.onManageToggled = { value -> setVocabularyManaging(value) }
@@ -1315,6 +1335,7 @@ class MainActivity : Activity() {
     }
 
     private fun resetVocabularyPage() {
+        inlineDetail?.cancelNavigation()
         vocabularyPage = 0
         vocabularyPageAnchor = null
         restoredVocabularyScroll = null
@@ -1432,13 +1453,19 @@ class MainActivity : Activity() {
             ).apply { setPadding(0, dp(16), 0, dp(8)) }
         )
         if (pageCount > 1) addVocabularyPager(pageIndex, pageCount, list.size, start, end)
-        // Resolve the highlighted row and the detail together, including the very first render.
-        // A preserved editor owns its original key; an explicit removal must never fall back.
-        val keptDetail = inlineDetail.takeIf { preserveDetail && explicitSelection == null }
+        // Only a draft or pending write may stay pinned outside the visible page. A row action
+        // must match exactly; an ordinary filter/page change can select the first visible word.
+        vocabularyRows = list.subList(start, end)
+        val targetKey = explicitSelection?.entry?.key ?: selectedKey
+        val visible = vocabularyRows.firstOrNull { it.entry.key == targetKey }
+        val keptDetail = inlineDetail?.takeIf {
+            preserveDetail && explicitSelection == null && it.ownerAlive() && !it.isStale() &&
+                (it.key == visible?.entry?.key || it.hasPendingChanges())
+        }
         val selected = when {
             detailPanel == null || keptDetail != null -> null
-            explicitSelection != null -> list.firstOrNull { it.entry.key == explicitSelection.entry.key }
-            else -> list.firstOrNull { it.entry.key == selectedKey } ?: list.getOrNull(start)
+            explicitSelection != null -> visible
+            else -> visible ?: vocabularyRows.firstOrNull()
         }
         val highlightedKey = keptDetail?.key ?: selected?.entry?.key
         for (index in start until end) {
@@ -1461,15 +1488,16 @@ class MainActivity : Activity() {
         }
         detailPanel?.let { detail ->
             if (keptDetail != null) {
-                keptDetail.update(words.firstOrNull { it.entry.key == keptDetail.key })
+                keptDetail.showPageState(keptDetail.key == visible?.entry?.key)
+                if (!keptDetail.onPage) closeDeleteFlowFor(keptDetail)
                 return@let
             }
-            inlineDetail?.let { closeDeleteFlowFor(it) }
+            inlineDetail?.let { closeDeleteFlowFor(it); it.invalidate() }
             inlineDetail = null
             detail.removeAllViews()
-            if (selected == null) detail.addView(text("选择一个生词，查看释义和记录", 18f, Paper.secondary))
-            else {
-                selectedKey = selected.entry.key
+            (detail.parent as? ScrollView)?.scrollTo(0, 0)
+            if (hasLearningSnapshot) selectedKey = selected?.entry?.key
+            if (selected != null) {
                 val card = panel(); detail.addView(card); inlineDetail = wordDetail(card, selected, wordsCredential, wordsVersion)
             }
         }
@@ -1482,6 +1510,7 @@ class MainActivity : Activity() {
             if (page != MainPage.VOCABULARY || searchList !== owner || !pager.isAttachedToWindow ||
                 index != vocabularyPage) return
             if (target !in 0 until count) return
+            inlineDetail?.cancelNavigation()
             vocabularyPage = target
             vocabularyPageAnchor = null
             renderWords(preserveDetail = true)
@@ -1525,7 +1554,7 @@ class MainActivity : Activity() {
      * favorite state; the text opens the detail. In the explicit "管理与导出" state a leading
      * checkbox edits only the in-memory export allow-list (never the database). Every destructive or
      * favorite action stays in the row menu, which only invokes the existing exact-key flows
-     * ([toggleListFavorite] and [openListRemoval] → scope chooser + second confirmation).
+     * ([toggleListFavorite] and [openVocabularySnapshot] → scope chooser + second confirmation).
      */
     private fun vocabularyRow(word: LearnedWord, action: () -> Unit): View {
         val stacked = resources.configuration.fontScale >= 1.3f || contentWidthDp < 300
@@ -1572,7 +1601,7 @@ class MainActivity : Activity() {
                 maxLines = 2; ellipsize = android.text.TextUtils.TruncateAt.END
             })
             addView(text(meta, 13f, Paper.secondary).apply { setPadding(0, 0, 0, 0) })
-            setOnClickListener { action() }
+            setOnClickListener { if (isAttachedToWindow) action() }
             contentDescription = "${word.entry.headword}，${word.entry.partOfSpeech} ${word.entry.meaning}，" +
                 "$meta，${if (word.favorite) "已收藏" else "未收藏"}，点按查看详情"
         }
@@ -1610,7 +1639,7 @@ class MainActivity : Activity() {
             }
             when (item.itemId) {
                 MENU_FAVORITE -> toggleListFavorite(word)
-                MENU_REMOVE -> openListRemoval(word.entry.key)
+                MENU_REMOVE -> openVocabularySnapshot(word.entry.key, remove = true)
             }
             true
         }
@@ -1627,41 +1656,66 @@ class MainActivity : Activity() {
             else -> day.format(DateTimeFormatter.ofPattern("MM-dd"))
         }
     }
-    /** Opens the detail for exactly [key] from the current list snapshot, never a later selection. */
-    private fun openVocabularySnapshot(key: String) {
-        if (page != MainPage.VOCABULARY) return
-        val exact = words.firstOrNull { it.entry.key == key } ?: return
-        selectedKey = exact.entry.key
-        if (splitContent) renderWords(explicitSelection = exact) else showWordDialog(exact)
-    }
-    /**
-     * The per-row "移除…" action. It re-reads the clicked row's exact snapshot by key and forms a
-     * fresh [WordDetailBinding] from that snapshot (split detail rebuild or dialog), then enters the
-     * original [openDeleteScope] flow. It never synthesizes credentials, calls the repository delete
-     * directly, or acts on a later/global selection; the binding's own stale/owner/admission checks
-     * and the dangerous second confirmation are unchanged.
-     */
-    private fun openListRemoval(key: String) {
-        if (page != MainPage.VOCABULARY || !foreground || isFinishing || isDestroyed) return
-        if (detailBusy) { toast("有保存或删除操作正在进行，请稍后再试"); return }
-        val exact = words.firstOrNull { it.entry.key == key } ?: run {
-            toast("该词已不在当前生词本快照，请刷新后重试"); refresh(); return
-        }
-        if (app.repository.deletions.isStale(key, wordsCredential)) {
-            toast("该词已删除或数据已恢复，请刷新后重新打开详情")
-            refresh(); return
-        }
-        selectedKey = key
-        val binding: WordDetailBinding = if (splitContent) {
-            renderWords(explicitSelection = exact)
-            inlineDetail?.takeIf { it.key == key } ?: run {
-                toast("未能建立该词详情，请重新打开生词本后再试"); return
+    /** Don't replace the worker's owner before its save settles. Only the latest navigation wins. */
+    private fun leaveVocabularyDetail(next: () -> Unit) {
+        val current = inlineDetail
+        if (current == null || !current.ownerAlive() || current.isStale()) { next(); return }
+        if (current.saving) { current.afterSave = next; return }
+        if (!current.hasEdits()) { next(); return }
+        if (current.isBusy() || detailBusy) { toast("正在处理学习记录，请稍后再试"); return }
+        if (current.leavePrompt != null) return
+        val epoch = interactionEpoch
+        val prompt = AlertDialog.Builder(this)
+            .setTitle("保存对「${current.key}」的修改？")
+            .setMessage("笔记或掌握状态还没有保存。")
+            .setPositiveButton("保存并继续") { dialog, _ ->
+                if (current.leavePrompt === dialog && detailOwnerLive(current, epoch)) {
+                    current.leavePrompt = null
+                    saveDetail(current, null, next)
+                }
             }
-        } else showWordDialog(exact)
-        // A binding for another key, an old generation or an already closed surface must never start
-        // a delete flow even if a late callback somehow reaches here.
-        if (binding.key != key || binding.isStale() || binding.isClosed() || binding.isInvalidated()) return
-        openDeleteScope(binding, exact, null)
+            .setNeutralButton("放弃修改") { dialog, _ ->
+                if (current.leavePrompt === dialog && detailOwnerLive(current, epoch)) {
+                    current.leavePrompt = null
+                    next()
+                }
+            }
+            .setNegativeButton("继续编辑", null)
+            .create()
+        current.leavePrompt = prompt
+        prompt.setOnDismissListener { if (current.leavePrompt === prompt) current.leavePrompt = null }
+        prompt.show()
+    }
+
+    /** Don't queue removal on a busy card. The chooser still needs its own confirmation. */
+    private fun openVocabularySnapshot(key: String, remove: Boolean = false) {
+        if (page != MainPage.VOCABULARY || !foreground || isFinishing || isDestroyed) return
+        if (remove && detailBusy) { toast("有保存或删除操作正在进行，请稍后再试"); return }
+        val credential = wordsCredential
+        fun open() {
+            // The page or the record may have changed while saving. Never substitute a new
+            // generation of the clicked key, or move back to a row the user just filtered out.
+            if (app.repository.deletions.isStale(key, credential)) {
+                toast("该词已删除或数据已恢复，请刷新后重新打开详情")
+                refresh(); return
+            }
+            val exact = vocabularyRows.firstOrNull { it.entry.key == key } ?: return
+            selectedKey = key
+            val binding = if (splitContent) {
+                val current = inlineDetail
+                if (current?.key == key && current.ownerAlive() && !current.isStale()) {
+                    current.cancelNavigation()
+                    current
+                } else {
+                    renderWords(explicitSelection = exact)
+                    inlineDetail ?: return
+                }
+            } else showWordDialog(exact)
+            if (remove && binding.key == key) {
+                openDeleteScope(binding, exact, null)
+            }
+        }
+        if (inlineDetail?.key == key) open() else leaveVocabularyDetail(::open)
     }
     /**
      * Daily lookup lives on its own page. The input only ever feeds the existing [manualLookup]
@@ -2169,6 +2223,7 @@ class MainActivity : Activity() {
         private val star: Button, private val mastery: Switch, private val note: EditText,
         private val form: TextView, private val count: TextView, private val dates: TextView,
         private val definition: TextView, private val source: TextView, private val sourceBadge: TextView,
+        private val offPageNotice: TextView?,
         private val mutationAllowed: () -> Boolean,
         private val stale: () -> Boolean,
         private val onClose: (() -> Unit)?,
@@ -2177,10 +2232,33 @@ class MainActivity : Activity() {
     ) {
         private var busy = false
         private var confirming = false
-        private var favoriteBusy = false
+        var favoriteBusy = false
+            private set
         @Volatile private var invalidated = false
         @Volatile private var closed = false
         private var wordPresent = true
+        var onPage = true
+            private set
+        var saving = false
+        var afterSave: (() -> Unit)? = null
+        var leavePrompt: AlertDialog? = null
+
+        fun hasEdits() = mastery.isChecked != savedMastered || noteValue() != savedNote
+        fun hasPendingChanges() = saving || favoriteBusy || hasEdits()
+
+        fun cancelNavigation() {
+            leavePrompt?.dismiss(); leavePrompt = null
+            afterSave = null
+        }
+
+        fun canActOnRow() = onPage && ownerAlive() && !isBusy()
+
+        fun showPageState(visible: Boolean) {
+            if (visible == onPage) return
+            onPage = visible
+            offPageNotice?.visibility = if (visible) View.GONE else View.VISIBLE
+            applyEnabled()
+        }
 
         fun update(word: LearnedWord?) {
             // A binding whose own key/original credential is stale (the word was deleted after this
@@ -2223,8 +2301,6 @@ class MainActivity : Activity() {
 
         fun isBusy() = busy || confirming
         fun isStale() = stale()
-        fun isClosed() = closed
-        fun isInvalidated() = invalidated
         fun ownerAlive() = !closed && !invalidated
         fun dismiss() { closed = true; onClose?.invoke() }
         fun beginConfirm() { confirming = true; applyEnabled() }
@@ -2241,6 +2317,7 @@ class MainActivity : Activity() {
         fun refreshEnabled() = applyEnabled()
         fun invalidate() {
             invalidated = true
+            cancelNavigation()
             busy = true; confirming = true
             save.isEnabled = false; undo.isEnabled = false; delete.isEnabled = false
             star.isEnabled = false
@@ -2274,10 +2351,15 @@ class MainActivity : Activity() {
             // The binding's own key/original credential participates too: a stale or invalidated
             // detail can never be re-enabled by endBusy, update or a shared-busy release.
             val active = !invalidated && !closed && !stale() && !busy && !confirming && mutationAllowed()
+            save.text = when {
+                saving -> "正在保存…"
+                !onPage -> "保存「$key」的修改"
+                else -> "保存笔记与状态"
+            }
             save.isEnabled = active
-            undo.isEnabled = active && wordPresent
-            delete.isEnabled = active
-            star.isEnabled = active && wordPresent && !favoriteBusy
+            undo.isEnabled = active && onPage && wordPresent
+            delete.isEnabled = active && onPage
+            star.isEnabled = active && onPage && wordPresent && !favoriteBusy
             mastery.isEnabled = active
             note.isEnabled = active
         }
@@ -2293,10 +2375,18 @@ class MainActivity : Activity() {
         inlineDetail?.refreshEnabled()
         dialogDetail?.refreshEnabled()
     }
-    private fun wordDetail(content: LinearLayout, word: LearnedWord, deletionCredential: Long, snapshotVersion: Long, close: (() -> Unit)? = null): WordDetailBinding {
+    private fun wordDetail(content: LinearLayout, original: LearnedWord, deletionCredential: Long, snapshotVersion: Long, close: (() -> Unit)? = null): WordDetailBinding {
+        val word = savedBeforeRefresh[original.entry.key]?.let { original.copy(mastered = it.mastered, note = it.note) } ?: original
         val detailWidth = if (close != null) minOf(resources.configuration.screenWidthDp - 32, 640)
             else (contentWidthDp * 0.60f).toInt() - 16
         val inline = inlineAt(detailWidth - 48)
+        val offPageNotice = if (close != null) null else text(
+            "「${word.entry.headword}」不在当前页。这里的修改只会保存到这个词。", 16f, Paper.warning
+        ).apply {
+            visibility = View.GONE
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            content.addView(this)
+        }
         val star = button(if (word.favorite) "★ 已收藏" else "☆ 收藏") {}.apply {
             background = pressable()
             setTextColor(if (word.favorite) Paper.warning else Paper.green)
@@ -2385,11 +2475,11 @@ class MainActivity : Activity() {
         // removeSection.removeButton is the binding's delete control, so the existing
         // busy/confirming/stale/invalidated gating still freezes the visible remove entry.
         val binding = WordDetailBinding(word.entry.key, deletionCredential, snapshotVersion, save, undo, removeSection.removeButton, star, mastered, note,
-            form, count, dates, definition, source, sourceBadge, { !detailBusy },
+            form, count, dates, definition, source, sourceBadge, offPageNotice, { !detailBusy },
             { app.repository.deletions.isStale(word.entry.key, deletionCredential) }, close,
             word.mastered, word.note, word.favorite)
         removeBinding = binding
-        save.setOnClickListener { saveDetail(binding, word, close) }
+        save.setOnClickListener { saveDetail(binding, close) }
         star.setOnClickListener { toggleDetailFavorite(binding) }
         // The shortcut stays exact-event-only: it prepares the latest event under this binding's
         // original credential and confirms that one event, never the dangerous full-history scope.
@@ -2419,7 +2509,7 @@ class MainActivity : Activity() {
      * disabled while in flight and an idempotent repeat returns false without a false success.
      */
     private fun toggleDetailFavorite(binding: WordDetailBinding) {
-        if (binding.isBusy() || binding.isClosed() || binding.isInvalidated()) return
+        if (!binding.canActOnRow() || binding.favoriteBusy) return
         if (binding.isStale()) {
             binding.invalidate()
             toast("该词已删除或数据已恢复，请刷新后重新打开详情再操作")
@@ -2460,6 +2550,7 @@ class MainActivity : Activity() {
                         toast("收藏状态已是目标值，未重复写入")
                     }
                 }.onFailure { toast("收藏操作失败：${it.message}") }
+                if (inlineDetail === binding && !binding.onPage) renderWords(preserveDetail = true)
             }
         }
     }
@@ -2504,8 +2595,8 @@ class MainActivity : Activity() {
         }
     }
 
-    private fun saveDetail(binding: WordDetailBinding, word: LearnedWord, close: (() -> Unit)?) {
-        if (binding.isBusy() || detailBusy) return
+    private fun saveDetail(binding: WordDetailBinding, close: (() -> Unit)?, afterSave: (() -> Unit)? = null) {
+        if (!binding.ownerAlive() || binding.isBusy() || detailBusy) return
         if (binding.isStale()) {
             binding.invalidate()
             toast("该词已删除或数据已恢复，请刷新后重新打开详情再操作")
@@ -2526,6 +2617,8 @@ class MainActivity : Activity() {
         val live = { detailOwnerLive(binding, epoch) }
         val admission = StudyAdmission(live)
         detailBusy = true
+        binding.saving = true
+        binding.afterSave = afterSave
         binding.beginBusy()
         app.worker.execute {
             val result = runCatching {
@@ -2542,6 +2635,9 @@ class MainActivity : Activity() {
                 // Detail mutations are serialized by detailBusy on the main thread, so this release
                 // cannot clear a newer operation, and it only refreshes bindings that are still open.
                 detailBusy = false
+                val next = binding.afterSave
+                binding.afterSave = null
+                binding.saving = false
                 binding.endBusy()
                 releaseDetailBusy()
                 // Every user-visible consequence of this save (toast, accepting the new baseline,
@@ -2549,7 +2645,7 @@ class MainActivity : Activity() {
                 // A closed or replaced detail must not talk into a newer page, adopt a stale
                 // baseline or dismiss a newer window. The shared busy release above still happens.
                 val stillCurrent = inlineDetail === binding || dialogDetail === binding
-                val originalOwnerLive = stillCurrent && !binding.isClosed() && !binding.isInvalidated() &&
+                val originalOwnerLive = stillCurrent && binding.ownerAlive() &&
                     foreground && epoch == interactionEpoch && !isFinishing
                 val error = result.exceptionOrNull()
                 // Re-check the original deletion credential: a deletion may have committed between the
@@ -2562,25 +2658,24 @@ class MainActivity : Activity() {
                         binding.invalidate()
                         // The old-word notice is still a save result: only the live original owner
                         // may see it, never a page that replaced this detail.
-                        if (originalOwnerLive) toast("未保存：该词已删除")
+                        if (originalOwnerLive) toast("未保存：该词已删除或数据已恢复")
                     }
                     error != null -> if (originalOwnerLive) toast("保存失败：${error.message}")
-                    else -> when (result.getOrNull()) {
-                        WordDetailSaveOutcome.SAVED -> if (originalOwnerLive) {
+                    else -> when (val outcome = result.getOrNull()) {
+                        WordDetailSaveOutcome.SAVED, WordDetailSaveOutcome.UNCHANGED -> if (originalOwnerLive) {
+                            // An idempotent save also has the submitted targets in the database.
                             binding.acceptSavedFields(
                                 mastered = if (editedMastered) marked else null,
                                 note = if (editedNote) noteText else null
                             )
-                            toast("已保存"); close?.invoke()
-                        }
-                        WordDetailSaveOutcome.UNCHANGED -> if (originalOwnerLive) {
-                            // An idempotent save already has these targets in the database; keep the
-                            // binding baseline with the truth so the next edit is not a false conflict.
-                            binding.acceptSavedFields(
-                                mastered = if (editedMastered) marked else null,
-                                note = if (editedNote) noteText else null
-                            )
-                            toast("未修改，无需重复保存")
+                            if ((editedMastered || editedNote) && wordsVersion < app.repository.changes.version) {
+                                savedBeforeRefresh[key] = SavedDetail(binding.baselineMastered(), binding.baselineNote())
+                            }
+                            if (outcome == WordDetailSaveOutcome.SAVED) {
+                                toast("已保存"); close?.invoke()
+                            } else toast("未修改，无需重复保存")
+                            next?.invoke()
+                            if (inlineDetail === binding && !binding.onPage) renderWords(preserveDetail = true)
                         }
                         // Honest conflict: nothing was written, the user's draft stays in the field and
                         // the detail stays open so it can be re-read before another save.
@@ -2591,7 +2686,7 @@ class MainActivity : Activity() {
                         WordDetailSaveOutcome.REJECTED -> Unit
                         WordDetailSaveOutcome.STALE, null -> {
                             binding.invalidate()
-                            if (originalOwnerLive) toast("未保存：该词已删除")
+                            if (originalOwnerLive) toast("未保存：该词已删除或数据已恢复")
                         }
                     }
                 }
@@ -2605,7 +2700,7 @@ class MainActivity : Activity() {
      * preparation and confirmation still freeze the exact event before any write.
      */
     private fun startExactUndoFlow(binding: WordDetailBinding, word: LearnedWord, close: (() -> Unit)?) {
-        if (binding.isBusy() || detailBusy) return
+        if (!binding.canActOnRow() || detailBusy) return
         if (binding.isStale()) {
             binding.invalidate()
             toast("该词已删除或数据已恢复，请刷新后重新打开详情再操作")
@@ -2632,7 +2727,7 @@ class MainActivity : Activity() {
      * deletion credential and snapshot stay with the binding; no fresh credential is taken.
      */
     private fun openDeleteScope(binding: WordDetailBinding, word: LearnedWord, close: (() -> Unit)?) {
-        if (binding.isBusy() || detailBusy) return
+        if (!binding.canActOnRow() || detailBusy) return
         if (binding.isStale()) {
             binding.invalidate()
             toast("该词已删除或数据已恢复，请刷新后重新打开详情再操作")

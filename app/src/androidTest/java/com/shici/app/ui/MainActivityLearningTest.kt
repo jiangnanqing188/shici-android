@@ -8,6 +8,7 @@ import android.widget.Switch
 import android.widget.TextView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.shici.app.ShiciApplication
 import com.shici.app.core.*
 import org.junit.Assert.*
 import org.junit.Test
@@ -22,10 +23,13 @@ class MainActivityLearningTest {
     private fun descendants(view: View): List<View> = listOf(view) +
         if (view is ViewGroup) (0 until view.childCount).flatMap { descendants(view.getChildAt(it)) } else emptyList()
 
-    private fun detail(activity: MainActivity, content: LinearLayout): Any =
-        MainActivity::class.java.getDeclaredMethod("wordDetail", LinearLayout::class.java,
-            LearnedWord::class.java, Function0::class.java).apply { isAccessible = true }
-            .invoke(activity, content, word, null)!!
+    private fun detail(activity: MainActivity, content: LinearLayout): Any {
+        val repo = (activity.application as ShiciApplication).repository
+        return MainActivity::class.java.getDeclaredMethod("wordDetail", LinearLayout::class.java,
+            LearnedWord::class.java, Long::class.javaPrimitiveType, Long::class.javaPrimitiveType,
+            Function0::class.java).apply { isAccessible = true }
+            .invoke(activity, content, word, repo.deletions.capture(), repo.changes.version, null)!!
+    }
 
     private fun update(binding: Any, word: LearnedWord?) {
         binding.javaClass.getDeclaredMethod("update", LearnedWord::class.java)

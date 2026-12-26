@@ -27,6 +27,7 @@ import org.junit.Assert.*
 import java.io.File
 import java.security.MessageDigest
 import java.util.UUID
+import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /** Actual installed MainActivity/StudyScreen callbacks, routed ONLY to an explicitly injected UUID DB.
@@ -92,6 +93,67 @@ class B4DeviceUiFunctionalTest {
   scenario!!.close();scenario=null;launch();click("背词");assertEquals(StudySettings(StudyBook.PERSONAL,25),repo.studySettings());assertNull(repo.backupSnapshot().data.session)
   assertTrue(labels().any{it.contains("今日已反馈 1 次")});capture("study-restarted-progress")
  }
+ private fun launchSplitVocabulary() {
+  seed("pear", "pear note"); seed("apple", "apple note")
+  launch(); click("生词本")
+  val config = ctx.resources.configuration
+  Assume.assumeTrue("Requires the two-column vocabulary layout",
+   config.screenWidthDp >= 840 && config.screenWidthDp - 232 >= 660 * config.fontScale)
+  assertSame(repo, app.repository)
+ }
+
+ private fun noteField(a: MainActivity) = activityViews(a).filterIsInstance<EditText>().single { it.minLines >= 3 }
+ private fun tapWord(a: MainActivity, key: String) {
+  val row = activityViews(a).single { it.isClickable && it.contentDescription?.startsWith("$key，") == true }
+  assertTrue(row.performClick())
+ }
+
+ @Test fun splitSaveThenTapBeforeWorkerCommitsOnlyOriginalWord() {
+  launchSplitVocabulary()
+  // Queue the write behind a latch, so the row tap always precedes admission regardless of device speed.
+  val release = CountDownLatch(1)
+  val blocker = app.worker.submit { check(release.await(15, TimeUnit.SECONDS)) }
+  try {
+   scenario!!.onActivity { a ->
+    tapWord(a, "apple")
+    val editor = noteField(a)
+    editor.setText("apple draft")
+    assertTrue(activityViews(a).filterIsInstance<Button>().single { it.text.toString() == "保存笔记与状态" }.performClick())
+    tapWord(a, "pear")
+    assertSame(editor, noteField(a))
+    assertFalse(editor.isEnabled)
+   }
+  } finally { release.countDown() }
+  blocker.get(15, TimeUnit.SECONDS); settle()
+  assertEquals(mapOf("apple" to "apple draft", "pear" to "pear note"), repo.words().associate { it.entry.key to it.note })
+  scenario!!.onActivity { a -> assertEquals("pear note", noteField(a).text.toString()) }
+ }
+
+ @Test fun splitReselectAndFilterKeepDraftWithoutOfferingHiddenRowActions() {
+  launchSplitVocabulary()
+  scenario!!.onActivity { a ->
+   tapWord(a, "apple")
+   val editor = noteField(a)
+   editor.setText("draft"); editor.setSelection(2)
+   tapWord(a, "apple")
+   assertSame(editor, noteField(a)); assertEquals(2, editor.selectionStart)
+   val search = activityViews(a).filterIsInstance<EditText>().single { it !== editor }
+   search.setText("pear")
+   assertSame(editor, noteField(a)); assertEquals("draft", editor.text.toString())
+   val remove = activityViews(a).filterIsInstance<Button>().single { it.text.startsWith("从生词本移除") }
+   assertFalse(remove.isEnabled)
+   search.setText("")
+   assertSame(editor, noteField(a)); assertTrue(remove.isEnabled)
+   editor.setText("apple note")
+   search.setText("pear")
+   assertEquals("pear note", noteField(a).text.toString())
+   search.setText("nothing-matches")
+   assertEquals(listOf(search), activityViews(a).filterIsInstance<EditText>())
+   assertFalse(activityViews(a).filterIsInstance<Button>().any { it.text.startsWith("从生词本移除") })
+  }
+  assertEquals(2, repo.words().size)
+ }
+
  @Test fun realPersonalDetailSaveAndConfirmedDeleteOnlyFixture(){
   seed();seed("ability","untouched note");val keep=repo.backupSnapshot().data.words.first{it.entryKey=="ability"}
   launch();click("生词本");waitUntil("words loaded"){labels().contains("abandon")}
