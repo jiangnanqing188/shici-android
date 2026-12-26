@@ -20,12 +20,57 @@ class LearningRepositoryTest {
     private lateinit var name: String
     private val entry = DemoDictionary.entries.first()
     private fun event(id: String, time: Long = 100) = QueryEvent(id, entry.key, "Abandoned", "abandoned", time)
+    private val study = DictionaryEntry("study", "v.", "学习", EcdictInfo.SOURCE, EcdictInfo.VERSION)
+    private val forms = object : DictionaryStore {
+        override val entryCount = 1
+        override val aliasCount = 1
+        override fun entry(normalizedKey: String) = study.takeIf { it.key == normalizedKey }
+        override fun lemmas(normalizedForm: String): List<String> {
+            assertFalse(repository.readableDatabase.inTransaction())
+            return if (normalizedForm == "studies") listOf("study") else emptyList()
+        }
+    }
 
     @Before fun setup() {
         name = "test-${UUID.randomUUID()}.db"
-        repository = LearningRepository(context, name)
+        repository = LearningRepository(context, name) { forms }
     }
     @After fun cleanup() { repository.close(); context.deleteDatabase(name) }
+
+    @Test fun latestVerifiedFormIsSearchableAndExportedWithoutRewritingEvents() {
+        val first = QueryEvent("a", "study", " （STUDIES）。 ", "study", 100)
+        repository.record(first, study)
+        val before = repository.backupSnapshot()
+        val word = repository.snapshot().words.single()
+        assertEquals("studies", word.lastForm)
+        assertEquals(word, repository.words("study").single())
+        val frozen = repository.exportSnapshot("STUDIES").words.single()
+        assertEquals(word, frozen)
+        assertTrue(LearningExportText.row(0, word).contains("原词形：studies"))
+        assertFalse(LearningExportText.question(0, word).contains("studies"))
+        assertEquals(before, repository.backupSnapshot())
+        assertEquals(first, repository.events().single())
+
+        // Same timestamp: the larger event id wins. Undo restores the previous form.
+        repository.record(first.copy(id = "b", rawText = "He studies in private."), study)
+        assertEquals("study", repository.words().single().lastForm)
+        assertTrue(repository.words("private").isEmpty())
+        val undo = repository.prepareUndoLatest("study", repository.deletions.capture()).prepared!!
+        assertEquals("b", undo.eventId)
+        assertEquals(ExactUndoOutcome.REVOKED, repository.commitUndo(undo))
+        assertEquals(frozen, repository.words("studies").single())
+    }
+
+    @Test fun correctionDoesNotExposeSupersededSpellingEvenIfItIsAValidAlias() {
+        val original = study.copy(headword = "studies")
+        repository.record(QueryEvent("a", "studies", "studies", "studies", 100), original)
+        repository.record(QueryEvent("b", "study", "studies", "study", 200), study, replaces = "a")
+        val word = repository.words().single()
+        assertEquals("study", word.lastForm)
+        assertTrue(repository.words("studies").isEmpty())
+        assertFalse(LearningExportText.row(0, word).contains("studies"))
+        assertEquals(1, repository.snapshot().stats.totalQueries)
+    }
 
     @Test fun committedChangesAreObservedOnlyAfterTransactionEnds() {
         val seen = mutableListOf<Pair<Long, LearningSnapshot>>()

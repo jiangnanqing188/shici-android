@@ -62,6 +62,40 @@ class StudyLookupTest {
         assertEquals(listOf(apple), (result as LookupResult.Match).entries)
     }
 
+    @Test fun chineseWrappersAndSentenceStopsKeepTheOriginalLookupAndGuardOrder() {
+        for (raw in listOf("Apple，", "【Apple】！", "（Apple）。", "「Apple」．", "《Apple》、")) {
+            val probes = mutableListOf<String>()
+            val result = DictionaryResolver.lookup(dictionary, raw) { probes += it; null }
+            assertEquals(DictionaryKeys.lookupKeys(raw), probes)
+            assertEquals(apple, (result as LookupResult.Match).entries.single())
+        }
+        assertEquals("u.s.", (DictionaryResolver.lookup(dictionary, "（U.S.）。") { null } as LookupResult.Match).form)
+        for (raw in listOf("ap，ple", "ap。ple", "apple。。", "apple.。")) {
+            assertEquals(LookupResult.Missing(raw), DictionaryResolver.lookup(dictionary, raw) { null })
+        }
+        val inflected = DictionaryResolver.lookup(dictionary, "【studies】。") { null } as LookupResult.Match
+        assertEquals("studies", inflected.form)
+        assertEquals("study", inflected.entries.single().key)
+        assertEquals(LookupResult.Missing("【studies】。"), DictionaryResolver.lookupExact(dictionary, "【studies】。") { null })
+    }
+
+    @Test fun typographicHyphensAreFallbacksNotStoredKeyRewrites() {
+        val ascii = UserDictionaryEntry("take-off", "n.", "起飞", 1)
+        val exact = UserDictionaryEntry("take‑off", "n.", "精确词头", 2)
+        val both = listOf(ascii, exact).associateBy { it.entryKey }
+        assertEquals(exact.entryKey, DictionaryKeys.normalize("TAKE‑OFF"))
+        val result = DictionaryResolver.lookupExact(dictionary, "【TAKE‑OFF】。", both::get) as LookupResult.Match
+        assertEquals(exact.entryKey, result.entries.single().key)
+        for (raw in listOf("take‐off", "take‑off", "take－off")) {
+            val probes = mutableListOf<String>()
+            val hit = DictionaryResolver.lookup(dictionary, raw) { key -> probes += key; ascii.takeIf { it.entryKey == key } }
+            assertEquals(listOf(raw, "take-off"), probes)
+            assertEquals(probes, DictionaryKeys.lookupKeys(raw))
+            assertEquals(ascii.entryKey, (hit as LookupResult.Match).form)
+        }
+        assertEquals(LookupResult.Missing("take—off"), DictionaryResolver.lookup(dictionary, "take—off", both::get))
+    }
+
     @Test fun exactAndDottedKeysHavePriorityAndFormsStayOptional() {
         for (raw in listOf("U.S.", "(U.S.).", "“U.S.”")) {
             val result = DictionaryResolver.lookup(dictionary, raw) { null } as LookupResult.Match

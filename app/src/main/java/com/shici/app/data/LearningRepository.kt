@@ -97,7 +97,10 @@ class StudyMembership(
 )
 
 /** Queries are serialized by ShiciApplication.worker; all mutations are transactional. */
-class LearningRepository(context: Context, name: String = "learning.db") : SQLiteOpenHelper(context, name, null, 4) {
+class LearningRepository(
+    context: Context, name: String = "learning.db",
+    private val dictionary: () -> DictionaryStore? = { null }
+) : SQLiteOpenHelper(context, name, null, 4) {
     val changes = LearningChanges()
     val deletions = DeletionGate()
 
@@ -1377,10 +1380,13 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
         // Taken before the rows are read: if a word present here is deleted afterwards, the snapshot's
         // credential for that word becomes stale, so UI bound to this data can never edit a re-collected row.
         val credential = deletions.capture()
+        val rows: VocabularyRows
+        val stats: LearningStats
+        val revision: Long
         db.beginTransactionNonExclusive()
         try {
-            val words = words()
-            val stats = LearningRules.summarize(words, date, zone) { start, end ->
+            rows = readVocabulary()
+            stats = LearningRules.summarize(rows.words, date, zone) { start, end ->
                 // Mirror readEvent: only the stored value 1 marks an event as revoked.
                 db.rawQuery("""SELECT COUNT(*), COUNT(CASE WHEN time >= ? AND time < ? THEN 1 END)
                     FROM events WHERE revoked != 1""", arrayOf(start.toString(), end.toString())).use { c ->
@@ -1388,9 +1394,11 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
                     c.getInt(0) to c.getInt(1)
                 }
             }
+            revision = changes.version
             db.setTransactionSuccessful()
-            return LearningSnapshot(words, stats, changes.version, credential)
         } finally { db.endTransaction() }
+        // Opening or querying the read-only dictionary must not hold a learning DB transaction.
+        return LearningSnapshot(verifiedWords(rows), stats, revision, credential)
     }
 
     fun exportSnapshot(search: String, date: LocalDate = LocalDate.now()): LearningExportSnapshot {
@@ -1399,17 +1407,41 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
     }
 
     fun words(search: String = ""): List<LearnedWord> {
-        val words = mutableListOf<LearnedWord>()
         val query = search.trim()
+        val rows = readVocabulary(query)
+        val words = verifiedWords(rows)
+        // Possible form matches were retained until the dictionary could verify them.
+        return if (query.isEmpty() || rows.candidates.isEmpty()) words else words.filter { it.matchesSearch(query) }
+    }
+
+    private class VocabularyRows {
+        val words = mutableListOf<LearnedWord>()
+        val candidates = mutableMapOf<Int, List<String>>()
+    }
+
+    private fun readVocabulary(query: String = ""): VocabularyRows {
+        val rows = VocabularyRows()
         // Display-only merge: the `words` row keeps the original snapshot and the user row stays the
         // single source of supplement content. Personal fields, counts and source labels are unchanged.
         val users = readUserEntries(readableDatabase).associateBy { it.entryKey }
-        readableDatabase.rawQuery("""SELECT w.*, COUNT(e.id) AS query_count,
-            MIN(e.time) AS first_at, MAX(e.time) AS last_at,
-            (SELECT e2.final_form FROM events e2 WHERE e2.entry_key=w.entry_key AND e2.revoked=0
-             ORDER BY e2.time DESC, e2.id DESC LIMIT 1) AS last_form
-            FROM words w JOIN events e ON e.entry_key=w.entry_key AND e.revoked=0
-            GROUP BY w.entry_key ORDER BY last_at DESC, w.headword""", null).use { c ->
+        // Both spellings must come from the same latest active event, including equal-time ties.
+        // Bound raw text before it reaches the cursor. A correction reuses the original raw text
+        // but stores no replacement link. If it was revoked under a different key, don't guess.
+        // Grouping avoids multiplying the active rows; undoing the same key is not a conflict.
+        readableDatabase.rawQuery("""SELECT w.*, a.query_count, a.first_at, a.last_at, e.final_form AS last_form,
+            CASE WHEN e.final_form = w.entry_key AND e.raw_text <> e.final_form
+                      AND length(CAST(e.raw_text AS BLOB)) <= 1024
+                      AND (r.raw_text IS NULL OR (r.min_key=w.entry_key AND r.max_key=w.entry_key))
+                 THEN e.raw_text ELSE '' END AS form_hint
+            FROM (SELECT entry_key, COUNT(*) AS query_count, MIN(time) AS first_at, MAX(time) AS last_at
+                  FROM events WHERE revoked=0 GROUP BY entry_key) a
+            JOIN words w ON w.entry_key=a.entry_key
+            JOIN events e ON e.id=(SELECT id FROM events WHERE entry_key=a.entry_key AND time=a.last_at
+                                   AND revoked=0 ORDER BY id DESC LIMIT 1)
+            LEFT JOIN (SELECT raw_text, MIN(entry_key) AS min_key, MAX(entry_key) AS max_key
+                       FROM events WHERE revoked=1 AND length(CAST(raw_text AS BLOB)) <= 1024
+                       GROUP BY raw_text) r ON r.raw_text=e.raw_text
+            ORDER BY a.last_at DESC, w.headword""", null).use { c ->
             while (c.moveToNext()) {
                 val key = c.text("entry_key")
                 val original = DictionaryEntry(c.text("headword"), c.text("pos"), c.text("meaning"),
@@ -1420,10 +1452,29 @@ class LearningRepository(context: Context, name: String = "learning.db") : SQLit
                     c.long("first_at"), c.long("last_at"), c.int("mastered") == 1, c.text("note"),
                     c.int("favorite") == 1
                 )
-                if (word.matchesSearch(query)) words += word
+                val hint = c.text("form_hint")
+                val keys = if (hint.isNotEmpty() && word.source == EcdictInfo.SOURCE && word.version == EcdictInfo.VERSION)
+                    DictionaryKeys.lookupKeys(hint).filter { it.none(Char::isWhitespace) } else emptyList()
+                if (keys.isNotEmpty() && key !in keys) rows.candidates[rows.words.size] = keys
+                else if (!word.matchesSearch(query)) continue
+                rows.words += word
             }
         }
-        return words
+        return rows
+    }
+
+    // raw_text can be a sentence or a typo. Only a whole form linked to this specific headword in
+    // the pinned index may replace the saved display spelling. Never change the event or its key.
+    private fun verifiedWords(rows: VocabularyRows): List<LearnedWord> {
+        if (rows.candidates.isEmpty()) return rows.words
+        val store = dictionary() ?: return rows.words
+        val forms = store.lemmasByForm(rows.candidates.values.flatMapTo(mutableSetOf()) { it })
+        for ((index, keys) in rows.candidates) {
+            val word = rows.words[index]
+            val form = keys.firstOrNull { word.entry.key in forms[it].orEmpty() } ?: continue
+            rows.words[index] = word.copy(lastForm = form)
+        }
+        return rows.words
     }
 
     fun latestEventId(key: String): String? = latestEventId(readableDatabase, key)

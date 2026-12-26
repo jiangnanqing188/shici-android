@@ -114,7 +114,7 @@ class LookupScreen(
         }.apply {
             background = context.pressable()
             textSize = 14f
-            contentDescription = "清空输入，不查询"
+            contentDescription = "清空输入，取消尚未显示的查询"
             visibility = if (initialText.isEmpty()) View.GONE else View.VISIBLE
         }
         editor.addView(clear, LinearLayout.LayoutParams(-2, -2))

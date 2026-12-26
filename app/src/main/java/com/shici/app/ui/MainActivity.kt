@@ -889,6 +889,9 @@ class MainActivity : Activity() {
                     { "已校验 ${it.entryCount} 个可检索词头 · ${it.aliasCount} 组词形关系（仅格式与完整性校验）" },
                     { "词库不可用：${it.message}；不会生成释义或新增查询记录" })
                 updateDictionaryStatusViews()
+                // A failed dictionary load leaves vocabulary readable with its saved headwords.
+                // A successful retry can now verify inflections without a learning-data change.
+                if (retryOf != null && result.isSuccess) refresh(force = true)
             }
         }
     }
@@ -1739,7 +1742,19 @@ class MainActivity : Activity() {
             initialText = lookupQuery,
             selectionStart = lookupSelectionStart,
             selectionEnd = lookupSelectionEnd,
-            onTextChanged = { text -> if (lookupInputView === screen.input) lookupQuery = text },
+            onTextChanged = edit@{ text ->
+                if (lookupInputView !== screen.input || lookupQuery == text) return@edit
+                lookupQuery = text
+                // A changed draft (including 清空) retires the pending read, not a displayed
+                // card's save/undo or a record that has already committed.
+                if (!foreground || page != MainPage.LOOKUP || !screen.input.isAttachedToWindow ||
+                    activeDialog?.isShowing == true) return@edit
+                manualGate.next()
+                if (practiceStep == PracticeStep.WAIT_RESULT) {
+                    practiceStep = PracticeStep.INPUT
+                    updatePracticeCoach()
+                }
+            },
             onQuery = query@{ text ->
                 if (!foreground || page != MainPage.LOOKUP || lookupInputView !== screen.input ||
                     !screen.input.isAttachedToWindow) return@query

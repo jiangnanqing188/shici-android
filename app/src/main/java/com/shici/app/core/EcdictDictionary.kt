@@ -35,6 +35,19 @@ class EcdictDictionary private constructor(private val db: SQLiteDatabase,
             buildList { while (rows.moveToNext()) add(rows.getString(0)) }
         }
 
+    override fun lemmasByForm(forms: Set<String>): Map<String, List<String>> {
+        val result = mutableMapOf<String, MutableList<String>>()
+        // Stay below the SQLite bind limit even for a large vocabulary.
+        forms.chunked(500) { batch ->
+            val slots = batch.joinToString(",") { "?" }
+            db.rawQuery("SELECT form, lemma FROM forms WHERE form IN ($slots) ORDER BY form, lemma",
+                batch.toTypedArray()).use { rows ->
+                while (rows.moveToNext()) result.getOrPut(rows.getString(0)) { mutableListOf() }.add(rows.getString(1))
+            }
+        }
+        return result
+    }
+
     companion object {
         const val SOURCE = EcdictInfo.SOURCE
         const val VERSION = EcdictInfo.VERSION

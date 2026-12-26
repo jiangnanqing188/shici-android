@@ -5,7 +5,7 @@ import com.shici.app.core.HighlighterGeometry
 import com.shici.app.core.HighlighterWord
 import com.shici.app.core.RawKajwebDictionary
 
-internal const val SELECTION_HYPHENS = "‐‑－-" // ASCII hyphen last for character classes.
+internal const val SELECTION_HYPHENS = DictionaryKeys.HYPHENS
 internal fun isSelectionHyphen(char: Char): Boolean = char in SELECTION_HYPHENS
 
 internal object SelectionTextRoute {
@@ -24,9 +24,7 @@ internal object SelectionTextRoute {
 
     data class Candidate(val single: String?, val phrase: String?, val choices: List<String>, val sentence: Boolean)
 
-    fun lookupText(text: String): String = buildString(text.length) {
-        text.forEach { append(if (isSelectionHyphen(it)) '-' else it) }
-    }
+    fun lookupText(text: String): String = DictionaryKeys.asciiHyphens(text)
 
     /** One whole word from an explicit choice, independent of its original label or raw spelling. */
     fun explicitWordForm(raw: String): String? = RawKajwebDictionary.normalize(lookupText(raw))

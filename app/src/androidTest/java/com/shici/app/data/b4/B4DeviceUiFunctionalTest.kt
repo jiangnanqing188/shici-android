@@ -93,6 +93,30 @@ class B4DeviceUiFunctionalTest {
   scenario!!.close();scenario=null;launch();click("背词");assertEquals(StudySettings(StudyBook.PERSONAL,25),repo.studySettings());assertNull(repo.backupSnapshot().data.session)
   assertTrue(labels().any{it.contains("今日已反馈 1 次")});capture("study-restarted-progress")
  }
+ @Test fun clearWhileManualQueryIsQueuedCannotOpenCardOrRecord() {
+  launch()
+  val release = CountDownLatch(1)
+  val blocker = app.worker.submit { check(release.await(15, TimeUnit.SECONDS)) }
+  try {
+   scenario!!.onActivity { a ->
+    val views = activityViews(a)
+    val input = views.filterIsInstance<EditText>().single { it.hint == "输入英文单词" }
+    input.setText("apple")
+    for (label in listOf("查询", "清空")) {
+     val button = views.filterIsInstance<Button>().single { it.text.toString() == label }
+     assertTrue(button.isShown && button.isEnabled && button.performClick())
+    }
+    assertTrue(input.text.isEmpty())
+   }
+  } finally { release.countDown() }
+  blocker.get(15, TimeUnit.SECONDS); settle()
+  assertTrue(repo.events().isEmpty())
+  scenario!!.onActivity { a ->
+   val field = MainActivity::class.java.getDeclaredField("activeDialog").apply { isAccessible = true }
+   assertFalse((field.get(a) as AlertDialog?)?.isShowing == true)
+  }
+ }
+
  private fun launchSplitVocabulary() {
   seed("pear", "pear note"); seed("apple", "apple note")
   launch(); click("生词本")

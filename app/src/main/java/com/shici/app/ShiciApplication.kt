@@ -16,7 +16,7 @@ import java.util.concurrent.Executors
 
 class ShiciApplication : Application() {
     val worker = Executors.newSingleThreadExecutor()
-    val repository by lazy { LearningRepository(this) }
+    val repository by lazy { LearningRepository(this) { lookupDictionary.getOrNull() } }
     // Worker-only. Reads reuse the last outcome, including a failure; only an explicit retry of
     // the still-current failed attempt can open the asset again. A validated store never reopens.
     internal class LookupDictionaryAttempt(val result: Result<DictionaryStore>)
