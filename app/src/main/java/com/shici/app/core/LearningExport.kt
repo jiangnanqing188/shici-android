@@ -182,7 +182,7 @@ object LearningExportSelection {
 object LearningExportText {
     fun row(index: Int, word: LearnedWord): String =
         "${index + 1}. ${word.entry.headword}  ${word.entry.partOfSpeech}\n" +
-            "原词形：${word.lastForm} · 查询 ${word.queryCount} 次 · ${if (word.mastered) "已掌握" else "待复习"}\n" +
+            "原词形：${word.lastForm} · 查询 ${word.queryCount} 次 · ${LearningRules.masteryLabel(word.mastered)}\n" +
             word.entry.meaning + (if (word.note.isBlank()) "" else "\n笔记：${word.note}") +
             // Route every row through the same source classification as the detail: the user-only
             // source keeps its local/offline statement, while raw/demo/unknown labels are unchanged.

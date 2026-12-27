@@ -9,6 +9,17 @@ class LearningExportTest {
         DemoDictionary.VERSION, "abandoned", 2, 100, 200, true, "已保存笔记")
     private fun snapshot(search: String = "笔记") = LearningExportSnapshot(listOf(word), search, LocalDate.of(2026, 10, 9))
 
+    @Test fun exportShowsTheSavedSelfAssessmentNotAnImpliedReviewDate() {
+        for ((marked, label) in listOf(true to "已掌握", false to "未标记掌握")) {
+            val item = word.copy(mastered = marked)
+            val row = LearningExportText.row(0, item)
+            assertTrue(row.lines()[1].endsWith(label))
+            assertFalse(row.contains("待复习"))
+            assertEquals(row, LearningExportText.answer(0, item))
+            assertFalse(LearningExportText.question(0, item).contains(label))
+        }
+    }
+
     @Test fun confirmationAndFileWriteConsumeTheSameSnapshotOnce() {
         val session = LearningExportSession()
         val request = session.begin("笔记")!!

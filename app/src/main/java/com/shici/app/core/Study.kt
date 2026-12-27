@@ -130,6 +130,13 @@ object StudyRules {
 
     fun clampGoal(goal: Int): Int = goal.coerceIn(MIN_DAILY_NEW_GOAL, MAX_DAILY_NEW_GOAL)
 
+    /** Typed goals must be valid as entered. Only explicit step buttons clamp at the limits. */
+    fun parseGoal(input: String): Int? {
+        val digits = input.trim()
+        if (!digits.all { it.isDigit() }) return null
+        return digits.toIntOrNull()?.takeIf { it in MIN_DAILY_NEW_GOAL..MAX_DAILY_NEW_GOAL }
+    }
+
     fun stageIntervalDays(stage: Int): Int = INTERVALS_DAYS[stage.coerceIn(0, MAX_STAGE)]
 
     /**

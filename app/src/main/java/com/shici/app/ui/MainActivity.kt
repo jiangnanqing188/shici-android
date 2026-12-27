@@ -21,10 +21,12 @@ import android.provider.DocumentsContract
 import android.provider.DocumentsContract.Document
 import android.provider.Settings
 import android.text.Editable
+import android.text.InputType
 import android.text.TextUtils
 import android.text.TextWatcher
 import android.view.*
 import android.view.accessibility.AccessibilityManager
+import android.view.inputmethod.EditorInfo
 import android.widget.*
 import androidx.core.view.doOnPreDraw
 import com.shici.app.ShiciApplication
@@ -261,7 +263,7 @@ class MainActivity : Activity() {
     // One persistent study surface so an in-flight feedback commit is not orphaned by a tab switch.
     private val studyScreenDelegate = lazy {
         StudyScreen(app, this, { render() }, { toast(it) }, splitContent,
-            { foreground && page == MainPage.STUDY }, ::retryStudyDictionary)
+            { foreground && page == MainPage.STUDY }, ::retryStudyDictionary, ::editStudyGoal)
     }
     private val studyScreen by studyScreenDelegate
     private enum class BackupPicker(val stateKey: String) {
@@ -1338,7 +1340,7 @@ class MainActivity : Activity() {
      */
     private fun vocabularyCountText(): String =
         if (words.isEmpty()) ""
-        else "共 ${words.size} 个词 · 待复习 ${stats.learning} 个"
+        else "共 ${words.size} 个词 · 未标记掌握 ${stats.learning} 个"
     private fun filteredWords(): List<LearnedWord> {
         val next = VocabularyFilter.apply(words, search, onlyFavorites, vocabularyFilter)
         if (next !== vocabularyFilter) {
@@ -2238,7 +2240,7 @@ class MainActivity : Activity() {
         setPadding(dp(12), dp(8), dp(12), dp(8)); minimumHeight = dp(72)
         addView(text(word.entry.headword, 23f, bold = true).apply { typeface = Typeface.create("serif", Typeface.BOLD) })
         addView(text("${word.entry.partOfSpeech} ${word.entry.meaning}", 16f, Paper.secondary))
-        addView(text("查询 ${word.queryCount} 次 · ${if (word.mastered) "已掌握" else "待复习"}", 14f, Paper.secondary))
+        addView(text("查询 ${word.queryCount} 次 · ${LearningRules.masteryLabel(word.mastered)}", 14f, Paper.secondary))
         isClickable = true; isFocusable = true; setOnClickListener { action() }
     }
     /**
@@ -2474,14 +2476,15 @@ class MainActivity : Activity() {
             addView(text("查询次数", 16f, Paper.secondary)); addView(count)
         }
         val mastered = Switch(this).apply {
-            text = if (word.mastered) "已掌握" else "待复习"; textSize = 16f; setTextColor(Paper.ink)
-            isChecked = word.mastered; minHeight = dp(48); contentDescription = "已掌握开关，保存后生效"
-            setOnCheckedChangeListener { _, checked -> text = if (checked) "已掌握" else "待复习" }
+            text = LearningRules.masteryLabel(word.mastered); textSize = 16f; setTextColor(Paper.ink)
+            isChecked = word.mastered; minHeight = dp(48); contentDescription = "标记为已掌握，保存后生效，不改变复习安排"
+            setOnCheckedChangeListener { _, checked -> text = LearningRules.masteryLabel(checked) }
         }
         val mastery = column().apply {
-            addView(text("掌握状态 · 保存后生效", 15f, Paper.secondary)); addView(mastered)
+            addView(text("自评 · 保存后生效", 15f, Paper.secondary)); addView(mastered)
         }
         content.addView(pair(queries, mastery, inline))
+        content.addView(text("自评不改变复习安排。", 15f, Paper.secondary))
         content.space(12)
         val dates = text("首次查询：${date(word.firstAt)}\n最近查询：${date(word.lastAt)}", 16f, Paper.secondary)
         content.addView(dates)
@@ -2499,7 +2502,6 @@ class MainActivity : Activity() {
         content.addView(helpDisclosure("来源、统计与移除说明") {
             addView(source)
             addView(removeSection.scopeHint)
-            addView(text("保存后生效；已掌握的词不计入待复习。", 16f, Paper.secondary))
             addView(text("撤销只影响最近一次成功查询；之前的查询与已保存的笔记保留。", 16f, Paper.secondary))
             addView(text("星标只是个人收藏标记；取消星标不会删除任何学习记录，也不改掌握状态、查询次数或复习进度。", 16f, Paper.secondary))
         })
@@ -3124,13 +3126,78 @@ class MainActivity : Activity() {
     private fun study() {
         studyScreen.render(scrolled())
     }
+    /** Steps and typing edit one draft. Only an explicit save hands it to the study worker. */
+    private fun editStudyGoal(current: Int, save: (Int) -> Unit) {
+        if (activeDialog?.isShowing == true) return
+        val content = panel()
+        val dialog = paperDialog(content)
+        val range = "${StudyRules.MIN_DAILY_NEW_GOAL}–${StudyRules.MAX_DAILY_NEW_GOAL}"
+        content.addView(text("每日新词目标", 22f, bold = true))
+        content.addView(text("每天新学 $range 个词。调整不会清空今日进度，也不影响到期复习。", 16f, Paper.secondary))
+        content.space(12)
+        val input = inputField(range, singleLine = true).apply {
+            // Show the numeric keyboard without silently stripping signs or a pasted decimal point.
+            setRawInputType(InputType.TYPE_CLASS_NUMBER)
+            imeOptions = EditorInfo.IME_ACTION_DONE
+            contentDescription = "每日新词目标，$range 个词"
+            gravity = Gravity.CENTER
+            textSize = 22f
+            setText(current.toString())
+            setSelectAllOnFocus(true)
+        }
+        fun readGoal(): Int? {
+            val goal = StudyRules.parseGoal(input.text.toString())
+            if (goal == null) {
+                input.error = "请输入 $range 的整数"
+                input.requestFocus()
+            }
+            return goal
+        }
+        fun step(delta: Int) {
+            val goal = readGoal() ?: return
+            input.setText(StudyRules.clampGoal(goal + delta).toString())
+            input.selectAll()
+        }
+        val less = button("−5") { step(-5) }
+        val more = button("+5") { step(5) }
+        val width = minOf(resources.configuration.screenWidthDp - 32, 520) - 48
+        if (width < 240 * resources.configuration.fontScale) {
+            content.addView(input)
+            content.space(8)
+            content.addView(pair(less, more, true, 8))
+        } else {
+            content.addView(row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(less)
+                addView(input, LinearLayout.LayoutParams(0, -2, 1f).apply {
+                    marginStart = dp(8); marginEnd = dp(8)
+                })
+                addView(more)
+            })
+        }
+        content.space(16)
+        val cancel = button("取消") { dialog.dismiss() }
+        val confirm = button("保存目标", true) {
+            if (activeDialog !== dialog || !dialog.isShowing || !foreground || page != MainPage.STUDY ||
+                isFinishing || isDestroyed) return@button
+            val goal = readGoal() ?: return@button
+            dialog.dismiss()
+            if (goal != current) save(goal)
+        }
+        input.setOnEditorActionListener { _, action, _ ->
+            action == EditorInfo.IME_ACTION_DONE && confirm.performClick()
+        }
+        content.addView(pair(cancel, confirm, width >= 220 * resources.configuration.fontScale, 12))
+        showPaperDialog(dialog, 520)
+    }
+
     private fun statistics() {
         val content = scrolled()
         val inline = inlineAt(contentWidthDp)
         val header = if (inline) row().apply { gravity = Gravity.CENTER_VERTICAL } else column()
         val heading = column().apply {
             addView(text("统计", if (wide) 30f else 28f, bold = true))
-            addView(text("只记录真实查询与复习进度。", 16f, Paper.secondary))
+            addView(text("查看查询次数和生词本自评。", 16f, Paper.secondary))
         }
         header.addView(heading, if (inline) LinearLayout.LayoutParams(0, -2, 1f) else LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(12) })
         header.addView(button("刷新统计", true) { refresh(force = true) }, LinearLayout.LayoutParams(if (inline) -2 else -1, -2))
@@ -3142,8 +3209,10 @@ class MainActivity : Activity() {
         content.addView(queries); content.space(16)
         val sectionWidth = if (splitContent) (contentWidthDp - 24) / 2 else contentWidthDp
         val mastery = panel().apply {
-            addView(text("复习进度", 20f, bold = true)); space(12)
-            addView(statisticMetrics(listOf("待复习单词" to stats.learning, "已掌握单词" to stats.mastered), inlineAt(sectionWidth - 48)))
+            addView(text("生词本自评", 20f, bold = true)); space(12)
+            addView(statisticMetrics(listOf(LearningRules.masteryLabel(false) to stats.learning,
+                LearningRules.masteryLabel(true) to stats.mastered), inlineAt(sectionWidth - 48)))
+            addView(text("自评不改变复习安排。到期词数请看「复习」页。", 15f, Paper.secondary))
         }
         val frequent = panel().apply {
             addView(text("最常查询的词", 20f, bold = true))
@@ -3162,7 +3231,7 @@ class MainActivity : Activity() {
         // The counting method is unchanged; only its explanation is collapsed here.
         content.addView(helpDisclosure("统计口径说明") {
             addView(text("按设备当前时区统计；仅计入未撤销的成功查询。", 16f, Paper.secondary))
-            addView(text("待复习：尚未标记为已掌握的单词。\n已掌握：你在生词详情中标记并保存的单词。", 16f, Paper.secondary))
+            addView(text("「已掌握」只统计在生词详情中打开开关并保存的词，其余为「未标记掌握」。", 16f, Paper.secondary))
             addView(text("按真实查询次数排序，不代表考试频率。", 16f, Paper.secondary))
         })
     }

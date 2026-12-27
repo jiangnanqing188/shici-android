@@ -65,7 +65,10 @@ class MainActivityLearningTest {
             scenario.onActivity { activity ->
                 val content = LinearLayout(activity)
                 val binding = detail(activity, content)
+                val switch = descendants(content).filterIsInstance<Switch>().single()
+                assertEquals("未标记掌握", switch.text.toString())
                 update(binding, word.copy(note = "新的已保存笔记", mastered = true))
+                assertEquals("已掌握", switch.text.toString())
                 val views = descendants(content)
                 assertEquals("新的已保存笔记", views.filterIsInstance<EditText>().single().text.toString())
                 assertTrue(views.filterIsInstance<Switch>().single().isChecked)

@@ -46,6 +46,9 @@ data class LearningStats(
 )
 
 object LearningRules {
+    /** A manual vocabulary flag, not a prediction about the review schedule. */
+    fun masteryLabel(mastered: Boolean): String = if (mastered) "已掌握" else "未标记掌握"
+
     /** The event ID is the retry key; a different payload must never reuse it. */
     fun isDuplicate(existing: QueryEvent?, incoming: QueryEvent): Boolean {
         if (existing == null) return false

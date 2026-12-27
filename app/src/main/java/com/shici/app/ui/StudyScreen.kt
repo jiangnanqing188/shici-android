@@ -82,7 +82,8 @@ class StudyScreen(
     private val onToast: (String) -> Unit,
     private val split: Boolean,
     private val isActivePage: () -> Boolean,
-    private val retryDictionary: () -> Unit
+    private val retryDictionary: () -> Unit,
+    private val editGoal: (Int, (Int) -> Unit) -> Unit
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val zone = ZoneId.systemDefault()
@@ -278,7 +279,12 @@ class StudyScreen(
         content.removeAllViews()
         optionButtons = mutableListOf()
         (content.parent as? ScrollView)?.scrollTo(0, 0)
-        content.addView(studyHeader(overview))
+        val owner = generation
+        content.addView(studyHeader(overview) {
+            if (canInteract(content, owner)) {
+                editGoal(overview.dailyNewGoal) { setGoal(it, overview.dailyNewGoal, view.credential) }
+            }
+        })
         content.space(12)
         val card = view.card
         if (deferredCount > 0) {
@@ -303,12 +309,13 @@ class StudyScreen(
     }
 
     /** The bar measures new words only. Keep the real count visible if the goal was lowered. */
-    private fun studyHeader(overview: StudyOverview): View {
+    private fun studyHeader(overview: StudyOverview, adjustGoal: () -> Unit): View {
         val title = context.text("复习", 28f, Paper.ink, true)
         val learned = context.text("今日新学  ${overview.introducedToday} / ${overview.dailyNewGoal}",
             15f, Paper.green, true)
         val due = context.text("到期复习  ${overview.dueNow}", 15f, Paper.secondary)
         val goal = overview.dailyNewGoal
+        val adjust = context.button("调整目标", action = adjustGoal)
         val track = View(context).apply {
             background = context.shape(Paper.line, 3)
             val progress = ClipDrawable(context.shape(Paper.green, 3), Gravity.START, ClipDrawable.HORIZONTAL)
@@ -324,8 +331,13 @@ class StudyScreen(
                 marginStart = context.dp(16); marginEnd = context.dp(24)
             })
             addView(due)
+            addView(adjust, LinearLayout.LayoutParams(-2, -2).apply { marginStart = context.dp(16) })
         } else context.column().apply {
-            addView(title)
+            addView(context.row().apply {
+                gravity = Gravity.CENTER_VERTICAL
+                addView(title, LinearLayout.LayoutParams(0, -2, 1f))
+                addView(adjust)
+            })
             val config = context.resources.configuration
             if (config.screenWidthDp < 330 || config.fontScale >= 1.3f) {
                 addView(learned); addView(due)
@@ -519,14 +531,10 @@ class StudyScreen(
         })
     }
 
-    /**
-     * The full rules, goal bounds and scope counts on demand. It only builds static text and the
-     * existing goal row; it has no answer action and starts collapsed so the single question stays
-     * the whole visible page.
-     */
+    /** Static explanations only. The goal control stays visible in the header. */
     private fun rulesDisclosure(overview: StudyOverview): View {
         val ui = context
-        return ui.helpDisclosure("学习规则与目标") {
+        return ui.helpDisclosure("学习规则") {
             addView(ui.text("四选一：从四个中文释义里选出正确的一项。答对推进一个阶段，答错回到第一阶段。", 16f, Paper.secondary))
             addView(ui.text("答错约 10 分钟后重新出现；答对按第 1、3、7、14、30 天递增。这是固定间隔复习，不是经过验证的记忆算法。", 16f, Paper.secondary))
             addView(ui.text("选项只用本机已有词义。凑不齐四项时可查看释义，缺少中文释义时可暂跳。查看和暂跳都不计作答。", 16f, Paper.secondary))
@@ -542,27 +550,7 @@ class StudyScreen(
             addView(ui.text("每日新学目标范围 ${StudyRules.MIN_DAILY_NEW_GOAL}–${StudyRules.MAX_DAILY_NEW_GOAL}（默认 ${StudyRules.DEFAULT_DAILY_NEW_GOAL}）；调整不会重置今天已学的词。", 16f, Paper.secondary))
             addView(ui.text("开始/继续只读取并接着今天已保存的进度和待答卡；不清空待答卡、学习进度或每日目标。待答卡不计入已新学。", 16f, Paper.secondary))
             addView(ui.text("今日已反馈 ${overview.todayAnswers} 次（涉及 ${overview.todayReviewed} 词）· 累计已学 ${overview.totalIntroduced} 词。", 16f, Paper.secondary))
-            addView(goalRow(overview.dailyNewGoal))
             addView(ui.badge("词义来源：原始词书 / 本机补充"))
-        }
-    }
-
-    private fun goalRow(goal: Int): LinearLayout {
-        val label = context.text("每日新词目标", 18f)
-        val controls = context.row().apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(context.button("−5") { setGoal(goal - 5) })
-            addView(context.text("$goal", 22f, Paper.ink, true).apply {
-                gravity = Gravity.CENTER; setPadding(context.dp(16), 0, context.dp(16), 0)
-            })
-            addView(context.button("+5") { setGoal(goal + 5) })
-        }
-        val config = context.resources.configuration
-        val inline = config.screenWidthDp >= 400 * config.fontScale
-        return (if (inline) context.row() else context.column()).apply {
-            gravity = Gravity.CENTER_VERTICAL
-            addView(label, if (inline) LinearLayout.LayoutParams(0, -2, 1f) else LinearLayout.LayoutParams(-1, -2))
-            addView(controls)
         }
     }
 
@@ -601,20 +589,23 @@ class StudyScreen(
         }
     }
 
-    private fun setGoal(goal: Int) {
-        if (busy) return
+    private fun setGoal(goal: Int, previous: Int, credential: Long) {
+        if (busy || !admission.isActive || !isActivePage()) return
         busy = true
         app.worker.execute {
             if (context.isDestroyed) return@execute
             val result = runCatching {
-                // The unified scope is the only study setting the screen still exposes; the goal write
-                // keeps the current global goal semantics but always persists the unified scope.
-                app.repository.updateStudySettings(StudyBook.ALL, goal, admission)
+                // An open editor must not overwrite a restore or a newer goal. All repository work
+                // runs on this same serial worker, including the original settings transaction.
+                !app.repository.deletions.isStale("", credential) &&
+                    app.repository.studySettings().dailyNewGoal == previous &&
+                    app.repository.updateStudySettings(StudyBook.ALL, goal, admission)
             }
             main.post {
                 if (context.isDestroyed) return@post
                 busy = false
                 result.onFailure { onToast("目标设置失败：${it.message}") }
+                    .onSuccess { if (!it) onToast("学习设置已变化，请重新确认目标。") }
                 onRerender()
             }
         }

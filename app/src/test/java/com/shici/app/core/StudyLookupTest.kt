@@ -16,6 +16,13 @@ class StudyLookupTest {
         override fun lemmas(normalizedForm: String) = if (normalizedForm == "studies") listOf("study") else emptyList()
     }
 
+    @Test fun typedGoalAcceptsEveryAllowedNumberWithoutClampingInvalidInput() {
+        for (goal in 1..200) assertEquals(goal, StudyRules.parseGoal(" $goal "))
+        for (value in listOf("", " ", "0", "-2", "+5", "201", "2000", "1.5", "1 2", "10词", "999999999999")) {
+            assertNull(value, StudyRules.parseGoal(value))
+        }
+    }
+
     @Test fun noticesAndNonChineseLabelsCannotBecomeAnswersOrDistractors() {
         for (meaning in notices + listOf("n. unavailable", "---")) {
             val invalid = noun("empty", meaning)
