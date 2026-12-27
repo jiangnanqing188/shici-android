@@ -42,6 +42,62 @@ class StudyLookupTest {
             ReviewChoices.build(article, others + apple, "card"))
     }
 
+    @Test fun bookWindowKeepsThePreviousHashOrderAndItsPrefix() {
+        val input = "alpha omega what beta a able or not the or you one all apple book word she 字".split(' ')
+        val ordered = "all not book one alpha what word able or or beta the she omega apple you 字 a".split(' ')
+        for (count in listOf(0, 1, 9, 16, 40)) {
+            assertEquals(ordered.take(count), ReviewChoices.sampleWindow(input, "exam", count))
+            assertEquals(ordered.take(count), ReviewChoices.sampleWindow(input.reversed(), "exam", count))
+        }
+    }
+
+    @Test fun sparseBookKeysStillNeedMembershipAndLiveCompatibleMeanings() {
+        val target = DictionaryEntry("and", "conj.", "和")
+        val conjunctions = mapOf("nonetheless" to "尽管如此", "whilst" to "当时", "whereas" to "然而")
+            .mapValues { (key, meaning) -> DictionaryEntry(key, "conj.", meaning) }.toMutableMap()
+        val keys = List(300) { "word$it" } + conjunctions.keys
+        assertTrue(ReviewChoices.sampleWindow(keys, "card#kaoyan", 40).none { it in conjunctions })
+        val pool = ReviewChoices.BookPool(keys, emptyList())
+        fun ask(from: ReviewChoices.BookPool = pool) = from.question(target, "card", emptyList()) {
+            conjunctions[it] ?: noun(it, "名词释义")
+        }
+        val ready = ask() as ReviewQuestion.Ready
+        assertEquals(conjunctions.keys, ready.options.filterNot { it.correct }.map { it.entryKey }.toSet())
+        assertEquals(ready, ask())
+        val insufficient = ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES)
+        assertEquals(insufficient, ask(ReviewChoices.BookPool(keys - "whilst", emptyList())))
+        val original = conjunctions.getValue("whilst")
+        for ((pos, meaning) in listOf("n." to "书", "conj." to "和", "conj." to "然而", "conj." to "unavailable")) {
+            conjunctions["whilst"] = PersonalDictionary.merge(original,
+                UserDictionaryEntry("whilst", pos, meaning, 1))!!
+            assertEquals(insufficient, ask())
+        }
+        conjunctions["whilst"] = original
+        assertEquals(ready, ask())
+    }
+
+    @Test fun wideningVisitsEachKeyOnceEvenForMissesAndNeverExceedsTheBudget() {
+        val pool = ReviewChoices.BookPool(List(90) { "left$it" }, List(90) { "right$it" })
+        val personal = listOf("the", "left1", "left1") + List(20) { "personal$it" }
+        val target = DictionaryEntry("the", "art.", "那")
+        val calls = mutableListOf<String>()
+        val result = pool.question(target, "card", personal) { calls += it; null }
+        assertEquals(ReviewQuestion.Unavailable(ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES), result)
+        assertEquals(72, calls.size)
+        assertEquals(calls.distinct(), calls)
+        assertFalse("the" in calls)
+        assertEquals(personal.drop(1).take(12).distinct(), calls.filter { it in personal })
+    }
+
+    @Test fun usablePersonalOptionsNeedNoWideningAndReadFailuresPropagate() {
+        val pool = ReviewChoices.BookPool(emptyList(), emptyList())
+        val personal = others.associateBy { it.key }
+        val keys = personal.keys.toList()
+        assertEquals(ReviewChoices.build(apple, others, "card"), pool.question(apple, "card", keys, personal::get))
+        val failed = runCatching { pool.question(apple, "card", keys) { error("read failed") } }
+        assertEquals("read failed", failed.exceptionOrNull()?.message)
+    }
+
     @Test fun outerPunctuationAndOneSentenceStopUseTheGuardedKeys() {
         for (raw in listOf("(Apple).", "“APPLE”.", "[apple.]", "«(apple).»", " ( apple ) . ")) {
             val probes = mutableListOf<String>()

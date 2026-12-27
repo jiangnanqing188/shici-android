@@ -33,7 +33,8 @@ import java.time.format.DateTimeFormatter
 /**
  * The real 复习 surface. One pending card, one question: the English headword plus four Chinese
  * meanings, exactly one of which is correct. There is no “认识 / 模糊 / 忘记” pre-choice and no
- * “显示答案” step: the user answers by tapping an option, which is the only real feedback.
+ * “显示答案” step on an answerable card. Only a tap on an option is feedback. When a card
+ * lacks distractors, reading its meaning is local presentation only, never a reveal write.
  *
  * The question is a pure derivation of the pending card: [ReviewChoices] receives the card's own
  * resolved snapshot, a bounded list of other local entries and the persisted card token; it never
@@ -79,10 +80,19 @@ class StudyScreen(
     private val context: Activity,
     private val onRerender: () -> Unit,
     private val onToast: (String) -> Unit,
-    private val split: Boolean
+    private val split: Boolean,
+    private val isActivePage: () -> Boolean,
+    private val retryDictionary: () -> Unit
 ) {
     private val main = Handler(Looper.getMainLooper())
     private val zone = ZoneId.systemDefault()
+    private val bookPool by lazy {
+        val books = app.studyBooks.getOrThrow()
+        ReviewChoices.BookPool(
+            books.orderedMembers(StudyBook.KAOYAN) ?: error("学习词书缺少${StudyBook.KAOYAN.label}归属"),
+            books.orderedMembers(StudyBook.CET6) ?: error("学习词书缺少${StudyBook.CET6.label}归属")
+        )
+    }
     private var generation = 0
     // One in-flight answer/settings write at a time so a double tap cannot submit two feedbacks.
     private var busy = false
@@ -154,15 +164,18 @@ class StudyScreen(
                 refreshDeferred(now)
                 if (retryDeferred) deferredKeys.clear()
                 val view = app.repository.studyView(plan.membership, now, zone, admission, deferredKeys)
-                val overview = StudyOverview.from(view, plan.scope, plan.personalKeys,
-                    app.repository.studiedKeys())
+                // Dealing can only change the pending card, not the set of learned words.
+                val overview = StudyOverview.from(view, plan.scope, plan.personalKeys, plan.studied)
                 // The revision immediately before the option world is resolved. A later committed
                 // change (another page editing a candidate meaning, a restore, a settings write)
                 // advances this counter, so both the render gate and the answer admission can tell
                 // that these four labels no longer describe the current data.
                 val questionVersion = app.repository.changes.version
-                StudyLoad(view, overview, view.card?.let { buildQuestion(it, plan.personalKeys) },
-                    questionVersion, deferredKeys.size)
+                // Without either dictionary a book-only plan may not even have a card to bind.
+                val question = if (overview.canStudyNow && app.lookupDictionary.isFailure && app.dictionary.isFailure) {
+                    ReviewQuestion.Unavailable(ReviewUnavailableReason.NO_READABLE_DICTIONARY)
+                } else view.card?.let { buildQuestion(it, plan.personalKeys) }
+                StudyLoad(view, overview, question, questionVersion, deferredKeys.size)
             }
             main.post {
                 if (context.isDestroyed) return@post
@@ -181,7 +194,7 @@ class StudyScreen(
                     .onFailure {
                         content.removeAllViews()
                         content.addView(context.text("复习暂时不可用：${it.message}", 18f, Paper.error))
-                        content.addView(context.button("重新读取", primary = true) { if (!busy) load(content) })
+                        content.addView(retryButton(content) { load(content) })
                     }
             }
         }
@@ -199,7 +212,8 @@ class StudyScreen(
     private data class UnifiedPlan(
         val membership: StudyMembership,
         val scope: StudyScopeSummary,
-        val personalKeys: List<String>
+        val personalKeys: List<String>,
+        val studied: Set<String>
     )
 
     /** A committed answer kept on screen until “下一词”; it is display state, never a ledger. */
@@ -237,9 +251,8 @@ class StudyScreen(
      * unified resolver so the card shows the latest original-or-user-supplement meaning.
      */
     private fun planFor(now: Long): UnifiedPlan {
-        val books = app.studyBooks.getOrThrow()
-        val kaoyan = books.orderedMembers(StudyBook.KAOYAN) ?: error("学习词书缺少${StudyBook.KAOYAN.label}归属")
-        val cet6 = books.orderedMembers(StudyBook.CET6) ?: error("学习词书缺少${StudyBook.CET6.label}归属")
+        val kaoyan = bookPool.kaoyan
+        val cet6 = bookPool.cet6
         val personal = app.repository.personalMembers()
         val dayKey = StudyRules.dayKey(now, zone)
         val studied = app.repository.studiedKeys()
@@ -248,70 +261,15 @@ class StudyScreen(
         return UnifiedPlan(
             StudyMembership(StudyBook.ALL, keys) { app.resolveEntry(it) },
             StudyScopeSummary(personal.size, kaoyan.size, cet6.size, keys.size),
-            personal
+            personal, studied
         )
     }
 
     // ---- Question -------------------------------------------------------------------------------
 
-    /**
-     * Builds the four-choice question for [card] on the worker only. The candidate set is a bounded
-     * window (`token`-seeded) over the validated book members plus the live personal set, resolved
-     * read-only through the app's unified resolver. No AI, network, meaning revision or invented
-     * text is involved; when the generator cannot find three clean distractors it reports why.
-     */
-    private fun buildQuestion(card: StudyCard, personalKeys: List<String>): ReviewQuestion {
-        if (app.lookupDictionary.isFailure && app.dictionary.isFailure) {
-            return ReviewQuestion.Unavailable(ReviewUnavailableReason.NO_READABLE_DICTIONARY)
-        }
-        // Read failures go to load's retry state, not to the skippable insufficient-options state.
-        val primary = candidateEntries(card.entryKey, card.token, personalKeys, BOOK_CANDIDATES, MAX_CANDIDATES)
-        val first = ReviewChoices.build(card.entry, primary, card.token)
-        if (first !is ReviewQuestion.Unavailable ||
-            first.reason != ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) return first
-        // One deterministic widening pass: the same card token always picks the same larger window,
-        // so a retry/redraw still shows identical options, but a very common meaning is less likely
-        // to get stuck with too few clean distractors in the small window.
-        val wide = candidateEntries(card.entryKey, card.token, personalKeys, WIDE_BOOK_CANDIDATES,
-            WIDE_MAX_CANDIDATES)
-        return ReviewChoices.build(card.entry, wide, card.token)
-    }
-
-    /**
-     * A bounded, deterministic candidate window: up to [PERSONAL_CANDIDATES] live personal words
-     * (recent first) plus a token-seeded slice of each fixed book, deduplicated by key and resolved
-     * through [ShiciApplication.resolveEntry]. Reading a few dozen rows on the single worker is not
-     * a library scan, and nothing here writes or depends on the main thread.
-     */
-    private fun candidateEntries(targetKey: String, token: String,
-                                 personalKeys: List<String>,
-                                 bookSeats: Int,
-                                 maxCandidates: Int): List<DictionaryEntry> {
-        val books = app.studyBooks.getOrThrow()
-        val picked = LinkedHashSet<String>()
-        // [personalKeys] is the personal set the plan already read for this exact load, so the
-        // question does not re-query the library; it is bounded here, never a full scan.
-        personalKeys.asSequence()
-            .filter { it != targetKey }
-            .take(PERSONAL_CANDIDATES)
-            .forEach { picked += it }
-        val kaoyan = ReviewChoices.sampleWindow(
-            books.orderedMembers(StudyBook.KAOYAN).orEmpty(), "$token#kaoyan", bookSeats
-        )
-        val cet6 = ReviewChoices.sampleWindow(
-            books.orderedMembers(StudyBook.CET6).orEmpty(), "$token#cet6", bookSeats
-        )
-        var index = 0
-        val seats = maxOf(kaoyan.size, cet6.size)
-        // Interleave the two books and stop at the hard cap, so one question never resolves more
-        // than [maxCandidates] entries even when both books filled their whole window.
-        while (index < seats && picked.size < maxCandidates) {
-            kaoyan.getOrNull(index)?.let { if (it != targetKey && picked.size < maxCandidates) picked += it }
-            cet6.getOrNull(index)?.let { if (it != targetKey && picked.size < maxCandidates) picked += it }
-            index++
-        }
-        return picked.mapNotNull { app.resolveEntry(it) }
-    }
+    // Worker only. Resolver errors must reach the retry state, not a skippable question.
+    private fun buildQuestion(card: StudyCard, personalKeys: List<String>): ReviewQuestion =
+        bookPool.question(card.entry, card.token, personalKeys, app::resolveEntry)
 
     // ---- Rendering ------------------------------------------------------------------------------
 
@@ -326,7 +284,10 @@ class StudyScreen(
         if (deferredCount > 0) {
             content.addView(context.text("本轮已暂跳 $deferredCount 个词，不计进度。", 15f, Paper.secondary))
         }
-        if (card == null && deferredCount > 0 && overview.canStudyNow) {
+        if (question is ReviewQuestion.Unavailable && question.reason == ReviewUnavailableReason.NO_READABLE_DICTIONARY) {
+            content.addView(context.text(unavailableText(question.reason), 18f, Paper.error))
+            content.addView(retryButton(content, retryDictionary))
+        } else if (card == null && deferredCount > 0 && overview.canStudyNow) {
             content.addView(context.text("暂时没有其他可复习的词。", 18f, Paper.ink))
             content.addView(context.button("重试暂跳词", primary = true) {
                 if (!busy && mountedContent === content) load(content, retryDeferred = true)
@@ -335,7 +296,7 @@ class StudyScreen(
             content.addView(context.text(emptyMessage(overview), 18f, Paper.ink))
             content.addView(context.button(overview.entryLabel, primary = true) { if (!busy) load(content) })
         } else {
-            content.addView(questionCard(content, card, view.credential, question, questionVersion))
+            content.addView(questionCard(content, card, view.credential, checkNotNull(question), questionVersion))
         }
         content.space(12)
         content.addView(rulesDisclosure(overview))
@@ -380,7 +341,8 @@ class StudyScreen(
     }
 
     private fun questionCard(content: LinearLayout, card: StudyCard, credential: Long,
-                             question: ReviewQuestion?, questionVersion: Long): LinearLayout {
+                             question: ReviewQuestion, questionVersion: Long): LinearLayout {
+        val owner = generation
         val sideBySide = split && question is ReviewQuestion.Ready
         val face = context.column().apply {
             if (sideBySide) {
@@ -412,7 +374,9 @@ class StudyScreen(
                 question.options.forEachIndexed { index, option ->
                     val letter = 'A' + index
                     val button = context.button(option.label) {
-                        answer(card, option.correct, option.label, credential, questionVersion)
+                        if (canInteract(content, owner)) {
+                            answer(card, option.correct, option.label, credential, questionVersion)
+                        }
                     }.apply {
                         setSingleLine(false)
                         textSize = if (sideBySide) 18f else 16f
@@ -430,27 +394,23 @@ class StudyScreen(
                     })
                 }
             }
-            else -> {
-                val reason = (question as? ReviewQuestion.Unavailable)?.reason
-                val canDefer = reason == ReviewUnavailableReason.NO_TARGET_MEANING ||
-                    reason == ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES
+            is ReviewQuestion.Unavailable -> {
                 choices.addView(context.column().apply {
                     background = context.shape(Paper.warningSurface, 12)
                     setPadding(context.dp(14), context.dp(12), context.dp(14), context.dp(12))
-                    addView(context.text("本题暂不可用", 17f, Paper.warning, true))
-                    addView(context.text(unavailableText(reason), 15f, Paper.warning))
-                    if (canDefer) addView(context.text("暂跳不计入学习进度。", 15f, Paper.warning))
+                    addView(context.text(unavailableText(question.reason), 16f, Paper.warning, true))
+                    addView(context.text("暂跳不计入学习进度，也不占新词名额。", 15f, Paper.warning))
                 })
-                if (canDefer) {
-                    choices.space(12)
-                    choices.addView(context.button("暂时跳过，继续下一词", primary = true) {
-                        if (mountedContent === content && content.isAttachedToWindow) {
-                            defer(card, credential, questionVersion)
-                        }
-                    })
+                choices.space(12)
+                choices.addView(context.button("暂时跳过，继续下一词", primary = true) {
+                    if (canInteract(content, owner)) {
+                        defer(card, credential, questionVersion)
+                    }
+                })
+                if (question.reason == ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) {
+                    choices.space(8)
+                    choices.addView(meaningPreview(content, card, credential, questionVersion))
                 }
-                choices.space(8)
-                choices.addView(context.button("重新读取", primary = !canDefer) { if (!busy) load(content) })
             }
         }
         return (if (sideBySide) context.row() else context.column()).apply {
@@ -466,6 +426,43 @@ class StudyScreen(
                 addView(face); space(8); addView(choices)
             }
         }
+    }
+
+    private fun canInteract(content: LinearLayout, owner: Int): Boolean =
+        !busy && admission.isActive && isActivePage() && owner == generation &&
+            mountedContent === content && content.isAttachedToWindow
+
+    private fun retryButton(content: LinearLayout, retry: () -> Unit): Button {
+        val owner = generation
+        return context.button("重新读取", primary = true) {
+            if (canInteract(content, owner)) retry()
+        }
+    }
+
+    /** Reading an unanswerable card must not set answerRevealed or advance the schedule. */
+    private fun meaningPreview(content: LinearLayout, card: StudyCard, credential: Long,
+                               questionVersion: Long): View {
+        val owner = generation
+        val details = context.column().apply { visibility = View.GONE }
+        val toggle = context.button("查看释义") {}
+        toggle.setOnClickListener {
+            if (!canInteract(content, owner)) return@setOnClickListener
+            if (questionVersion != app.repository.changes.version ||
+                app.repository.deletions.isStale(card.entryKey, credential) ||
+                card.dayKey != StudyRules.dayKey(System.currentTimeMillis(), zone)) {
+                onRerender()
+                return@setOnClickListener
+            }
+            val expand = details.visibility != View.VISIBLE
+            details.removeAllViews()
+            if (expand) {
+                details.addView(context.text(card.entry.meaning, 18f, Paper.ink))
+                details.addView(context.text(provenance(card.entry), 14f, Paper.secondary))
+            }
+            details.visibility = if (expand) View.VISIBLE else View.GONE
+            toggle.text = if (expand) "收起释义" else "查看释义"
+        }
+        return context.column().apply { addView(toggle); addView(details) }
     }
 
     /** Only a committed answer reaches this panel. Do not repeat a pre-commit progress count. */
@@ -532,7 +529,7 @@ class StudyScreen(
         return ui.helpDisclosure("学习规则与目标") {
             addView(ui.text("四选一：从四个中文释义里选出正确的一项。答对推进一个阶段，答错回到第一阶段。", 16f, Paper.secondary))
             addView(ui.text("答错约 10 分钟后重新出现；答对按第 1、3、7、14、30 天递增。这是固定间隔复习，不是经过验证的记忆算法。", 16f, Paper.secondary))
-            addView(ui.text("选项只来自本机已有词义，不联网、不生成新释义；释义不足时明确说本题暂不可用，不用错误或重复释义凑数。", 16f, Paper.secondary))
+            addView(ui.text("选项只用本机已有词义。凑不齐四项时可查看释义，缺少中文释义时可暂跳。查看和暂跳都不计作答。", 16f, Paper.secondary))
             addView(ui.text("到期复习优先；个人已查词与考研/六级原书共用同一个每日新学目标，按词条去重，同词只保留一份进度。", 16f, Paper.secondary))
             addView(ui.text("两池都有词时按今日已提交的新词数轮流抽取，个人词先抽但不独占名额；某池不足时由另一池补上。", 16f, Paper.secondary))
             addView(ui.text("范围：个人生词 ${overview.scope.personal} + 考研 ${overview.scope.kaoyan} + 六级 ${overview.scope.cet6}，去重后 ${overview.scope.unified} 词。", 16f, Paper.secondary))
@@ -772,11 +769,10 @@ class StudyScreen(
         return if (card.answerRevealed) "$base · 旧待答卡" else base
     }
 
-    private fun unavailableText(reason: ReviewUnavailableReason?): String = when (reason) {
+    private fun unavailableText(reason: ReviewUnavailableReason): String = when (reason) {
         ReviewUnavailableReason.NO_READABLE_DICTIONARY -> "本机词库暂时不可用，无法准备四个释义选项。"
-        ReviewUnavailableReason.NO_TARGET_MEANING -> "这张卡没有可用的中文释义。"
+        ReviewUnavailableReason.NO_TARGET_MEANING -> "这张卡没有可用的中文释义。可在「添加/补词」中补充。"
         ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES -> "可用释义不足，无法凑齐四个不同的选项。"
-        else -> "暂时无法准备这道题。"
     }
 
     private fun provenance(entry: DictionaryEntry): String {
@@ -789,21 +785,4 @@ class StudyScreen(
 
     private fun time(at: Long): String =
         Instant.ofEpochMilli(at).atZone(zone).format(DateTimeFormatter.ofPattern("MM-dd HH:mm"))
-
-    private companion object {
-        /** Live personal words offered as distractor candidates (recent-first, bounded). */
-        const val PERSONAL_CANDIDATES = 12
-
-        /** Seat window taken from each fixed book for one card token. */
-        const val BOOK_CANDIDATES = 16
-
-        /** Larger seat window used only once when the small window cannot supply three distractors. */
-        const val WIDE_BOOK_CANDIDATES = 40
-
-        /** Hard cap on resolved candidates per question; not a library scan. */
-        const val MAX_CANDIDATES = 40
-
-        /** Hard cap for the single widening pass (still bounded, still one worker, still read-only). */
-        const val WIDE_MAX_CANDIDATES = 72
-    }
 }

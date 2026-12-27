@@ -1,6 +1,7 @@
 package com.shici.app.core
 
 import java.util.Locale
+import java.util.PriorityQueue
 
 /** One labelled option of a four-choice review question. Exactly one option per question is correct. */
 data class ReviewOption(
@@ -38,12 +39,10 @@ sealed class ReviewQuestion {
 /**
  * Pure generator for the default four-choice review question: `英文词 + 四个中文释义`.
  *
- * Inputs are only [target] (the pending card's resolved snapshot, i.e. the correct meaning), the
- * already loaded, bounded [candidates] and the persisted card [token]. This object never reads the
- * database, the assets, a file or the network, never runs an AI model and never applies a meaning
- * revision: every label is an existing local meaning (only a leading known POS label is removed and
- * the first clause is shortened). It cannot be called with a whole-library scan by itself; the UI
- * loads a bounded list on the application worker first.
+ * [build] takes only the pending card's resolved snapshot, already loaded candidates and the
+ * persisted token. [BookPool] supplies bounded candidates via the caller's worker-only resolver.
+ * Every label is an existing local meaning; only a known POS prefix is removed and the first
+ * clause shortened.
  *
  * The question is deterministic. Distractor order is a stable FNV-1a/SplitMix64 shuffle of the card
  * token, so the same pending card redrawn after rotation, navigation or a process restart shows the
@@ -65,7 +64,7 @@ sealed class ReviewQuestion {
  * - When the target's displayed part of speech is known, a distractor must carry an explicitly
  *   compatible label (a non-empty intersection), still inside the caller's bounded candidate window.
  *   Fewer than three compatible distractors yields the ordinary
- *   [ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES] result, so the existing UI widening path decides
+ *   [ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES] result, so the caller decides
  *   what to do. When it is unknown, no part-of-speech filter or reward is applied and the existing
  *   deterministic spelling/hash order is kept.
  * - All four labels have any leading *known* part-of-speech label removed uniformly; Chinese
@@ -299,6 +298,78 @@ object ReviewChoices {
     }
 
     /**
+     * A small key-only index for sparse first-clause parts of speech in the pinned ky/cet6 books.
+     * These are sampling hints, not answers or POS overrides. A key must still be a book member;
+     * its current resolved label (including any personal edit) must pass [build] like any other.
+     */
+    private val BOOK_HINTS = mapOf(
+        PosKind.PREPOSITION to listOf("regarding", "concerning", "till", "beneath", "versus", "amid", "towards", "between"),
+        PosKind.PRONOUN to listOf("oneself", "whatsoever", "whichever", "anybody", "what", "whoever"),
+        PosKind.CONJUNCTION to listOf("nonetheless", "whilst", "whereas"),
+        PosKind.NUMERAL to listOf("thousand", "thirty", "thirteen", "fifty", "fourteen", "nineteen", "eighteen"),
+        PosKind.ADVERB to listOf("directly", "possibly", "eventually", "abroad", "certainly", "repeatedly",
+            "shortly", "gently", "aloud", "initially", "annually", "widely"),
+        PosKind.INTERJECTION to listOf("goodby", "alas"),
+        PosKind.AUXILIARY to listOf("should", "ought")
+    )
+
+    /** Only fixed book keys survive between questions. Never retain resolved entries or misses. */
+    internal class BookPool(val kaoyan: List<String>, val cet6: List<String>) {
+        private val hints by lazy {
+            val members = (kaoyan + cet6).toHashSet()
+            BOOK_HINTS.mapValues { (_, keys) -> keys.filter { it in members } }
+        }
+
+        fun question(target: DictionaryEntry, token: String, personalKeys: List<String>,
+                     resolve: (String) -> DictionaryEntry?): ReviewQuestion {
+            // A larger window has exactly the same sorted prefix. Sample each book just once.
+            val ky = sampleWindow(kaoyan, "$token#kaoyan", WIDE_SEATS)
+            val six = sampleWindow(cet6, "$token#cet6", WIDE_SEATS)
+            val visited = hashSetOf<String>()
+            val entries = mutableListOf<DictionaryEntry>()
+            fun add(key: String?, limit: Int) {
+                if (key != null && key != target.key && visited.size < limit && visited.add(key)) {
+                    resolve(key)?.let(entries::add)
+                }
+            }
+            fun addBooks(seats: Int, limit: Int) {
+                for (i in 0 until seats) {
+                    add(ky.getOrNull(i), limit)
+                    add(six.getOrNull(i), limit)
+                }
+            }
+
+            // Preserve the original recent-first, interleaved first pass and its option order.
+            personalKeys.asSequence().filter { it != target.key }.take(PERSONAL_SEATS)
+                .forEach { add(it, PRIMARY_LIMIT) }
+            addBooks(PRIMARY_SEATS, PRIMARY_LIMIT)
+            val first = build(target, entries, token)
+            if (first !is ReviewQuestion.Unavailable ||
+                first.reason != ReviewUnavailableReason.NOT_ENOUGH_CANDIDATES) return first
+
+            val initialSize = entries.size
+            for (pos in displayed(target).pos.orEmpty()) {
+                hints[pos].orEmpty().forEach { add(it, MAX_KEYS) }
+            }
+            val supplemented = if (entries.size > initialSize) build(target, entries, token) else first
+            if (supplemented is ReviewQuestion.Ready) return supplemented
+            // Revisit the key order, not the database: the first pass may have hit its cap
+            // midway through a pair. Count missing entries against the same hard limit too.
+            val previousSize = entries.size
+            addBooks(WIDE_SEATS, MAX_KEYS)
+            return if (entries.size > previousSize) build(target, entries, token) else supplemented
+        }
+
+        private companion object {
+            const val PERSONAL_SEATS = 12
+            const val PRIMARY_SEATS = 16
+            const val PRIMARY_LIMIT = 40
+            const val WIDE_SEATS = 40
+            const val MAX_KEYS = 72
+        }
+    }
+
+    /**
      * A bounded, deterministic window over an already ordered member list: the [count] keys whose
      * `seed + key` hash sorts first, in that hashed order (tied by the key). The same seed and list
      * always give the same window, so a card's candidate set is stable across restarts while a new
@@ -306,12 +377,19 @@ object ReviewChoices {
      */
     fun sampleWindow(orderedKeys: List<String>, seed: String, count: Int): List<String> {
         if (count <= 0 || orderedKeys.isEmpty()) return emptyList()
-        return orderedKeys.asSequence()
-            .map { it to stableHash("$seed\u0000$it") }
-            .sortedWith(compareBy<Pair<String, Long>> { it.second }.thenBy { it.first })
-            .take(count)
-            .map { it.first }
-            .toList()
+        val order = compareBy<Pair<String, Long>> { it.second }.thenBy { it.first }
+        // Keep only the smallest hashes; the largest retained pair is the next to evict.
+        val window = PriorityQueue(minOf(count, orderedKeys.size), order.reversed())
+        val prefix = stableHash("$seed\u0000")
+        for (key in orderedKeys) {
+            val rank = key to stableHash(key, prefix)
+            if (window.size == count) {
+                if (order.compare(rank, window.peek()) >= 0) continue
+                window.remove()
+            }
+            window.add(rank)
+        }
+        return window.sortedWith(order).map { it.first }
     }
 
     /**
@@ -676,8 +754,8 @@ object ReviewChoices {
         return z xor (z ushr 31)
     }
 
-    private fun stableHash(text: String): Long {
-        var hash = FNV_OFFSET
+    private fun stableHash(text: String, initial: Long = FNV_OFFSET): Long {
+        var hash = initial
         for (character in text) hash = (hash xor character.code.toLong()) * FNV_PRIME
         return hash
     }

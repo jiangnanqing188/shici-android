@@ -259,7 +259,10 @@ class MainActivity : Activity() {
     private val backupExportSession = LearningBackupExportSession()
     private val restoreSession = LearningRestoreSession()
     // One persistent study surface so an in-flight feedback commit is not orphaned by a tab switch.
-    private val studyScreenDelegate = lazy { StudyScreen(app, this, { render() }, { toast(it) }, splitContent) }
+    private val studyScreenDelegate = lazy {
+        StudyScreen(app, this, { render() }, { toast(it) }, splitContent,
+            { foreground && page == MainPage.STUDY }, ::retryStudyDictionary)
+    }
     private val studyScreen by studyScreenDelegate
     private enum class BackupPicker(val stateKey: String) {
         IMPORT("backup_import_requests"), EXPORT("backup_create_requests"),
@@ -868,6 +871,17 @@ class MainActivity : Activity() {
         }
     }
 
+    // Reading the same cached failure cannot recover a review. Use the same explicit, bound
+    // retry as lookup/settings; a successful reopen refreshes both the word list and the study UI.
+    private fun retryStudyDictionary() {
+        if (dictionaryStatusLoading) return
+        val failed = dictionaryAttempt?.takeIf { it.result.isFailure }
+        if (failed == null) render() else {
+            toast("正在重新加载本机词库…")
+            loadDictionaryStatus(failed)
+        }
+    }
+
     private fun loadDictionaryStatus(retryOf: ShiciApplication.LookupDictionaryAttempt? = null) {
         if (dictionaryStatusLoading) return
         dictionaryStatusLoading = true
@@ -892,6 +906,9 @@ class MainActivity : Activity() {
                 // A failed dictionary load leaves vocabulary readable with its saved headwords.
                 // A successful retry can now verify inflections without a learning-data change.
                 if (retryOf != null && result.isSuccess) refresh(force = true)
+                if (retryOf != null && result.isFailure && foreground && page == MainPage.STUDY) {
+                    toast("本机词库仍不可用，请检查可用空间或安装包。")
+                }
             }
         }
     }
